@@ -1,4 +1,5 @@
 from libs.common import Common 
+from libs.layout import findLayoutDirPath
 
 import yaml
 import pandas as pd
@@ -62,8 +63,8 @@ class Config(Common):
         # set config_change_flg
         self.config_change_flg = self.simulator_info['config_change']['flg']
 
-        # set layout dir path
-        self.layout_dir_path = self.root_dir_path / 'layout' / self.simulator_info['layout_name']
+        # set layout dir path (layout/<group>/<layout_name>/ is searched by layout_name)
+        self.layout_dir_path = findLayoutDirPath(self.root_dir_path / 'layout', self.simulator_info['layout_name'])
 
         # set network information
         with open(self.layout_dir_path / 'roads.csv', 'r', encoding='utf-8', newline='') as f:
