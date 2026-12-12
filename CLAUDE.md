@@ -91,18 +91,38 @@ feature           ●──●    ●●         <Issue番号>-<説明（-区切
 - `develop` が安定したら `develop` → `main` へ，Pull Request を作らずにローカルでマージして push してよい。ただし Claude は実施前に必ずユーザーの確認を取る。
 - `main` と `develop` で直接作業しない。作業を始める前に必ずブランチを切る。
 
+### worktree での作業
+
+- Claude は作業を始めるとき，メインの作業ディレクトリ（`simulator_drl/`）でブランチを切り替えず，**worktree を作ってその中でブランチを切って作業する**。複数のエージェントが同時に作業しても変更が混ざらないようにするため。
+- worktree は `../simulator_drl-worktrees/<ブランチ名>` に作る。
+- メインの作業ディレクトリにある未コミットの変更（ユーザーや他のエージェントの作業中のもの）には触らない。
+- 新しい worktree では最初に `uv sync` を実行する（`.venv/` は worktree ごとに別）。
+- `data/drl` などの git 管理外ファイルは worktree にはコピーされない。必要ならユーザーに確認する。
+- 同じブランチは複数の worktree で同時にチェックアウトできない。`develop` へのマージは，下の手順のように作業用の worktree でデタッチして行う。
+- `develop` への push が終わったら worktree とブランチを削除する。
+
 ```bash
-# 作業開始
-git switch develop
-git pull origin develop
-git switch -c 143-add-reward-type
+# 作業開始（メインの作業ディレクトリで実行）
+git fetch origin
+git worktree add ../simulator_drl-worktrees/143-add-reward-type -b 143-add-reward-type origin/develop
+cd ../simulator_drl-worktrees/143-add-reward-type
+git branch --unset-upstream
+uv sync
 
-# 作業完了後，developへ取り込んでpush
-git switch develop
-git pull origin develop
+# 作業完了後，developへ取り込んでpush（worktree の中で実行）
+git fetch origin
+git switch --detach origin/develop
 git merge 143-add-reward-type
-git push origin develop
+git push origin HEAD:develop
 
+# 後片付け（メインの作業ディレクトリで実行）
+git worktree remove ../simulator_drl-worktrees/143-add-reward-type
+git branch -d 143-add-reward-type
+```
+
+### main への取り込み
+
+```bash
 # developが安定したらmainへ取り込んでpush（Claudeはユーザーの確認後に実施）
 git switch main
 git pull origin main
