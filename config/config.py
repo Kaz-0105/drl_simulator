@@ -41,7 +41,7 @@ class Config(Common):
 
         # set config.yaml information
         with open(self.root_dir_path / 'config' / 'config.yaml', 'r', encoding='utf-8') as file:
-            config_yaml = yaml.safe_load(file)
+            config_yaml = self._normalizeConfigYaml(yaml.safe_load(file))
 
             self.simulator_info = config_yaml['simulator']
 
@@ -119,6 +119,99 @@ class Config(Common):
         # set update_flg
         self.update_flg = False
         return
+
+    @staticmethod
+    def _normalizeConfigYaml(config_yaml):
+        """Convert the public config schema into the legacy internal shape.
+
+        The rest of the application and saved run snapshots continue to use
+        the established ``*_info`` dictionaries. Keeping this boundary in one
+        place lets the human-facing YAML evolve without changing controller
+        behavior or result-directory identity.
+        """
+        if 'experiment' not in config_yaml:
+            # Keep compatibility with previously copied configurations.
+            return config_yaml
+
+        experiment = config_yaml['experiment']
+        simulation = config_yaml['simulation']
+        runtime = simulation.get('runtime', {})
+        controller = config_yaml['controller']
+        method = controller['type']
+
+        simulator_info = {
+            'control_method': method,
+            'seed': experiment['seed'],
+            'layout_name': experiment['layout'],
+            'inflow_name': experiment['inflow'],
+            'simulation_time': simulation['duration_seconds'],
+            'time_step': simulation['time_step_seconds'],
+            'num_red_steps': simulation['red_steps'],
+            'max_workers': simulation['max_workers'],
+            'debug': {'flg': runtime.get('debug_enabled', False)},
+            'config_change': {'flg': runtime.get('config_reload_enabled', False)},
+        }
+
+        drl = copy.deepcopy(controller.get('drl', {}))
+        if drl:
+            drl['simulation_type'] = drl.pop('mode')
+            drl['num_phases'] = drl.pop('phases')
+            drl['stop'] = drl.pop('stopping')
+            drl['stop']['episode'] = drl['stop'].pop('episodes')
+            drl['training'] = drl.pop('learning')
+            drl['duration_steps'] = drl.pop('decision_duration_steps')
+            drl['state'] = drl.pop('observation')
+            drl['action'] = drl.pop('exploration')
+            drl['framework'] = drl.pop('algorithm')
+            drl['architecture'] = drl.pop('network')
+            augmentation = drl.pop('augmentation')
+            drl['data_augmentation'] = {'flg': augmentation['enabled']}
+            if 'buffer' in drl['framework'].get('apex', {}):
+                priority_reset = drl['framework']['apex']['buffer']['priority']['reset']
+                if 'interval' in priority_reset:
+                    priority_reset['episode'] = {'interval': priority_reset.pop('interval')}
+
+        method_key_map = {
+            'mpc': 'mpc',
+            'scoot': 'scoot',
+            'scoot_legacy': 'scoot_legacy',
+            'max_pressure': 'max_pressure',
+        }
+        method_info = copy.deepcopy(controller.get(method, {}))
+        if method == 'mpc' and method_info.get('bc_buffer'):
+            method_info['bc_buffer']['flg'] = method_info['bc_buffer'].pop('enabled')
+        elif method == 'scoot' and method_info.get('offset'):
+            method_info['offset']['flg'] = method_info['offset'].pop('enabled')
+        elif method == 'scoot_legacy':
+            for section in ('split', 'pass', 'blocked', 'queue'):
+                # Legacy switches are nested under emergency adjustments.
+                for adjustment in method_info.get('adjustment', {}).values():
+                    emergency = adjustment.get('emergency', {})
+                    if section in emergency and 'enabled' in emergency[section]:
+                        emergency[section]['flg'] = emergency[section].pop('enabled')
+
+        outputs = config_yaml['outputs']
+        save_info = {
+            'common': {
+                'performance_metrics': outputs['performance_metrics'],
+                'road_scale_flg': outputs['road_level_metrics_enabled'],
+            },
+            'drl': {
+                'model': outputs['drl']['model_enabled'],
+                'buffer': outputs['drl']['replay_buffer_enabled'],
+            },
+        }
+
+        normalized = {
+            'simulator': simulator_info,
+            'save': save_info,
+            method_key_map.get(method, method): method_info,
+        }
+        if method == 'drl':
+            normalized['drl'] = drl
+        elif method not in method_key_map:
+            raise NotImplementedError(f"Not supported control method: {method}")
+        return normalized
         
     def _initSaveDirPathMap(self):
         self.save_dir_path_map = {}

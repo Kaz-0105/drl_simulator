@@ -58,7 +58,7 @@ uv remove <パッケージ名>
 uv run main.py
 ```
 
-実行すると Vissim が起動してレイアウトを読み込み，`simulator.time_step` 秒ずつシミュレーションを進めながら信号を制御します。
+実行すると Vissim が起動してレイアウトを読み込み，`simulation.time_step_seconds` 秒ずつシミュレーションを進めながら信号を制御します。
 
 - Vissim の COM に接続できないときは，60 秒おきに再接続を試みます。
 - 開始直後に 1 秒だけ進めて全信号を赤にし，信号の操作権を Python 側に移してから制御を始めます。
@@ -66,56 +66,53 @@ uv run main.py
 
 | 制御手法 | 1 回の実行で回すシミュレーション |
 | --- | --- |
-| `mpc` / `scoot` / `scoot_legacy` | 1 回（`simulation_time` 秒）で終了 |
+| `mpc` / `scoot` / `scoot_legacy` | 1 回（`simulation.duration_seconds` 秒）で終了 |
 | `drl`（`test`） | 1 回で終了 |
-| `drl`（`train`） | 1 エピソードごとに Vissim を開き直し，`drl.stop` の条件を満たすまで繰り返す |
+| `drl`（`train`） | 1 エピソードごとに Vissim を開き直し，`controller.drl.stopping` の条件を満たすまで繰り返す |
 
 ## 設定ファイル（config.yaml）
 
 設定はすべて [config/config.yaml](config/config.yaml) で行います。**各項目の意味・選べる値・コードでの使われ方・保存先フォルダとの関係は [config/README.md](config/README.md) にまとめています。**
 
-`config.yaml` は次のセクションに分かれていて，`simulator.control_method` で選んだ手法のセクションだけが読まれます。
+`config.yaml` は次の 4 つのトップレベルセクションに分かれています。`controller.type` で選んだ手法の設定を使います。
 
 | セクション | 内容 |
 | --- | --- |
-| `simulator` | 制御手法・レイアウト・流入パターン・シード・シミュレーション時間・時間刻みなど，全手法に共通の設定 |
-| `drl` | 学習とテストの切り替え，終了条件，学習のハイパーパラメータ，Ape-X，状態量，探索，報酬，Q ネットワークの構造 |
-| `mpc` | 予測ホライズン，最適化結果の使い方，現示の数，目的関数 |
-| `scoot` | ステージの並びと初期の長さ，サイクル長の範囲，車群分散モデル，飽和交通流率，Split・Offset・Cycle の最適化 |
-| `scoot_legacy` | 旧 SCOOT のスプリット・サイクル長の初期値と上下限，調整の閾値 |
-| `max_pressure` | 現示を選び直す間隔，数える車両，現示の数 |
-| `save` | 保存する評価指標の選択 |
+| `experiment` | レイアウト・流入パターン・シード |
+| `simulation` | シミュレーション時間・時間刻み・並列数・ランタイム設定 |
+| `controller` | DRL / MPC / SCOOT / Max-Pressure の方式選択と方式別設定 |
+| `outputs` | 保存する評価指標の選択 |
 
 実験ごとによく変えるのは次の項目です。
 
 | キー | 説明 |
 | --- | --- |
-| `simulator.control_method` | `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure` |
-| `simulator.layout_name` | レイアウトのディレクトリ名（例: `7-4-1`）。`layout/` 以下から名前で探すので，グループのディレクトリは書かない |
-| `simulator.inflow_name` | 流入パターン名（例: `balanced_800`） |
-| `simulator.seed` | Vissim の乱数シード（DRL の `train` では使わない） |
-| `simulator.simulation_time` | 1 回のシミュレーションの長さ [s]。動作確認では 200 秒程度に短くする |
-| `drl.simulation_type` | `train`（学習）/ `test`（評価） |
-| `drl.stop.episode` | 学習を終える累計エピソード数。続けて学習するときは増やす |
+| `controller.type` | `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure` |
+| `experiment.layout` | レイアウトのディレクトリ名（例: `7-4-1`）。`layout/` 以下から名前で探すので，グループのディレクトリは書かない |
+| `experiment.inflow` | 流入パターン名（例: `balanced_800`） |
+| `experiment.seed` | Vissim の乱数シード（DRL の `train` では使わない） |
+| `simulation.duration_seconds` | 1 回のシミュレーションの長さ [s]。動作確認では 200 秒程度に短くする |
+| `controller.drl.mode` | `train`（学習）/ `test`（評価） |
+| `controller.drl.stopping.episodes` | 学習を終える累計エピソード数。続けて学習するときは増やす |
 
-`simulator.num_red_steps` や `drl.num_phases`（`train` のとき）など，書き換えても今のコードでは効かない項目があります。一覧は [config/README.md の注意](config/README.md#注意-値を変えても効かない項目) を参照してください。
+`simulation.red_steps` や `controller.drl.phases`（`train` のとき）など，書き換えても今のコードでは効かない項目があります。一覧は [config/README.md の注意](config/README.md#注意-値を変えても効かない項目) を参照してください。
 
 ## DRL の学習とテスト
 
-### 学習（`simulation_type: train`）
+### 学習（`mode: train`）
 
 - 交差点の形（道路数と車線数）ごとに 1 つの Q ネットワーク（マスターエージェント）を持ち，同じ形の交差点のエージェントがそれを共有して学習します。
 - 学習データは `data/drl/simulator_<N>/config_<N>/` に保存されます。`simulator_<N>` と `config_<N>` は，その中の `config.yaml` に書かれた設定ごとに作られます。
 - **同じ設定で実行すると，前回の続きから学習を再開します**（モデル・オプティマイザ・エピソード数を読み込む）。最初から学習し直したいときは，対応する `config_<N>` を消すか，設定を変えてください。
-- `stop.episode` は**これまでの累計**のエピソード数です。保存済みのエピソード数がこれを超えていると `ValueError` で止まります。続けて学習するときは `stop.episode` を増やします。
+- `stopping.episodes` は**これまでの累計**のエピソード数です。保存済みのエピソード数がこれを超えていると `ValueError` で止まります。続けて学習するときは `stopping.episodes` を増やします。
 - フォルダを選ぶときの照合には `layout_name` と `inflow_name` を使いません。そのため，**別のレイアウトでも交差点の形が同じなら同じモデルを使い回します**。
 - 探索率 ε は交差点ごとに `layout/<グループ>/<layout_name>/epsilons.csv` で指定します（1 行目が交差点 1）。エピソードごとに 1 行ずつずらして割り当てるので，各交差点がいろいろな ε で学習します。
 - 学習中は評価指標（`data/performance_metrics`）を保存しません。
 
-### テスト（`simulation_type: test`）
+### テスト（`mode: test`）
 
-- `train` と同じ `drl` の設定のまま `simulation_type` だけを `test` にして実行すると，学習済みのモデルを読み込んで 1 回だけシミュレーションします。
-- ε は 0（常に Q 値が最大の現示を選ぶ）で，シードは `simulator.seed` を使います。
+- `train` と同じ `controller.drl` の設定のまま `mode` だけを `test` にして実行すると，学習済みのモデルを読み込んで 1 回だけシミュレーションします。
+- ε は 0（常に Q 値が最大の現示を選ぶ）で，シードは `experiment.seed` を使います。
 - 結果は `data/performance_metrics` に保存されます。
 
 ## 出力データ
