@@ -88,7 +88,7 @@ feature           ●──●    ●●         <Issue番号>-<説明（-区切
 
 - 作業ブランチ名は `<Issue番号>-<説明>` とし，説明は英小文字の単語を `-` でつなぐ（例: `143-add-reward-type`）。Issue がない場合は番号を省略する（例: `update-branch-naming`）。
 - 作業ブランチ → `develop` へは，Pull Request を作らずにローカルでマージして push してよい（Claude も確認なしで実施してよい）。
-- `develop` が安定したら `develop` → `main` へ Pull Request でマージする。`main` への push・マージは必ずユーザーの確認を取る。
+- `develop` が安定したら `develop` → `main` へ，Pull Request を作らずにローカルでマージして push してよい。ただし Claude は実施前に必ずユーザーの確認を取る。
 - `main` と `develop` で直接作業しない。作業を始める前に必ずブランチを切る。
 
 ```bash
@@ -102,6 +102,12 @@ git switch develop
 git pull origin develop
 git merge 143-add-reward-type
 git push origin develop
+
+# developが安定したらmainへ取り込んでpush（Claudeはユーザーの確認後に実施）
+git switch main
+git pull origin main
+git merge develop
+git push origin main
 ```
 
 ## コミット規約
