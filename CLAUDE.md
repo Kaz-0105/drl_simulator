@@ -10,6 +10,7 @@ PTV Vissim（COM API 経由）を用いた信号機制御シミュレーター�
 - `drl`  : 深層強化学習（Ape-X ベースの DQN 系，PyTorch）
 - `mpc`  : モデル予測制御
 - `scoot`: SCOOT 方式の適応制御
+- `max_pressure`: Max-Pressure 制御（Varaiya 2013。各交差点で上流と下流の車両数の差が最大のフェーズを選ぶ）
 
 <!-- TODO: 研究の目的・評価指標（遅延，待ち台数など）を 1〜2 行で追記 -->
 
@@ -34,7 +35,7 @@ uv run main.py
 
 設定はすべて [config/config.yaml](config/config.yaml) で行う。主な項目:
 
-- `simulator.control_method`: `drl` / `mpc` / `scoot`
+- `simulator.control_method`: `drl` / `mpc` / `scoot` / `max_pressure`
 - `simulator.layout_name`: `layout/` 以下のディレクトリ名（例: `9-4-1`）
 - `simulator.inflow_name`: 流入パターン名（例: `balanced_800`）
 - `simulator.max_workers`: 並列実行数
@@ -68,7 +69,7 @@ uv run pytest --update-snapshots          # 特性テストの期待値（tests/
 | `main.py` | エントリポイント。`objects.vissim.Vissim` を生成して `run()` |
 | `config/` | `config.yaml`（実験設定），`figure_config.yaml`（図の体裁），`meta/`（フェーズ・右左折率の定義） |
 | `libs/` | 共通基盤（`Common`, `Object`, `Container`, `Executor`, `SharedResources` など） |
-| `objects/` | シミュレーション要素（交差点・道路・リンク・信号）と制御器（DRL エージェント，MPC，SCOOT） |
+| `objects/` | シミュレーション要素（交差点・道路・リンク・信号）と制御器（DRL エージェント，MPC，SCOOT，Max-Pressure） |
 | `objects/neural_networks/` | DRL のネットワーク定義（`apex/`） |
 | `layout/<name>/` | 道路網ごとの Vissim ファイル（`network.inpx` 等）と CSV（`roads.csv`, `intersections.csv` など） |
 | `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
