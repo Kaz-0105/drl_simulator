@@ -233,12 +233,15 @@ class Network(Common):
             record_df = None
             for data_collection_point in road.data_collection_points.getAll():
                 if data_collection_point.get('type') != 'intersection': continue
+                if data_collection_point.data_collection_measurement is None: continue
                 tmp_record_df = data_collection_point.get('num_vehs_record')
 
                 if record_df is None:
                     record_df = tmp_record_df.copy()
                 else:
                     record_df['num_vehs'] = record_df['num_vehs'].add(tmp_record_df['num_vehs'], fill_value=0)
+
+            if record_df is None: continue
             
             self.outflow_records_map['roads'][road.get('id')] = record_df
         
@@ -269,6 +272,17 @@ class Network(Common):
 
         for road in self.roads.getAll():
             if road.delay_measurements.count() == 0:
+                if road.has('output_intersection'):
+                    time = self.queue_records_map['roads'][road.get('id')]['time'].values
+                    data = {'time': time}
+                    for route_id in range(1, road.output_intersection.get('num_roads')):
+                        data[f'route_{route_id}'] = np.zeros(len(time))
+                    data.update({
+                        'avg_1': np.zeros(len(time)),
+                        'avg_2': np.zeros(len(time)),
+                        'max': np.zeros(len(time)),
+                    })
+                    self.delay_records_map['roads'][road.get('id')] = pd.DataFrame(data)
                 continue
 
             if not road.has('output_intersection'):

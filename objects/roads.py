@@ -101,7 +101,14 @@ class Road(Object):
         for data_collection_point in self.data_collection_points.getAll():
             if data_collection_point.get('type') != 'input':
                 continue
-            return data_collection_point.get('flow_rate')
+            if data_collection_point.data_collection_measurement is not None:
+                return data_collection_point.get('flow_rate')
+
+        # Some layouts have an input data collection point without a linked measurement.
+        # Use the configured vehicle input volume (veh/h) when no detector is available.
+        if self.inflow_volume is not None:
+            return self.inflow_volume / 3600
+
         raise Exception(f"No input type data collection point found for Road {self.id}")
     
     @property

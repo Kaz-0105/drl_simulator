@@ -42,7 +42,7 @@ class DataCollectionPoint(Object):
     @property
     def current_num_vehs(self):
         if self.data_collection_measurement is None:
-            raise Exception(f"No single type data collection measurement found for DataCollectionPoint {self.id}, so current number of vehicles is not available")
+            return 0
         
         return self.data_collection_measurement.get('current_num_vehs')
     

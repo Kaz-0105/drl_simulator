@@ -70,7 +70,7 @@ class Vissim(Common):
                 self.com = coded_call(
                     ErrorCode.VISSIM_CONNECT,
                     f'Vissim COM connection failed (attempt {attempt}/{self.MAX_COM_RETRIES})',
-                    win32com.client.Dispatch, 'Vissim.Vissim',
+                    win32com.client.DispatchEx, 'Vissim.Vissim',
                 )
                 break
             except Exception:

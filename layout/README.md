@@ -99,7 +99,7 @@ Vissim を動かすと，`vissim/` に `network_001.err` や `network.results/` 
 
 | レイアウト | 交差点 | 道路 | 道路 type | 右折分岐 | 右左折率 | 流入パターン | mpc / scoot / max_pressure | drl |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [1-4-1](1-intersection/1-4-1/) | 1 | 8 | 1 | あり | 2（左折が多い） | A | ○ | ×（`epsilons.csv` なし） |
+| [1-4-1](1-intersection/1-4-1/) | 1 | 8 | 1 | あり | 2（左折が多い） | A | ○ | ○ |
 | [7-4-1](7-intersections/7-4-1/) | 7 | 56 | 1 | あり | 交差点 i にテンプレート i（1〜7） | A, B, `unbalanced` | ○ | ○ |
 | [7-4-1-sb](7-intersections/7-4-1-sb/) | 7 | 56 | 1 | 短い（30 m） | 同上 | A, B, `unbalanced` | ○ | ○ |
 | [7-4-1-nb](7-intersections/7-4-1-nb/) | 7 | 56 | 3 | なし | 同上 | `balanced_400`, A, B, `unbalanced` | ○ | ○ |
