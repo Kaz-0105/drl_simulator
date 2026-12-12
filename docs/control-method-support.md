@@ -4,7 +4,7 @@
 
 - 作成日: 2026-12-12
 - 対象: `develop`（6c9540718）時点のコード
-- 調べ方: コードと設定を読み，`layout/*/network.inpx` の connector を数えただけで，Vissim では動かしていない。「動く」と書いた組み合わせも，回して確かめたものではない。
+- 調べ方: コードと設定を読み，`layout/*/*/vissim/network.inpx` の connector を数えただけで，Vissim では動かしていない。「動く」と書いた組み合わせも，回して確かめたものではない。
 - 関連: [drl-3-5-road-support.md](drl-3-5-road-support.md)（DRL を三差路・五差路で動かすために直す箇所）
 
 ## まとめ

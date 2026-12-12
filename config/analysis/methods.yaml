@@ -1,0 +1,75 @@
+# 分析で使う手法の定義（docs/analysis-plan.md の「手法の定義」）
+#
+# where: 一覧表（analysis/catalog.py）の絞り込み条件。指定したキーだけを比べる。
+#   control_method, layout, inflow, simulator_id, config_id, intersection: ディレクトリから
+#   sim.<キー>: simulator_*/config.yaml のキー
+#   cfg.<キー>: <手法>/config_*/config.yaml のキー
+#   値の書き方: 値 / {in: [...]} / {exists: true | false}
+# 学習率・報酬・seed など全手法に共通の条件は，ここではなくレポートの共通設定に書く。
+# 色と並び順（書いた順）はどの図でも共通にする。
+
+methods:
+  scoot:
+    label: SCOOT
+    color: '#000000'
+    where:
+      control_method: scoot
+      cfg.stages: {exists: true}     # 新しい SCOOT だけ（docs/scoot-rerun-plan.md）
+  scoot_legacy:
+    label: SCOOT (legacy)
+    color: '#999999'
+    where:
+      control_method: scoot_legacy
+  max_pressure:
+    label: Max-Pressure
+    color: '#CC79A7'
+    where:
+      control_method: max_pressure
+  mpc_4:
+    label: MPC (4-phase)
+    color: '#56B4E9'
+    where:
+      control_method: mpc
+      cfg.phases.4-road: 4
+      cfg.objective_function.signal_change.weight: 12
+  mpc_8:
+    label: MPC (8-phase)
+    color: '#0072B2'
+    where:
+      control_method: mpc
+      cfg.phases.4-road: 8
+      cfg.objective_function.signal_change.weight: 10
+  mpc_17:
+    label: MPC (17-phase)
+    color: '#009E73'
+    where:
+      control_method: mpc
+      cfg.phases.4-road: 17
+      cfg.objective_function.signal_change.weight: 10
+  # DRL の 3 手法は，提案手法から状態または行動を 1 つずつ減らした比較（アブレーション）
+  drl_macro:
+    label: DRL (macro state)
+    color: '#F0E442'
+    where:
+      control_method: drl
+      cfg.state.vehicle.position: false
+      cfg.state.vehicle.speed: false
+      cfg.state.vehicle.route: false
+  drl_4phase:
+    label: DRL (4-phase)
+    color: '#E69F00'
+    where:
+      control_method: drl
+      cfg.state.vehicle.position: true
+      cfg.state.vehicle.speed: true
+      cfg.state.vehicle.route: true
+      cfg.num_phases: 4
+  drl_proposed:
+    label: DRL (proposed)
+    color: '#D55E00'
+    where:
+      control_method: drl
+      cfg.state.vehicle.position: true
+      cfg.state.vehicle.speed: true
+      cfg.state.vehicle.route: true
+      cfg.num_phases: 17

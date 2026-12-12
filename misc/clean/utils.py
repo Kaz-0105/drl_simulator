@@ -35,9 +35,8 @@ def clean_performance_metric_dir():
 def clean_layout_dir():
     layout_dir_path = root_dir_path / 'layout'
 
-    for tmp_layout_dir in layout_dir_path.iterdir():
-        if not tmp_layout_dir.is_dir():
-            continue
+    # Vissim writes its outputs next to network.inpx (layout/<group>/<layout_name>/vissim/)
+    for tmp_layout_dir in {inpx_path.parent for inpx_path in layout_dir_path.rglob('network.inpx')}:
 
         # delete *.err files
         for err_file in tmp_layout_dir.glob('*.err'):
