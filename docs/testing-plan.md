@@ -5,7 +5,7 @@
 - 作成日: 2026-12-12
 - 対象: `develop`（cee165cea）時点のコード
 - 関連: [refactoring-plan.md](refactoring-plan.md)（特に「C. ヘキサゴナルアーキテクチャの適用」と「進め方」）
-- 進捗: Phase 0（土台づくり），Phase 1（依存の少ない部分の単体テスト），Phase 2（既存ロジックの特性テスト）を実施済み。次は Phase 3（計算部分の切り出しと TDD）
+- 進捗: Phase 0（土台づくり），Phase 1（依存の少ない部分の単体テスト），Phase 2（既存ロジックの特性テスト），Phase 3（報酬計算の切り出しと TDD）を実施済み。次は Phase 4（COM の境界と偽の COM）
 
 ## 目的
 
@@ -56,7 +56,7 @@ tests/
 │   ├── libs/                # test_common.py, test_container.py, test_executor.py
 │   ├── buffers/             # test_sum_tree.py
 │   ├── neural_networks/     # test_proto_q_net.py
-│   ├── agents/              # test_reward.py, test_rotate_state.py
+│   ├── agents/              # test_reward.py（特性），test_reward_functions.py（仕様），test_rotate_state.py
 │   ├── controllers/         # test_new_mpc_matrices.py, test_scoot.py
 │   └── helpers/             # test_snapshot.py
 ├── integration/             # 偽の COM を使った Network の組み立て
@@ -172,7 +172,7 @@ class StubBuffer(Common):
 
 1. ~~**`NewMpcController._updateD1` が別の車両の信号 ID を使う**~~ → 修正済み。単一車線の分岐のループが `for idx in range(...)` で `vehicle_row` を更新せず，直前に処理した組み合わせ（別の道路のこともある）の最後の車両の信号 ID が入っていた。4c5413ea6 で変数名を変えたときに `iterrows()` が消えたもので，`iterrows()` に戻した。`test_d1_of_single_lane_combination_uses_each_vehicle_signal`
 2. ~~**右折分岐のない道路で `NewMpcController` が落ちる**~~ → 1 と同じ原因で，1 の修正で直った。`test_traffic_flow_model_of_road_without_branch`
-3. **speedy_vehicles 報酬が各計測点の最後の計測器しか数えない**。`num_vehs_record` を読む行が計測器のループの外にあり，`'multiple'` の計測器も除外されない。`test_speedy_vehicles_reward_counts_only_last_measurement_of_each_point`
+3. **speedy_vehicles 報酬が各計測点の最後の計測器しか数えない**。`num_vehs_record` を読む行が計測器のループの外にあり，`'multiple'` の計測器も除外されない。`test_speedy_vehicles_reward_counts_only_last_measurement_of_each_point`（Phase 3 の後は `LocalAgent._collectSpeedyPassCounts` にこの挙動が残っている）
 4. **回転後の state の `intersection` の形が違う**。元は `(1, 17)`，`_rotateState` の後は `(17,)`（`unsqueeze` していない）。`test_rotated_intersection_is_not_unsqueezed`
 5. **space 報酬は使われていない**。`road_max_queue_map` を設定する場所がなく，`_initProps` も `reward_type: space` を受け付けない。
 
@@ -198,12 +198,21 @@ def _getWaitingVehiclesReward(self):
 - 切り出した直後に Phase 2 の特性テストが通ることを確認する（挙動が変わっていないことの確認）。
 - その後，切り出した関数に対して仕様を表すテスト（「全車両が待っていれば -1」「車両がいなければ 0」など）を足す。
 - **ここから先の新機能は TDD で書く。** 例: 新しい報酬タイプを追加するときは，
-  1. `tests/unit/agents/test_reward.py` に期待する値のテストを書き，失敗することを確認する
+  1. `tests/unit/agents/test_reward_functions.py` に期待する値のテストを書き，失敗することを確認する
   2. `objects/rewards.py` に関数を実装してテストを通す
   3. `LocalAgent._getReward` の分岐に追加する
   4. `config.yaml` に設定値を追加する（ハードコードしない）
 
 完了条件: 報酬計算が関数として切り出され，新しい報酬タイプを Vissim なしで開発できる。
+
+#### 実施内容
+
+- [objects/rewards.py](../objects/rewards.py) に報酬 4 種類（waiting_vehicles, speedy_vehicles, space, throughput）と，waiting_vehicles のスケーラ（tanh, tanh_linear）を関数として切り出した。入力は `vehicles_df_map`，通過台数のリスト（`PassCount`），道路ごとの辞書（`spillback_flg_map`, `max_speed_map` など）。
+- `LocalAgent` 側は値を集めて渡すだけにした。通過台数は `_collectPassCounts`（waiting_vehicles, throughput），`_collectSpeedyPassCounts`（speedy_vehicles。Phase 2 の 3 の挙動のまま）で集める。`WaitingVehiclesRewardScaler.forward` は関数を呼んで float を返す。
+- 足し算の順序を変えず，Phase 2 のスナップショットは作り直さずに通った（挙動が変わっていないことの確認）。
+- 削除した `_getWeightArray` / `_getMovementBonusArray` / `_getSpillbackBonusArray` のテストは関数のテストに移した。
+- 仕様テスト [test_reward_functions.py](../tests/unit/agents/test_reward_functions.py): 進路の振り分け（十字路・三差路），重みの半減，「全車両が待てば -1・待たなければ 1」「車両も通過もなければ 0」，通過・movement・spillback ボーナスの掛かり方，報酬が -1〜1 に収まること（乱数の入力 50 通り），スケーラの中心と単調性，speedy のしきい値（ちょうどは遅い側），space・throughput の値。
+- 特性テスト（[test_reward.py](../tests/unit/agents/test_reward.py)）は `LocalAgent` を通した値の固定として残す。新しい報酬は仕様テストに書く。
 
 ### Phase 4: COM の境界と偽の COM
 
