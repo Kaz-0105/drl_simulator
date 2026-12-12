@@ -25,7 +25,7 @@ PTV Vissim を COM API 経由で動かし，信号機の制御手法を切り替
 - **Windows**（Vissim と `pywin32` の COM 呼び出しを使うため，Linux / Mac では動きません）
 - **PTV Vissim**（COM サーバ `Vissim.Vissim` として登録されていること）
 - **Python 3.11**（`.python-version` で指定。uv が自動で取得します）
-- **GPU（任意）**: CUDA が使えれば自動で使います。torch は CUDA 11.8 版を PyTorch の index から取得します
+- **GPU（任意）**: CUDA が使えれば自動で使います。torch は CUDA 12.6 版（cu126）を PyTorch の index から取得します
 
 ## セットアップ
 
