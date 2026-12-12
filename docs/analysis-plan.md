@@ -75,7 +75,7 @@
 | B. 条件への依存 | なし（`weight_comparison` は作り方が残っていない） | ★流入量を横軸にした指標の折れ線（手法別），★パラメータを変えたときの比較（`weight_comparison` の一般化），レイアウトの比較 |
 | C. 時間変化 | 道路網・交差点・道路・車線の時系列，2 指標の軌跡 | 単位（道路網・交差点・道路・車線）を引数で選べる 1 つの時系列図にまとめる。手法の差の時系列 |
 | D. 空間の違い | なし（交差点ごとの値は箱ひげ図の点として出るだけ） | ★交差点 × 手法のヒートマップ，道路網の上に交差点の値を色で示す図（`intersections.csv` の `name` を格子の位置として使えるか要確認） |
-| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率 | ★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），フェーズの切り替え回数・継続時間の分布，青時間の割合（`green_rate_comparison` を作り直す） |
+| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率（`phase_outflow` は提案手法と `drl_4phase` の比較だけ） | ★`phase_outflow` を任意の 2 手法の比較にし，状態を減らした `drl_macro` とも比べられるようにする，★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），フェーズの切り替え回数・継続時間の分布，青時間の割合（`green_rate_comparison` を作り直す） |
 | F. 学習過程 | 報酬の推移 | ★学習の記録（`session.csv` の待ち行列長・更新間隔・エポック数，`epsilon_record.csv`。`training_record` を作り直す），`active_phases.csv` の推移 |
 | G. 計算コスト | MPC の計算時間の分布 | 手法ごとの計算時間の比較（DRL の推論時間は `calc_time.csv` に保存済み。SCOOT・Max-Pressure は保存していない） |
 | 表 | 統計量，順位，外れ値，報酬の統計量 | 論文用の表（平均 ± 標準偏差，改善率）を LaTeX でも出せるようにする |
@@ -147,7 +147,7 @@ data/drl/.../session/...      ─┼─▶ catalog（一覧表） ─▶ methods
 | `simulator_id`，`control_method`，`config_id` | `1`，`drl`，`3` | ディレクトリ名 |
 | `intersection` | `1` | ディレクトリ名 |
 | `path` | 結果のディレクトリ | — |
-| `cfg.<キー>` | `cfg.drl.reward.type` | `simulator_*/config.yaml` と `config_*/config.yaml` を平らにしたもの |
+| `sim.<キー>`，`cfg.<キー>` | `sim.time_step`，`cfg.reward.type` | `simulator_*/config.yaml` と `config_*/config.yaml` をそれぞれ平らにしたもの |
 
 - 走査は数千ディレクトリになるので，結果を `data/analysis/.cache/catalog.parquet` に保存し，ディレクトリの更新時刻が変わったときだけ作り直す。
 - 時系列の CSV もキャッシュの対象にするかは，速度を測ってから決める。
@@ -155,6 +155,16 @@ data/drl/.../session/...      ─┼─▶ catalog（一覧表） ─▶ methods
 ### 手法の定義（`config/analysis/methods.yaml`）
 
 手法に表示名を付け，一覧表の絞り込み条件で定義する。**指定したキーだけを比べる**ので，設定項目が増えても昔の結果を読める。
+
+DRL の 3 手法は，提案手法から状態または行動を 1 つずつ減らした比較（アブレーション）になっている。
+
+| 手法 | 状態 | 行動（フェーズ数） | 区別に使うキー（`drl/config_*/config.yaml`） |
+| --- | --- | --- | --- |
+| `drl_proposed`（提案手法） | マクロ＋ミクロ（車両ごとの位置・速度・経路） | 17 | `state.vehicle.{position,speed,route}` がすべて `true`，`num_phases: 17` |
+| `drl_macro`（状態を減らした版） | マクロのみ | 17（提案手法と同じ） | `state.vehicle.{position,speed,route}` がすべて `false` |
+| `drl_4phase`（行動を減らした版） | マクロ＋ミクロ（提案手法と同じ） | 4 | `state.vehicle.{position,speed,route}` がすべて `true`，`num_phases: 4` |
+
+MPC は `mpc/config_*/config.yaml` の `phases.4-road`（4 / 8 / 17）でフェーズ数を区別する。
 
 ```yaml
 methods:
@@ -166,19 +176,40 @@ methods:
     label: MPC (4-phase)
     where:
       control_method: mpc
-      cfg.mpc.num_phases: 4                 # 例。実際のキー名は確認して決める
-      cfg.mpc.objective_function.signal_change.weight: 12
+      cfg.phases.4-road: 4
+      cfg.objective_function.signal_change.weight: 12
   drl_proposed:
     label: DRL (proposed)
     where:
       control_method: drl
-      config_id: 5                          # キーで区別できないときは ID を直接指定してもよい
+      cfg.state.vehicle.position: true
+      cfg.state.vehicle.speed: true
+      cfg.state.vehicle.route: true
+      cfg.num_phases: 17
+  drl_macro:
+    label: DRL (macro state)
+    where:
+      control_method: drl
+      cfg.state.vehicle.position: false
+      cfg.state.vehicle.speed: false
+      cfg.state.vehicle.route: false
+  drl_4phase:
+    label: DRL (4-phase)
+    where:
+      control_method: drl
+      cfg.state.vehicle.position: true
+      cfg.state.vehicle.speed: true
+      cfg.state.vehicle.route: true
+      cfg.num_phases: 4
   max_pressure:
     label: Max-Pressure
     where:
       control_method: max_pressure
 ```
 
+- `cfg.` の後は，その手法の `config_*/config.yaml` の中のキー。`simulator_*/config.yaml` のキーは `sim.` を付けて区別する（上の一覧表の `cfg.<キー>` もこれに合わせる）。
+- 学習率や報酬などの共通の設定は，レポートの `defaults` に `where` として書き，全手法に掛ける（今の分析用 `config.yaml` に `drl` の設定を丸ごと書いている部分の代わり）。
+- 条件だけで区別できないときは，`config_id` を直接指定してもよい。
 - 1 つの手法に複数の `config_id` が当てはまるときは警告を出し，どれを使ったかを出力の記録（後述）に残す。
 - 色と並び順も `methods.yaml` で決め，どの図でも同じ手法は同じ色にする。
 
@@ -227,7 +258,7 @@ output_dir: data/analysis/reports/paper_2026
 defaults:
   layouts: [9-4-1-c-1, 9-4-1-c-2, 9-4-1-c-3, 9-4-1-c-4]
   inflows: [balanced_500, balanced_600, balanced_700, balanced_800]
-  methods: [scoot, mpc_4, drl_4phase, drl_proposed, max_pressure]
+  methods: [scoot, mpc_4, drl_macro, drl_4phase, drl_proposed, max_pressure]
   metrics: [queue_avg, delay_avg, speed_avg]
   delay_type: 1
   formats: [png, pdf]
@@ -304,7 +335,7 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 1. **置き場所**: トップレベルの `analysis/` でよいか（`misc/analysis/` の中に作り直す案もある）。
 2. **コード規約**: 分析のコードは `Common` / `Container` を継承せず，関数と小さなクラスで書いてよいか（シミュレーションのオブジェクトとは独立しているため）。camelCase の名前は守る。
 3. **出力先**: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする，という分け方でよいか。
-4. **手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。`methods.yaml` の `where` に書けるキーがあるか，`config_id` を直接指定するしかないか。
+4. ~~**手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。~~ → 決定（2026-12-12）: 状態（マクロのみ／ミクロも含む）とフェーズ数で区別する。「手法の定義」の表を参照。
 5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
 6. **古い結果**: `scoot` を作り直す前の結果（`data/` に残っているもの）は，`scoot_legacy` として扱ってよいか。区別する手がかり（保存された `config.yaml` のキーなど）はあるか。
 7. **計算時間の保存**: G のために SCOOT・Max-Pressure の計算時間も保存するよう，シミュレーション側（[objects/network.py](../objects/network.py)）を変えてよいか。
