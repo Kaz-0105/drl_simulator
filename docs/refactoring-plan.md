@@ -102,7 +102,7 @@ self.signal_head = None   # (SignalHead._connectObjects()) で後から埋まる
 #### 実施内容（B-1 / B-2）
 
 - **安全網**: Vissim から道路網の COM の値（初期化で読むものだけ）を JSON に記録し（[tests/helpers/record_vissim_net.py](../tests/helpers/record_vissim_net.py)，[tests/fixtures/vissim_net/](../tests/fixtures/vissim_net/)），偽の `Net` で `Network.buildTopology` を Vissim なしで動かせるようにした（[tests/fakes/vissim_net.py](../tests/fakes/vissim_net.py)）。できあがった全要素の「属性 → 参照先」を，Container の要素の順番まで含めてスナップショットで固定した（[test_network_topology.py](../tests/unit/network/test_network_topology.py)）。対象は今の形式（`link_input_tags/`）で動く 7-4-1 / 7-4-1-nb / 1-4-1。
-  - 9-3-1，9-5-1，4-4-2 などは古い形式（`link_input_tags.csv`）のままで，今の `Config` では読めない。三差路・五差路の確認は，これらを今の形式に直してから行う。
+  - `layout/legacy/` の 9-3-1，9-5-1，4-4-2 などは古い形式（`link_input_tags.csv`）のままで，今の `Config` では読めない。三差路・五差路の確認は，これらを今の形式に直してから行う。
 - **NetworkBuilder**（[objects/network_builder.py](../objects/network_builder.py)）: 作成 → 紐づけ → 検証の 3 段階を 1 か所に並べた。紐づけの順番（Container に入れる順番）は今までと同じにしている。
   - 道路網の Container（`Roads`, `Links`, `Lanes` など 15 クラス）は `upper_object` から `config` と `executor` を受け取るだけにし，`__class__.__name__` による分岐をなくした。台帳の `network` / `com` や，リンクの車線の台帳の `link` などの持ち主は Builder が渡す。
   - 道路網の要素は，コンストラクタで自分の値（`_initProps`）と紐づけの置き場（`_initRelations`。`None` や空の Container）だけを用意する。

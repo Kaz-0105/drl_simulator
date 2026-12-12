@@ -12,6 +12,8 @@ import json
 import sys
 from pathlib import Path
 
+from libs.layout import findLayoutDirPath, getVissimFilePathMap
+
 ROOT_DIR_PATH = Path(__file__).resolve().parents[2]
 OUTPUT_DIR_PATH = ROOT_DIR_PATH / 'tests' / 'fixtures' / 'vissim_net'
 
@@ -102,7 +104,8 @@ def main(layout_names):
     vissim = win32com.client.Dispatch('Vissim.Vissim')
     try:
         for layout_name in layout_names:
-            vissim.LoadNet(str(ROOT_DIR_PATH / 'layout' / layout_name / 'network.inpx'))
+            layout_dir_path = findLayoutDirPath(ROOT_DIR_PATH / 'layout', layout_name)
+            vissim.LoadNet(str(getVissimFilePathMap(layout_dir_path)['inpx']))
             net_info = record_net(vissim.Net)
             output_file_path = OUTPUT_DIR_PATH / f"{layout_name}.json"
             with open(output_file_path, 'w', encoding='utf-8', newline='\n') as f:

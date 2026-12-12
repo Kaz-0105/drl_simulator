@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from libs.layout import findLayoutDirPath
 from objects.network import Network
 from tests.fakes.stubs import StubConfig, StubObject
 from tests.fakes.vissim_com import FakeCom, InlineExecutor
@@ -88,7 +89,7 @@ def _read_csv(path):
 
 def make_topology_config(layout_name, control_method):
     """道路網の初期化で読む設定だけを持つ StubConfig。CSV は `Config` と同じ場所から読む。"""
-    layout_dir_path = ROOT_DIR_PATH / 'layout' / layout_name
+    layout_dir_path = findLayoutDirPath(ROOT_DIR_PATH / 'layout', layout_name)
     meta_dir_path = ROOT_DIR_PATH / 'config' / 'meta'
 
     def num_roads_map(dir_path, prefix):
