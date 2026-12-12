@@ -76,7 +76,7 @@ main ─────────●───────────────
                \              /
 develop ────────●──●──●──●───●────── 開発の統合先
                  \    /  \  /
-feature           ●──●    ●●         <Issue番号>-<camelCaseの説明>
+feature           ●──●    ●●         <Issue番号>-<説明（-区切り）>
 ```
 
 | ブランチ | 役割 | 作成元 | マージ先 |
@@ -84,9 +84,9 @@ feature           ●──●    ●●         <Issue番号>-<camelCaseの説�
 | `main` | 安定版。直接コミットしない | - | - |
 | `develop` | 開発の統合先。直接コミットせず，作業ブランチをマージする | `main` | `main` |
 | `<Issue番号>-<説明>` | 機能追加・修正・実験 | `develop` | `develop` |
-| `hotfix-<説明>` | main の緊急修正 | `main` | `main` と `develop` |
+| `hotfix-<説明（-区切り）>` | main の緊急修正 | `main` | `main` と `develop` |
 
-- 作業ブランチ名は `<Issue番号>-<camelCaseの説明>`（例: `143-addRewardType`）。
+- 作業ブランチ名は `<Issue番号>-<説明>` とし，説明は英小文字の単語を `-` でつなぐ（例: `143-add-reward-type`）。Issue がない場合は番号を省略する（例: `update-branch-naming`）。
 - 作業ブランチ → `develop` へは，Pull Request を作らずにローカルでマージして push してよい（Claude も確認なしで実施してよい）。
 - `develop` が安定したら `develop` → `main` へ Pull Request でマージする。`main` への push・マージは必ずユーザーの確認を取る。
 - `main` と `develop` で直接作業しない。作業を始める前に必ずブランチを切る。
@@ -95,12 +95,12 @@ feature           ●──●    ●●         <Issue番号>-<camelCaseの説�
 # 作業開始
 git switch develop
 git pull origin develop
-git switch -c 143-addRewardType
+git switch -c 143-add-reward-type
 
 # 作業完了後，developへ取り込んでpush
 git switch develop
 git pull origin develop
-git merge 143-addRewardType
+git merge 143-add-reward-type
 git push origin develop
 ```
 
