@@ -1,6 +1,7 @@
 from libs.container import Container
 from libs.object import Object
 from objects.data_collections import DataCollectionPoints
+from objects.road_connections import connect_roads
 
 import pandas as pd
 import re
@@ -120,8 +121,11 @@ class Links(Container):
                 continue
 
             if link.to_link.get('type') in ['main', 'link']:
-                # multiple intersection scenario 
+                # multiple intersection scenario: connector from an output road to the next intersection's input road
                 if link.to_link.road.input_intersection is None:
+                    from_road = link.from_link.get('road')
+                    if from_road is not None:
+                        connect_roads(from_road, link.to_link.road)
                     continue
 
                 link.intersection = link.to_link.road.input_intersection

@@ -210,6 +210,10 @@ class Road(Object):
         # set intersection (Intersection._connectObjects)
         self.input_intersection = None
         self.output_intersection = None
+
+        # set upstream_road and downstream_road (Links._connectObjects(), objects/road_connections.py)
+        self.upstream_road = None
+        self.downstream_road = None
         
         # set queue_counters (QueueCounters._connectObjects)
         self.queue_counters = QueueCounters(self)
