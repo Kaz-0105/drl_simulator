@@ -52,7 +52,7 @@ class NewMpcController(Object):
         self.num_phases = mpc_info['phases'][f"{self.num_roads}-road"]
 
         # set phases
-        self.phases = {phase_id: phase_list for phase_id, phase_list in self.signal_controller.get('phases').items() if phase_id <= self.num_phases}
+        self.phases = {phase_id: phase_list for phase_id, phase_list in self.signal_controller.get('phase_map').items() if phase_id <= self.num_phases}
         
         # set time_step
         simulator_info = self.config.get('simulator_info')
@@ -397,7 +397,7 @@ class NewMpcController(Object):
                 # define wait_link_id and wait_lane_id
                 next_link = road.links[vehicle_row['next_link_id']]
                 if next_link.get('type') == 'connector':
-                    wait_link = next_link.to_links.getAll()[0]
+                    wait_link = next_link.to_link
                     wait_lane = next_link.to_lane
                 elif next_link.get('type') in ['right', 'left']:
                     wait_link = next_link
@@ -2529,7 +2529,7 @@ class NewMpcController(Object):
             else:
                 utilize_phase_ids = [future_phase_ids[-1]] * (self.utilize_steps)
 
-            self.signal_controller.setNextPhases(utilize_phase_ids)
+            self.signal_controller.setPhases(utilize_phase_ids)
             return
         
         # 最適化が成功しているとき
@@ -2551,7 +2551,7 @@ class NewMpcController(Object):
                 utilize_phase_ids = optimized_phase_ids[:(self.remained_steps + self.utilize_steps)]
             
             # 利用する結果をプッシュ
-            self.signal_controller.setNextPhases(utilize_phase_ids)
+            self.signal_controller.setPhases(utilize_phase_ids)
         return
     
     def _updatePhiRecord(self):
@@ -2611,8 +2611,8 @@ class NewMpcController(Object):
             road = self.roads[road_order_id]
             lanes = self.bc_road_lanes_map[road_order_id]
 
-            # direction_signal_value_mapを取得
-            direction_signal_value_map = road.get('direction_signal_value_map')
+            # route_signal_color_mapを取得
+            route_signal_color_map = road.get('route_signal_color_map')
 
             # 信号付近の距離を定義
             v_max = road.get('max_speed')
@@ -2661,7 +2661,7 @@ class NewMpcController(Object):
                         continue
 
                     # 信号が赤の場合は信号待ち（3は青信号，1は赤信号を表す）
-                    signal_value = 3 if row['route_id'] == 0 else direction_signal_value_map[row['route_id']]
+                    signal_value = 3 if row['route_id'] == 0 else route_signal_color_map[row['route_id']]
                     if signal_value == 1:
                         wait_flgs.append(True)
                         continue
