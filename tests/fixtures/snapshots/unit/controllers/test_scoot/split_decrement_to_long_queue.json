@@ -1,0 +1,72 @@
+{
+  "params": {
+    "split": {
+      "1": 9,
+      "2": 6,
+      "3": 10,
+      "4": 5
+    },
+    "cycle": 30
+  },
+  "remain_steps_info": {
+    "cycle": 21,
+    "split": [
+      {
+        "phase": {
+          "from": 1,
+          "to": 3
+        },
+        "steps": 0
+      },
+      {
+        "phase": {
+          "from": 3,
+          "to": 2
+        },
+        "steps": 10
+      },
+      {
+        "phase": {
+          "from": 2,
+          "to": 4
+        },
+        "steps": 16
+      },
+      {
+        "phase": {
+          "from": 4,
+          "to": 1
+        },
+        "steps": 21
+      }
+    ]
+  },
+  "current_split_changes_map": {
+    "queue": 0,
+    "pass": 0,
+    "blocked": 0,
+    "saturation": 1
+  },
+  "signal_calls": [
+    [
+      "set",
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "delete",
+      "end",
+      1
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "current_queue_map": {
+    "1": {
+      "straight": 30.0,
+      "right": 20.0
+    },
+    "2": {
+      "straight": 80.0,
+      "right": 60.0
+    },
+    "3": {
+      "straight": 5.0,
+      "right": 0.0
+    },
+    "4": {
+      "straight": 10.0,
+      "right": 55.0
+    }
+  },
+  "current_max_queue_map": {
+    "1": 0.15,
+    "2": 0.4,
+    "3": 0.1,
+    "4": 0.3
+  },
+  "max_queue_map": {
+    "1": 0.15,
+    "2": 0.4,
+    "3": 0.1,
+    "4": 0.3
+  },
+  "blocked_map": {
+    "1": false,
+    "2": true,
+    "3": false,
+    "4": false
+  }
+}

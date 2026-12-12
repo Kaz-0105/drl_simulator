@@ -1,0 +1,80 @@
+{
+  "phase_change_map": {
+    "1": 2,
+    "2": 2,
+    "3": -2,
+    "4": -1
+  },
+  "params": {
+    "split": {
+      "1": 12,
+      "2": 7,
+      "3": 8,
+      "4": 4
+    },
+    "cycle": 31
+  },
+  "remain_steps_info": {
+    "cycle": 30,
+    "split": [
+      {
+        "phase": {
+          "from": 1,
+          "to": 3
+        },
+        "steps": 12
+      },
+      {
+        "phase": {
+          "from": 3,
+          "to": 2
+        },
+        "steps": 20
+      },
+      {
+        "phase": {
+          "from": 2,
+          "to": 4
+        },
+        "steps": 27
+      },
+      {
+        "phase": {
+          "from": 4,
+          "to": 1
+        },
+        "steps": 31
+      }
+    ]
+  },
+  "current_split_changes_map": {
+    "queue": 0,
+    "pass": 0,
+    "blocked": 0,
+    "saturation": 0
+  },
+  "signal_calls": [
+    [
+      "set",
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "set",
+      [
+        1,
+        1
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "params": {
+    "split": {
+      "1": 10,
+      "2": 5,
+      "3": 10,
+      "4": 5
+    },
+    "cycle": 30
+  },
+  "remain_steps_info": {
+    "cycle": 30,
+    "split": [
+      {
+        "phase": {
+          "from": 1,
+          "to": 3
+        },
+        "steps": 10
+      },
+      {
+        "phase": {
+          "from": 3,
+          "to": 2
+        },
+        "steps": 20
+      },
+      {
+        "phase": {
+          "from": 2,
+          "to": 4
+        },
+        "steps": 25
+      },
+      {
+        "phase": {
+          "from": 4,
+          "to": 1
+        },
+        "steps": 30
+      }
+    ]
+  },
+  "current_split_changes_map": {
+    "queue": 0,
+    "pass": 0,
+    "blocked": 0,
+    "saturation": 0
+  },
+  "signal_calls": [
+    [
+      "set",
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  ],
+  "phases_map": {
+    "1": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "2": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "3": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "4": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  "branch_info_map": {
+    "1": {
+      "pos": 150.0,
+      "length": {
+        "straight": 50.0,
+        "right": 50.0
+      }
+    },
+    "2": {
+      "pos": 150.0,
+      "length": {
+        "straight": 50.0,
+        "right": 50.0
+      }
+    },
+    "3": {
+      "pos": 150.0,
+      "length": {
+        "straight": 50.0,
+        "right": 50.0
+      }
+    },
+    "4": {
+      "pos": 150.0,
+      "length": {
+        "straight": 50.0,
+        "right": 50.0
+      }
+    }
+  },
+  "from_pos_map": {
+    "1": {
+      "straight": 0.0,
+      "right_connector": 150.0,
+      "right_link": 155.0
+    },
+    "2": {
+      "straight": 0.0,
+      "right_connector": 150.0,
+      "right_link": 155.0
+    },
+    "3": {
+      "straight": 0.0,
+      "right_connector": 150.0,
+      "right_link": 155.0
+    },
+    "4": {
+      "straight": 0.0,
+      "right_connector": 150.0,
+      "right_link": 155.0
+    }
+  },
+  "sig_pos_map": {
+    "1": {
+      "straight": 200.0,
+      "right": 200.0
+    },
+    "2": {
+      "straight": 200.0,
+      "right": 200.0
+    },
+    "3": {
+      "straight": 200.0,
+      "right": 200.0
+    },
+    "4": {
+      "straight": 200.0,
+      "right": 200.0
+    }
+  }
+}
