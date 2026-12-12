@@ -48,6 +48,7 @@ def make_vissim(log, num_episodes, config_change_flg):
     vissim.simulation = EpisodeSimulation(log, num_episodes)
     vissim.config = RecordingStub(log, 'config')
     vissim.executor = RecordingStub(log, 'executor')
+    vissim.simulator_port = StubObject(shutdown=lambda: log.append('com.Exit'))
     if config_change_flg:
         vissim.config_change_handler = RecordingStub(log, 'config_change_handler')
     vissim._activate = lambda: setattr(vissim, 'com', RecordingStub(log, 'com')) or log.append('activate')

@@ -54,10 +54,11 @@ class DataCollectionPoint(Object):
         return self.data_collection_measurement.get('num_vehs_record')
     
     def _initProps(self):
-        self.id = self.com.AttValue('No')
+        port = self.network.vissim.simulator_port
+        self.id = port.get_attribute(self.com, 'No')
 
         # set position on the link [m]
-        self.position = float(self.com.AttValue('Pos'))
+        self.position = float(port.get_attribute(self.com, 'Pos'))
 
         # set type (NetworkBuilder._connectDataCollectionPoints())
         self.type = None 
@@ -100,7 +101,11 @@ class DataCollectionMeasurements(Container):
     
     def update(self):
         # get id and the number of vehicles of all measurements in one COM call
-        for measurement_id, num_vehs in self.com.GetMultipleAttributes(('No', 'Vehs(Current, Last, All)')):
+        rows = self.network.vissim.simulator_port.read_attributes(
+            self.com,
+            ('No', 'Vehs(Current, Last, All)'),
+        )
+        for measurement_id, num_vehs in rows:
             measurement = self[measurement_id]
             self.executor.submit(measurement.update, num_vehs)
     
@@ -163,7 +168,7 @@ class DataCollectionMeasurement(Object):
         
 
     def _initProps(self):
-        self.id = self.com.AttValue('No')
+        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
         self.duration_step = int(DataCollectionMeasurement.DURATION / self.time_step)
         self.type = None 
 

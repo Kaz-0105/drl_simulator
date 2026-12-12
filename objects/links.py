@@ -72,23 +72,24 @@ class Link(Object):
 
     def _initProps(self, link_info):
         # set id and input_volume
-        self.id = int(self.com.AttValue('No'))
+        port = self.network.vissim.simulator_port
+        self.id = int(port.get_attribute(self.com, 'No'))
         self.input_volume = link_info['input_volume'] if 'input_volume' in link_info else None
 
         # set type (main, left, right, link, or connector)
         if 'type' in link_info:
             self.type = link_info['type']
-        elif self.com.AttValue('ToLink') is None:
+        elif port.get_attribute(self.com, 'ToLink') is None:
             self.type = 'link'
         else:
             self.type = 'connector'
 
         # set length_info
         self.length_info = {}
-        self.length_info['length'] = float(self.com.AttValue('Length2D'))
+        self.length_info['length'] = float(port.get_attribute(self.com, 'Length2D'))
         if self.type == 'connector':
-            self.length_info['to_pos'] = float(self.com.AttValue('ToPos'))
-            self.length_info['from_pos'] = float(self.com.AttValue('FromPos'))
+            self.length_info['to_pos'] = float(port.get_attribute(self.com, 'ToPos'))
+            self.length_info['from_pos'] = float(port.get_attribute(self.com, 'FromPos'))
 
         return
     
@@ -171,7 +172,10 @@ class Link(Object):
     def _getVehicleDataFromVissim(self):
         # get all attributes of all vehicles on this link in one COM call
         attribute_names = tuple(Link.VEHICLE_ATTRIBUTE_MAP.keys())
-        vehicle_rows = self.com.Vehs.GetMultipleAttributes(attribute_names)
+        vehicle_rows = self.network.vissim.simulator_port.read_vehicle_attributes(
+            self.com,
+            attribute_names,
+        )
 
         self.vehicles_df = {}
 
@@ -291,7 +295,7 @@ class Lane(Object):
         return self.vehicles_df[self.vehicles_df['in_queue']].shape[0]
     
     def _initProps(self):
-        self.id = int(self.com.AttValue('Index'))
+        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'Index'))
         return
     
     def _initRelations(self):
@@ -348,11 +352,3 @@ class Lane(Object):
             return False
         
         return True
-        
-
-
-
-        
-        
-
-        

@@ -76,15 +76,13 @@ class Vissim(Common):
                 self._showInfo('com', retry_count)
                 time.sleep(self.WAIT_TIME)
         
-        # load network and layout
-        self.com.LoadNet(self.layout_file_path_map['inpx'])
-        self.com.LoadLayout(self.layout_file_path_map['layx'])
-
-        # Keep the simulation loop dependent on the port rather than COM details.
+        # Keep simulator lifecycle operations behind the port.
         self.simulator_port = VissimComAdapter(self.com)
-
-        # quick mode
-        self.com.Graphics.SetAttValue('QuickMode', True)
+        self.simulator_port.load(
+            self.layout_file_path_map['inpx'],
+            self.layout_file_path_map['layx'],
+        )
+        self.simulator_port.enable_quick_mode()
 
         # activate simulation and network
         self.simulation.activate(self.simulation_id)
@@ -92,7 +90,7 @@ class Vissim(Common):
         return
 
     def _deactivate(self):
-        self.com.Exit()
+        self.simulator_port.shutdown()
         return
     
     def _showInfo(self, type, value=None):

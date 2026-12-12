@@ -113,17 +113,21 @@ class Network(Common):
         # set input volumes
         for vehicle_input in self.vehicle_inputs.getAll():
             input_volume = vehicle_input.link.get('input_volume')
-            vehicle_input.com.SetAttValue('Volume(1)', input_volume)
+            self.vissim.simulator_port.set_attribute(vehicle_input.com, 'Volume(1)', input_volume)
 
         # set turn ratios
         for vehicle_routing_decision in self.vehicle_routing_decisions.getAll():
             for vehicle_route in vehicle_routing_decision.vehicle_routes.getAll():
-                vehicle_route.com.SetAttValue('RelFlow(1)', vehicle_route.get('turn_ratio'))
+                self.vissim.simulator_port.set_attribute(
+                    vehicle_route.com,
+                    'RelFlow(1)',
+                    vehicle_route.get('turn_ratio'),
+                )
         
         return
     
     def activate(self):
-        self.com = self.vissim.com.Net
+        self.com = self.vissim.simulator_port.get_network()
 
         self._initProps()
         self._initVissimObjects()

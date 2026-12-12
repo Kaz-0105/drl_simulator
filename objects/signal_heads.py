@@ -26,7 +26,7 @@ class SignalHead(Object):
         return
     
     def _initProps(self):
-        self.id = int(self.com.AttValue('No'))
+        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
         self.route_id = None
         return
     

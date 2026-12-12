@@ -34,7 +34,7 @@ class VehicleRoutingDecision(Object):
     
     def _initProps(self):
         # set id
-        self.id = int(self.com.AttValue('No'))
+        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
 
         # set turn_ratios (NetworkBuilder._connectVehicleRoutingDecisions())
         self.turn_ratios = None
@@ -85,7 +85,7 @@ class VehicleRoute(Object):
     
     def _initProps(self):
         # set id
-        self.id = int(self.com.AttValue('No'))
+        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
 
         # set route_id (NetworkBuilder._connectVehicleRoutingDecisions())
         self.route_id = None 
