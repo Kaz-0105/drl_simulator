@@ -1,0 +1,322 @@
+[
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.0,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.0,
+    "flow_rate_type": "float64",
+    "num_records": 1
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.0,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.0,
+    "flow_rate_type": "float64",
+    "num_records": 2
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.16666666666666666,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.16666666666666666,
+    "flow_rate_type": "float64",
+    "num_records": 3
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.125,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.125,
+    "flow_rate_type": "float64",
+    "num_records": 4
+  },
+  {
+    "current_num_vehs": 2,
+    "flow_rate": 0.3,
+    "flow_rate_3": 0.5,
+    "flow_rate_default": 0.3,
+    "flow_rate_type": "float64",
+    "num_records": 5
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.25,
+    "flow_rate_3": 0.3333333333333333,
+    "flow_rate_default": 0.25,
+    "flow_rate_type": "float64",
+    "num_records": 6
+  },
+  {
+    "current_num_vehs": 3,
+    "flow_rate": 0.42857142857142855,
+    "flow_rate_3": 0.8333333333333334,
+    "flow_rate_default": 0.42857142857142855,
+    "flow_rate_type": "float64",
+    "num_records": 7
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.4375,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.4375,
+    "flow_rate_type": "float64",
+    "num_records": 8
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3888888888888889,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.3888888888888889,
+    "flow_rate_type": "float64",
+    "num_records": 9
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 10
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3181818181818182,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.3181818181818182,
+    "flow_rate_type": "float64",
+    "num_records": 11
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.2916666666666667,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.2916666666666667,
+    "flow_rate_type": "float64",
+    "num_records": 12
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.3076923076923077,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.3076923076923077,
+    "flow_rate_type": "float64",
+    "num_records": 13
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.2857142857142857,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.2857142857142857,
+    "flow_rate_type": "float64",
+    "num_records": 14
+  },
+  {
+    "current_num_vehs": 2,
+    "flow_rate": 0.3333333333333333,
+    "flow_rate_3": 0.5,
+    "flow_rate_default": 0.3333333333333333,
+    "flow_rate_type": "float64",
+    "num_records": 15
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3125,
+    "flow_rate_3": 0.3333333333333333,
+    "flow_rate_default": 0.3125,
+    "flow_rate_type": "float64",
+    "num_records": 16
+  },
+  {
+    "current_num_vehs": 3,
+    "flow_rate": 0.38235294117647056,
+    "flow_rate_3": 0.8333333333333334,
+    "flow_rate_default": 0.38235294117647056,
+    "flow_rate_type": "float64",
+    "num_records": 17
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.3888888888888889,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.3888888888888889,
+    "flow_rate_type": "float64",
+    "num_records": 18
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3684210526315789,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.3684210526315789,
+    "flow_rate_type": "float64",
+    "num_records": 19
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 20
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3333333333333333,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.3333333333333333,
+    "flow_rate_type": "float64",
+    "num_records": 21
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3181818181818182,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.3181818181818182,
+    "flow_rate_type": "float64",
+    "num_records": 22
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.32608695652173914,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.32608695652173914,
+    "flow_rate_type": "float64",
+    "num_records": 23
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3125,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.3125,
+    "flow_rate_type": "float64",
+    "num_records": 24
+  },
+  {
+    "current_num_vehs": 2,
+    "flow_rate": 0.34,
+    "flow_rate_3": 0.5,
+    "flow_rate_default": 0.34,
+    "flow_rate_type": "float64",
+    "num_records": 25
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3269230769230769,
+    "flow_rate_3": 0.3333333333333333,
+    "flow_rate_default": 0.3269230769230769,
+    "flow_rate_type": "float64",
+    "num_records": 26
+  },
+  {
+    "current_num_vehs": 3,
+    "flow_rate": 0.37037037037037035,
+    "flow_rate_3": 0.8333333333333334,
+    "flow_rate_default": 0.37037037037037035,
+    "flow_rate_type": "float64",
+    "num_records": 27
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.375,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.375,
+    "flow_rate_type": "float64",
+    "num_records": 28
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.3620689655172414,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.3620689655172414,
+    "flow_rate_type": "float64",
+    "num_records": 29
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 30
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 31
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.0,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 32
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 33
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 34
+  },
+  {
+    "current_num_vehs": 2,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.5,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 35
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.3333333333333333,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 36
+  },
+  {
+    "current_num_vehs": 3,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.8333333333333334,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 37
+  },
+  {
+    "current_num_vehs": 1,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 38
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.6666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 39
+  },
+  {
+    "current_num_vehs": 0,
+    "flow_rate": 0.35,
+    "flow_rate_3": 0.16666666666666666,
+    "flow_rate_default": 0.35,
+    "flow_rate_type": "float64",
+    "num_records": 40
+  }
+]

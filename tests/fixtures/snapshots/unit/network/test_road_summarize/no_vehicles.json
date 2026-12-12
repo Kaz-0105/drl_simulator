@@ -1,0 +1,58 @@
+{
+  "vehicles_df": {
+    "columns": [
+      "id",
+      "position",
+      "length",
+      "in_queue",
+      "speed",
+      "lane_id",
+      "link_id",
+      "road_id",
+      "route_id"
+    ],
+    "dtypes": [
+      "object",
+      "object",
+      "object",
+      "object",
+      "object",
+      "object",
+      "object",
+      "object",
+      "object"
+    ],
+    "index_type": "RangeIndex",
+    "index": [],
+    "values": [],
+    "value_types": []
+  },
+  "route_num_vehs_map": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "route_num_vehs_types": [
+    "int",
+    "int",
+    "int",
+    "int"
+  ],
+  "speed_record_list": [
+    {
+      "time": 11,
+      "value": 50
+    }
+  ],
+  "num_vehs_record_list": [
+    {
+      "time": 11,
+      "value": 0
+    }
+  ],
+  "record_value_types": [
+    "int",
+    "int"
+  ]
+}

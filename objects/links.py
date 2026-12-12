@@ -1,9 +1,9 @@
 from libs.container import Container
 from libs.object import Object
 from objects.data_collections import DataCollectionPoints
+from objects.road_connections import connect_roads
 
 import pandas as pd
-import re
 
 from objects.travel_time_measurements import TravelTimeMeasurements
 
@@ -120,8 +120,11 @@ class Links(Container):
                 continue
 
             if link.to_link.get('type') in ['main', 'link']:
-                # multiple intersection scenario 
+                # multiple intersection scenario: connector from an output road to the next intersection's input road
                 if link.to_link.road.input_intersection is None:
+                    from_road = link.from_link.get('road')
+                    if from_road is not None:
+                        connect_roads(from_road, link.to_link.road)
                     continue
 
                 link.intersection = link.to_link.road.input_intersection
@@ -282,35 +285,46 @@ class Link(Object):
         self.executor.submit(self._makeFormattedVehicleData)
         return
     
+    # 車両データとして Vissim から読む属性と，vehicles_df での列名（この順で列ができる）
+    VEHICLE_ATTRIBUTE_MAP = {
+        'No': 'id',
+        'Pos': 'position',
+        'Length': 'length',
+        'InQueue': 'in_queue',
+        'Speed': 'speed',
+        'Lane': 'lane_id',
+        'VehRoutSta': 'vehicle_route',
+        'NextLink': 'next_link_id',
+    }
+
     def _getVehicleDataFromVissim(self):
+        # get all attributes of all vehicles on this link in one COM call
+        attribute_names = tuple(Link.VEHICLE_ATTRIBUTE_MAP.keys())
+        vehicle_rows = self.com.Vehs.GetMultipleAttributes(attribute_names)
+
         self.vehicles_df = {}
 
-        # get vehicle id list
-        self.vehicles_df['id'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('No')]
-
         # if there is no vehicle, stop early and return
-        if len(self.vehicles_df['id']) == 0:
+        if len(vehicle_rows) == 0:
+            self.vehicles_df['id'] = []
             return
-        
-        # get position, in_queue, speed, lane_id, vehicle_route, and next_link_id list
-        self.vehicles_df['position'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('Pos')]
-        self.vehicles_df['length'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('Length')]
-        self.vehicles_df['in_queue'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('InQueue')]
-        self.vehicles_df['speed'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('Speed')]
-        self.vehicles_df['lane_id'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('Lane')]
-        self.vehicles_df['vehicle_route'] = [tmp_data[1] for tmp_data in self.com.Vehs.GetMultiAttValues('VehRoutSta')]
-        self.vehicles_df['next_link_id'] = [int(tmp_data[1]) if tmp_data[1] != None else None for tmp_data in self.com.Vehs.GetMultiAttValues('NextLink')]
+
+        columns = list(zip(*vehicle_rows))
+        for column_name, values in zip(Link.VEHICLE_ATTRIBUTE_MAP.values(), columns):
+            self.vehicles_df[column_name] = list(values)
+
+        self.vehicles_df['next_link_id'] = [int(value) if value != None else None for value in self.vehicles_df['next_link_id']]
         return
-    
+
     def _makeFormattedVehicleData(self):
         # if there is no vehicle, return empty DataFrame
         if len(self.vehicles_df['id']) == 0:
             self.vehicles_df = pd.DataFrame(columns=[
-                'id', 'position', 'length', 'in_queue', 'speed', 'lane_id', 'link_id', 
+                'id', 'position', 'length', 'in_queue', 'speed', 'lane_id', 'link_id',
                 'next_link_id', 'road_id', 'route_id',
             ])
             return
-        
+
         # get link_id list
         self.vehicles_df['link_id'] = [self.id] * len(self.vehicles_df['id'])
 
@@ -318,21 +332,11 @@ class Link(Object):
         road_id = None if not self.has('road') else self.road.get('id')
         self.vehicles_df['road_id'] = [road_id] * len(self.vehicles_df['id'])
 
-        # reshape lane_id to only lane number
-        self.vehicles_df['lane_id'] = [int(re.match(rf"{self.id}-(\d+)", lane_str).group(1)) for lane_str in self.vehicles_df['lane_id']]
-        
+        # reshape lane_id ("<link_id>-<lane index>") to only lane number
+        self.vehicles_df['lane_id'] = [self._getLaneIndex(lane_str) for lane_str in self.vehicles_df['lane_id']]
+
         # get route_id_list
-        vehicle_routing_decisions = self.links.network.vehicle_routing_decisions
-        route_id_list = []
-        for vehicle_route_str in self.vehicles_df['vehicle_route']:
-            if vehicle_route_str is None:
-                route_id_list.append(0)
-                continue
-            match_obj = re.match(rf"(\d+)-(\d+)", vehicle_route_str)
-            vehicle_route = vehicle_routing_decisions[int(match_obj.group(1))].vehicle_routes[int(match_obj.group(2))]
-            route_id_list.append(vehicle_route.get('route_id'))
-        
-        self.vehicles_df['route_id'] = route_id_list
+        self.vehicles_df['route_id'] = [self._getRouteId(vehicle_route_str) for vehicle_route_str in self.vehicles_df['vehicle_route']]
 
         # remove vehicle_route column
         self.vehicles_df.pop('vehicle_route')
@@ -341,8 +345,30 @@ class Link(Object):
         self.vehicles_df = pd.DataFrame(self.vehicles_df)
         self.vehicles_df = self.vehicles_df.sort_values(by='position', ascending=False)
         self.vehicles_df = self.vehicles_df.reset_index(drop=True)
-    
+
         return
+
+    def _getLaneIndex(self, lane_str):
+        # lane_str is "<link_id>-<lane index>" (e.g. "12-1")
+        link_id_str, _, lane_index_str = lane_str.partition('-')
+        if link_id_str != str(self.id):
+            raise ValueError(f"Lane '{lane_str}' does not belong to Link {self.id}")
+        return int(lane_index_str)
+
+    def _getRouteId(self, vehicle_route_str):
+        # vehicle_route_str is "<vehicle routing decision id>-<vehicle route id>", or None when the vehicle has no route
+        if vehicle_route_str is None:
+            return 0
+
+        # route_id of each vehicle route does not change during the simulation, so cache it for each link
+        route_id_map = self.__dict__.setdefault('route_id_map', {})
+        if vehicle_route_str not in route_id_map:
+            decision_id_str, _, route_id_str = vehicle_route_str.partition('-')
+            vehicle_routing_decisions = self.links.network.vehicle_routing_decisions
+            vehicle_route = vehicle_routing_decisions[int(decision_id_str)].vehicle_routes[int(route_id_str)]
+            route_id_map[vehicle_route_str] = vehicle_route.get('route_id')
+
+        return route_id_map[vehicle_route_str]
 
     @property
     def queue_length(self):

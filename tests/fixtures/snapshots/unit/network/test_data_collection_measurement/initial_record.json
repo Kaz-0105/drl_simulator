@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "time",
+    "num_vehs"
+  ],
+  "dtypes": [
+    "object",
+    "object"
+  ],
+  "index_type": "RangeIndex",
+  "index": [],
+  "values": [],
+  "value_types": []
+}

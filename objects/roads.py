@@ -210,6 +210,10 @@ class Road(Object):
         # set intersection (Intersection._connectObjects)
         self.input_intersection = None
         self.output_intersection = None
+
+        # set upstream_road and downstream_road (Links._connectObjects(), objects/road_connections.py)
+        self.upstream_road = None
+        self.downstream_road = None
         
         # set queue_counters (QueueCounters._connectObjects)
         self.queue_counters = QueueCounters(self)
@@ -236,19 +240,16 @@ class Road(Object):
         return
     
     def summarizeData(self):
-        # initialize vehicles_df
-        self.vehicles_df = None
-        
-        for link in self.links.getAll():
-            # get vehicles_df
-            vehicles_df = link.get('vehicles_df').copy()
+        # collect non-empty vehicles_df of the links
+        link_vehicles_dfs = [link.get('vehicles_df') for link in self.links.getAll() if not link.get('vehicles_df').empty]
 
-            # skip if vehicles_df is empty
-            if vehicles_df.empty:
-                continue
-                
-            # update vehicles_df
-            self.vehicles_df = vehicles_df if self.vehicles_df is None else pd.concat([self.vehicles_df, vehicles_df], ignore_index=True)
+        # concatenate them at once
+        if len(link_vehicles_dfs) == 0:
+            self.vehicles_df = None
+        elif len(link_vehicles_dfs) == 1:
+            self.vehicles_df = link_vehicles_dfs[0].copy()
+        else:
+            self.vehicles_df = pd.concat(link_vehicles_dfs, ignore_index=True)
         
         # sort
         if self.vehicles_df is not None:
@@ -265,8 +266,8 @@ class Road(Object):
         
         # calculate route_num_vehs_map
         self.route_num_vehs_map = {route_id: 0 for route_id in range(self.output_intersection.get('num_roads'))}    
-        for _, vehicle_row in self.vehicles_df.iterrows():
-            self.route_num_vehs_map[vehicle_row['route_id']] += 1
+        for route_id, num_vehs in self.vehicles_df['route_id'].value_counts(sort=False).items():
+            self.route_num_vehs_map[route_id] += int(num_vehs)
 
         # update speed_record_list
         self.speed_record_list.append({
