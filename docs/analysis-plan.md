@@ -3,7 +3,7 @@
 `misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
 
 - 作成日: 2026-12-12
-- 状態: 段階 1 まで実装済み（2026-12-12）。未決事項は末尾の「決めること」
+- 状態: 段階 2 まで実装済み（2026-12-12）。未決事項は末尾の「決めること」
 - 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
 - 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
 
@@ -94,9 +94,11 @@ analysis/
 ├── metrics.py            # 指標の定義（列名・単位・良い向き・ラベル）
 ├── loaders.py            # 一覧表の行から，時系列・要約値・学習記録を読み込む
 ├── summaries.py          # 時系列 → シナリオごとの要約値，改善率，順位
-├── style.py              # 図の体裁（libs/figure_config.py を移す）
+├── style.py              # 図の体裁（libs/figure_config.py を移したもの。段階 4 まで両方ある）
 ├── registry.py           # 図・表の種類の登録
-├── plots/                # 1 図種 1 ファイル。分類の記号を接頭辞にする
+├── report.py             # レポートの YAML を読み，図・表ごとの設定（FigureSpec）にする
+├── runner.py             # レポートの図・表を作り，manifest.json と index.md を書く
+├── plots/                # 1 図種 1 ファイル。分類の記号を接頭辞にする（common.py は共通の処理）
 │   ├── a_box.py
 │   ├── a_bar.py
 │   ├── a_num_best.py
@@ -210,7 +212,8 @@ methods:
 ```
 
 - `cfg.` の後は，その手法の `config_*/config.yaml` の中のキー。`simulator_*/config.yaml` のキーは `sim.` を付けて区別する（上の一覧表の `cfg.<キー>` もこれに合わせる）。
-- 学習率や報酬などの共通の設定は，レポートの `defaults` に `where` として書き，全手法に掛ける（今の分析用 `config.yaml` に `drl` の設定を丸ごと書いている部分の代わり）。
+- シードやシミュレーション時間などの共通の設定は，レポートの `defaults` に `where` として書き，全手法に掛ける。報酬のように 1 つの手法の設定にしかないキーは `where_for: {drl: {...}}` に書き，その `control_method` の行にだけ掛ける（`where` に書くと，そのキーのない SCOOT などの行がすべて外れるため）。今の分析用 `config.yaml` に `drl` の設定を丸ごと書いている部分の代わり。
+- レポートの `method_definitions` で，`methods.yaml` の手法の表示名・色・条件を上書きしたり，そのレポートだけで使う手法を足したりできる。
 - 値の書き方は 3 通り: `キー: 値`（等しい。リストはそのまま比べる），`キー: {in: [...]}`（どれかに等しい），`キー: {exists: true | false}`（キーがある／ない）。一覧表にないキーを書くと警告を出す。
 - 新しい `scoot` は `cfg.stages: {exists: true}` で区別する。今の `scoot/` の結果はすべて前の実装のものなので，[scoot-rerun-plan.md](scoot-rerun-plan.md) の移動が終わるまで `scoot` も `scoot_legacy` も 0 件になる。
 - 条件だけで区別できないときは，`config_id` を直接指定してもよい。
@@ -233,24 +236,38 @@ METRICS = {
 
 ### 図の種類（`analysis/plots/`）
 
-各ファイルに次の 2 つを書き，`registry.py` に登録する。
+各ファイルに次のものを書き，`registry.py` に登録する。
 
 ```python
 @registerPlot('a_box')
-class BoxPlot:
+class BoxPlot(PlotBase):
     category = 'A'
-    requires = 'summary'          # summary / time_series / session / calc_time
+    requires = 'summary'          # summary / time_series / session / calc_time（今は summary だけ）
+    options = {'points': True, ...}   # この図だけの設定と既定値。レポートに知らない名前を書くとエラー
 
-    def prepare(self, data, spec) -> pd.DataFrame:
+    def prepare(self, inputs, spec) -> pd.DataFrame:
         """読み込んだデータから，描画に使う整然データを作る（テストしやすい部分）"""
 
-    def draw(self, df, spec, style) -> Figure:
-        """整然データを受け取って描く。ファイルは書かない"""
+    def panels(self, df, spec) -> list[Panel]:
+        """図 1 枚（ファイル 1 つ）ごとに整然データを分ける。既定は指標ごと"""
+
+    def draw(self, panel, spec) -> Figure:
+        """図 1 枚を描く。ファイルは書かない"""
 ```
 
 - `prepare` は純粋な関数にし，pytest で値を確かめる（[testing-plan.md](testing-plan.md) と同じやり方）。
-- `draw` は「例外なく描けて，軸・凡例の数が正しい」ことだけを確かめる（画像の比較はしない）。
-- 単一交差点と複数交差点は `scale: intersection | network | road | lane` の引数で切り替え，ファイルを分けない。
+- `draw` は「例外なく描けて，軸の名前・目盛り・凡例が正しい」ことだけを確かめる（画像の比較はしない）。
+- 単一交差点と複数交差点は `scale: intersection | network` の引数で切り替え，ファイルを分けない（`road | lane` は段階 3 で時系列を移すときに足す）。
+- 表（`analysis/tables/`）は `@registerTable` で登録し，`make(inputs, spec)` で `DataFrame` を返す。`tex` を出す表は `toTex` も書く。
+
+今ある図・表（段階 2）:
+
+| 名前 | 分類 | 中身 | 置き換える今のスクリプト |
+| --- | --- | --- | --- |
+| `a_box` | A | 手法ごとの箱ひげ図＋点（点の色をレイアウトのグループで分けられる） | `performance_metric_box_plots/{single,multiple}` |
+| `a_bar` | A | 交差点ごとの棒グラフ（レイアウト × 流入 × 指標ごとに 1 枚） | `performance_metric_bar_plots` |
+| `a_num_best` | A | 1 位になった回数 | `num_best_plots/{single,multiple}` |
+| `stats`（表） | — | 統計量・基準手法に対する変化率・1 位の回数（csv，tex） | `performance_metric_stats/{single,multiple}` |
 
 ### レポート（`config/analysis/reports/*.yaml`）
 
@@ -284,7 +301,22 @@ tables:
     formats: [csv, tex]
 ```
 
-`reports/all.yaml` は「登録されているすべての図を既定の設定で作る」レポートで，新しい結果が入ったときの確認に使う。
+- `defaults` は全部の図・表に掛かり，図ごとに上書きできる。`name` は出力先のディレクトリ名（既定は図の種類の名前。同じ図を 2 回使うときは必須）。
+- `defaults` の `formats` は図の形式（png / pdf）で，表には掛からない（表は項目ごとに書く。既定は csv）。
+- `methods` を書いた順が図の並び順になる。結果が 0 件の手法は図から外す。
+- `labels` に流入・レイアウトの表示名と，指標の表示名（`label`，凡例用の `short`，`unit`）を書ける。
+- `method_definitions`・`where_for` は「手法の定義」を参照。書き方の全体は [analysis/report.py](../analysis/report.py) の先頭にある。
+
+`reports/all.yaml` は「登録されているすべての図・表を既定の設定で作る」レポート（`figures: all`，`tables: all`）で，新しい結果が入ったときの確認に使う。
+
+今の図を置き換えるレポート（段階 2）:
+
+| レポート | 中身 |
+| --- | --- |
+| `single_7-4-1` | 7-4-1 系で SCOOT（前の実装）と DRL の 3 手法を交差点ごとに比べる（`a_box`，`a_bar`，`a_num_best`，`stats`） |
+| `multiple_9-4-1` | 9-4-1 系で同じ 4 手法を道路網ごと（交差点の平均）に比べる（`a_box`，`a_num_best`，`stats`） |
+
+前の SCOOT の結果はまだ `scoot/` にある（[scoot-rerun-plan.md](scoot-rerun-plan.md)）ので，2 つのレポートは `method_definitions` で `scoot_legacy` を「`control_method` が `scoot` か `scoot_legacy` で，`stages` がなく，前の実装の最終版の値」と定義し直している。`scoot_legacy/` に移した後もこのまま読める。
 
 ### コマンド
 
@@ -294,11 +326,17 @@ uv run python -m analysis catalog                    # 一覧表を作り直し�
 uv run python -m analysis run paper_2026             # レポートの図をすべて作る
 uv run python -m analysis run paper_2026 --only a_box,b_sweep
 uv run python -m analysis run all --dry-run          # 読み込む結果と出力先だけを表示
+uv run python -m analysis run paper_2026 --jobs 6    # 図をプロセスで並列に描く
+uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # worktree から本体の data/ を使う
 ```
+
+- `data/` の場所は `--data-dir` か環境変数 `ANALYSIS_DATA_DIR` で変えられる。一覧表のキャッシュは `<data>/analysis/.cache/catalog.pkl`。
 
 - 出力先には図と一緒に `manifest.json` を書く。中身は，各図に使った `config_id`・件数・コミットのハッシュ・作成日時。どの結果から作った図かを後でたどれるようにする。
 - 出力先に `index.md` も書き，作った図を一覧で見られるようにする。
-- 図どうしは独立しているので，`--jobs N` で並列に作れるようにする（matplotlib はスレッドで安全に使えないため，プロセスで並列にする）。
+- 出力先には図ごとに `data.csv`（`prepare` の出力）も書く。今のスクリプトの `performance_metric_df.csv` の代わり。
+- 図どうしは独立しているので，`--jobs N` で並列に作れる（matplotlib はスレッドで安全に使えないため，プロセスで並列にする）。`prepare` は元のプロセスで行い，図 1 枚ずつの描画と保存をプロセスに分ける。読み込むデータが同じ図・表（同じ手法・条件・`delay_type` など）は，CSV を 1 回だけ読む。
+- 同じ警告（1 つの手法に複数の結果が当てはまる，など）は，データを共有する図・表の分をまとめて 1 回だけ表示する。
 
 ## skill の導入
 
@@ -321,6 +359,8 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 - 移行のとき: 今のスクリプト（`performance_metric_stats/{single,multiple}`）の関数をその場で呼び，新しい集計と値が一致することを確かめる（[tests/integration/test_analysis_migration.py](../tests/integration/test_analysis_migration.py)）。実データを使うので `@pytest.mark.slow` にし，移行が終わったら消す。worktree からは `ANALYSIS_DATA_DIR` で本体の `data/` を指す。
   - わかったこと: 保存された DRL の設定にはすべて後から `reward.waiting_vehicles.bonus.spillback: 0.0` が増えていて，分析用の `config.yaml` にはこのキーがないため，**今のスクリプトは DRL の結果を 1 件も読めていない**（完全一致で判定しているため）。→ 2026-12-12 に `misc/analysis/` の分析用 `config.yaml`（14 ファイル）へこのキーを足して直した。
   - 意図した違い: 今のスクリプトは値のない組（報酬のない SCOOT の `reward`）にも欠損だけの行を出すが，新しい集計は出さない。
+  - 段階 2: 2 つのレポート（`single_7-4-1`，`multiple_9-4-1`）の `a_num_best` の値が，今の `num_best_plots/{single,multiple}` の 1 位の回数と一致することも確かめている（レポートの手法の選び方まで含めた確認）。
+- 図の種類・レポート・コマンド: `tests/unit/analysis/test_{plots,report,runner}.py`。偽の `data/` で，`prepare` の値，図の軸・凡例，出力ファイル・`manifest.json`，`--only`・`--dry-run`・並列での作成を確かめる。
 
 ## 進め方
 
@@ -328,13 +368,23 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 | --- | --- | --- |
 | 0 | この文書を決める | 「決めること」に答えが出る |
 | 1 | `catalog`・`methods`・`metrics`・`loaders`・`summaries` を作る（TDD） | 今の `performance_metric_df.csv` と同じ値が出る（済: 2026-12-12） |
-| 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る |
+| 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る（済: 2026-12-12。下の「段階 2 の結果」） |
 | 3 | C・E・F・G の今ある図を移す。時系列を 1 つにまとめる | 今のスクリプトの図をすべて新しい仕組みで作れる |
 | 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
 | 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
 | 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
 
 段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
+
+### 段階 2 の結果（2026-12-12）
+
+実データで 2 つのレポートを作り，今の図と見比べた。
+
+- 箱ひげ図（single，multiple）と 1 位の回数（multiple）は，箱・平均・点の値と回数が今の図と同じ。違うのは手法の色（`methods.yaml` の色にそろえた），点の横のずれ（乱数を固定した），軸の名前の細かい言い回しだけ。
+- **棒グラフの SCOOT だけは値が違う。** 今の `performance_metric_bar_plots/config.yaml` の `scoot` の設定は，前の実装のさらに古い版（`initial_parameters`・`change_steps` の形）のもので，箱ひげ図や 1 位の回数が使う最終版とは別の結果を読んでいた。新しいレポートは，どの図も最終版を使う。DRL の値は同じ。
+- 7-4-1 系では，DRL の手法 1 つに 2 件の結果が当てはまった。違いは `state.road.inflow`（道路の流入量を状態に入れたか）だけで，今のスクリプトは入れた版を使っている。レポートでは `where_for.drl` に `cfg.state.road.inflow: true` を足して 1 件にした。
+- `all.yaml` で全部の結果を見ると，MPC と DRL の多くのシナリオで複数の結果が当てはまる（警告が出る）。今は当てはまった結果をすべて使う。論文用のレポートでは条件を足して 1 件に絞る。
+- 時間: `multiple_9-4-1`（3,024 交差点分）が 19 秒，`single_7-4-1`（336 交差点分，図 92 枚）が `--jobs 6` で 19 秒（一覧表のキャッシュがある場合）。
 
 ## 決めること
 
@@ -345,3 +395,4 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
 6. **古い結果**: `scoot` を作り直す前の結果の扱いは [scoot-rerun-plan.md](scoot-rerun-plan.md) に分けて起票した。新旧は保存された `config.yaml` のキー（新しい `scoot` には `stages` がある）で区別できる。
 7. ~~**計算時間の保存**~~ → 決定（2026-12-12）: 変えてよい。段階 5 で G の図を作るときに，別のブランチで [objects/network.py](../objects/network.py) を変える。
+8. **棒グラフの SCOOT**: 今の `performance_metric_bar_plots` の図は前の実装の古い版の SCOOT を使っている（「段階 2 の結果」）。新しいレポートは最終版にそろえたが，古い版の図を残す必要があるか。
