@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 固定シードで mpc / scoot / drl(test) を 1 エピソードずつ順に実行し，結果を <出力先>/<手法> に保存する。
 # 3 つとも同じ config/config.yaml を使うので，並列ではなく順に実行する。
+# Vissim は手法ごとに新しく起動される（開いている Vissim があってもそれにはつながらない）。
 #
 # 使い方: misc/baseline/run_baseline.sh <worktree> <出力先> [手法 ...]
 # 例:     misc/baseline/run_baseline.sh . ../_baseline/run2 mpc scoot drl
@@ -32,9 +33,25 @@ for m in $METHODS; do
   rm -rf "$METRICS"   # 前の手法の出力（このスクリプトが作ったもの）だけを消す
   echo "[$(date '+%F %T')] start $m" | tee -a "$OUT/status.log"
   start=$(date +%s)
-  uv run main.py > "$OUT/$m.log" 2>&1
-  rc=$?
-  echo "[$(date '+%F %T')] end $m rc=$rc elapsed=$(( $(date +%s) - start ))s" | tee -a "$OUT/status.log"
+  # -u: ログをバッファせずに書く（途中経過を見られるように）
+  PYTHONUNBUFFERED=1 .venv/Scripts/python.exe -u main.py > "$OUT/$m.log" 2>&1 &
+  pid=$!
+  # MPC は "end simulation" のあと（結果の保存後）に終了処理で止まることがある。
+  # その表示から EXIT_GRACE 秒たっても終わらなければ止める（結果は保存済み）。
+  end_seen=""; note=""
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ -z "$end_seen" ] && grep -q "status: end simulation" "$OUT/$m.log"; then end_seen=$(date +%s); fi
+    if [ -n "$end_seen" ] && [ $(( $(date +%s) - end_seen )) -ge "${EXIT_GRACE:-60}" ]; then
+      winpid=$(cat /proc/$pid/winpid 2>/dev/null)
+      [ -n "$winpid" ] && taskkill //F //T //PID "$winpid" > /dev/null 2>&1
+      kill -9 "$pid" 2>/dev/null
+      note=" (killed: no exit ${EXIT_GRACE:-60}s after end simulation)"
+      break
+    fi
+    sleep 5
+  done
+  wait "$pid"; rc=$?
+  echo "[$(date '+%F %T')] end $m rc=$rc elapsed=$(( $(date +%s) - start ))s$note" | tee -a "$OUT/status.log"
   rm -rf "$OUT/$m"; mkdir -p "$OUT/$m"
   # <手法>/config_N/ の中身を <出力先>/<手法>/ に平らに置く（手法の設定は method_config.yaml）
   src=$(ls -d "$METRICS"/simulator_*/"$m"/config_* 2>/dev/null | head -1)
