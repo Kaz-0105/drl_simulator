@@ -4,7 +4,8 @@
 移動の圧力を求めて，信号制御器にフェーズを渡すところまでを確かめる。
 
 道路の order: 流入・流出とも 1〜4。進路 1: 左折，2: 直進，3: 右折。
-流出道路 order 3 だけが次の交差点につながっていて（下流の車両を数える），ほかは網の外に出る。
+流出道路 order 3 だけが次の交差点の流入道路（downstream_road）につながっていて，
+そこと流出道路 order 3 にいる車両を下流の車両として数える。ほかは網の外に出る。
 """
 import pytest
 
@@ -37,23 +38,34 @@ def vehicles(routes, in_queue=None):
     ])
 
 
-def make_road(road_id, routes=(), in_queue=None, next_intersection=None):
+def make_input_road(road_id, routes=(), in_queue=None, turn_ratios=None):
     return StubObject(
         id=road_id, vehicles_df=vehicles(list(routes), in_queue),
-        turn_ratios=dict(EQUAL_RATIOS), output_intersection=next_intersection,
+        turn_ratios=dict(turn_ratios or EQUAL_RATIOS),
     )
 
 
-def make_controller(input_routes, downstream_routes=(), count_type='all', downstream_in_queue=None):
-    """input_routes: {流入道路の order: [route_id, ...]}，downstream_routes: 流出道路 order 3 の先の車両。"""
+def make_output_road(road_id, num_vehicles=0, downstream_road=None):
+    # 実際の流出道路には turn_ratios も output_intersection もない。車両は次の進路が決まっていない（route_id 0）
+    return StubObject(
+        id=road_id, vehicles_df=vehicles([0] * num_vehicles), turn_ratios=None,
+        output_intersection=None, downstream_road=downstream_road,
+    )
+
+
+def make_controller(input_routes, downstream_routes=(), count_type='all', downstream_in_queue=None,
+                    num_output_road_vehicles=0, downstream_turn_ratios=None):
+    """input_routes: {流入道路の order: [route_id, ...]}，downstream_routes: 流出道路 order 3 の先の流入道路にいる車両，
+    num_output_road_vehicles: 流出道路 order 3 にいる車両の数。"""
     input_roads, output_roads = Container(), Container()
     for order_id in range(1, NUM_ROADS + 1):
-        input_roads.add(make_road(order_id, input_routes.get(order_id, ())), order_id)
+        input_roads.add(make_input_road(order_id, input_routes.get(order_id, ())), order_id)
 
-        next_intersection = StubObject(id=2) if order_id == 3 else None
-        routes = downstream_routes if order_id == 3 else ()
-        in_queue = downstream_in_queue if order_id == 3 else None
-        output_roads.add(make_road(10 + order_id, routes, in_queue, next_intersection), order_id)
+        if order_id == 3:
+            downstream_road = make_input_road(101, downstream_routes, downstream_in_queue, downstream_turn_ratios)
+            output_roads.add(make_output_road(10 + order_id, num_output_road_vehicles, downstream_road), order_id)
+        else:
+            output_roads.add(make_output_road(10 + order_id), order_id)
 
     signal_controller = FakeSignalController()
     intersection = StubObject(
@@ -116,6 +128,38 @@ def test_subtracts_downstream_load():
         1: 3 - load, 2: 1 - load, 3: -load, 4: -load,
     })
     assert signal_controller.calls == [[1] * DECISION_STEPS]
+
+
+def test_counts_vehicles_on_output_road_as_undecided():
+    # 流出道路 order 3 の 6 台は次の進路が決まっていないので，先の道路の右左折率で按分する → 6 * (1/3)^2 * 3 = 2
+    controller, _ = make_controller({1: [STRAIGHT] * 3}, num_output_road_vehicles=6)
+
+    controller.update()
+
+    assert controller.get('movement_pressure_map')[(1, STRAIGHT)] == pytest.approx(3 - 2.0)
+
+
+def test_uses_turn_ratios_of_downstream_road():
+    # 先の道路は直進ばかり（右左折率 0:1:0）。直進 4 台・左折 6 台なら，効くのは直進の 4 台だけ
+    controller, _ = make_controller(
+        {1: [STRAIGHT] * 5},
+        downstream_routes=[STRAIGHT] * 4 + [LEFT] * 6,
+        downstream_turn_ratios={LEFT: 0, STRAIGHT: 1, RIGHT: 0},
+    )
+
+    controller.update()
+
+    assert controller.get('movement_pressure_map')[(1, STRAIGHT)] == pytest.approx(5 - 4.0)
+
+
+def test_ignores_vehicles_on_output_road_leaving_network():
+    controller, _ = make_controller({1: [LEFT] * 2})
+    controller.get('output_roads')[2].set('vehicles_df', vehicles([0] * 10))
+
+    controller.update()
+
+    # 道路 1 の左折は流出道路 order 2 へ行く（網の外）ので，そこにいる車両は引かない
+    assert controller.get('movement_pressure_map')[(1, LEFT)] == pytest.approx(2.0)
 
 
 def test_keeps_current_phase_on_tie():

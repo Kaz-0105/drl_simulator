@@ -88,17 +88,26 @@ class MaxPressureController(Object):
         }
         return
 
-    def _getRouteCounts(self, road):
+    def _getRouteIds(self, road):
         vehicles_df = road.get('vehicles_df')
         if self.count_type == 'queue':
             vehicles_df = vehicles_df[vehicles_df['in_queue'].astype(bool)]
-        return count_route_vehicles(vehicles_df['route_id'].to_numpy(), road.get('turn_ratios'))
+        return [int(route_id) for route_id in vehicles_df['route_id']]
+
+    def _getRouteCounts(self, road):
+        return count_route_vehicles(self._getRouteIds(road), road.get('turn_ratios'))
 
     def _getDownstreamLoad(self, output_road):
         # 網の外へ出る道路は詰まらないとみなす
-        if output_road.get('output_intersection') is None:
+        downstream_road = output_road.get('downstream_road')
+        if downstream_road is None:
             return 0.0
-        return downstream_load(self._getRouteCounts(output_road), output_road.get('turn_ratios'))
+
+        # 下流の車両 = 次の交差点の流入道路にいる車両 + 流出道路にいる車両。
+        # 流出道路の車両は次の進路がまだ決まっていないので，route_id 0 として先の道路の右左折率で按分する
+        route_ids = self._getRouteIds(downstream_road) + [0] * len(self._getRouteIds(output_road))
+        turn_ratios = downstream_road.get('turn_ratios')
+        return downstream_load(count_route_vehicles(route_ids, turn_ratios), turn_ratios)
 
     def _updatePressures(self):
         downstream_load_map = {
