@@ -6,7 +6,6 @@
 import copy
 
 import numpy as np
-import pytest
 
 from objects.new_mpc_controllers import NewMpcController
 from tests.fakes.intersection import (
@@ -201,38 +200,58 @@ def test_no_vehicles_skips_traffic_flow_model():
     assert controller.traffic_flow_model == {}
 
 
-def test_d1_of_single_lane_combination_uses_previous_vehicle_signal():
-    """今の挙動: 単一車線の組み合わせの D1 は，ループ内で `vehicle_row` を更新しないため，
-    直前に処理した組み合わせの最後の車両の信号 ID を使う。
+def expected_single_lane_d1(signal_ids):
+    """単一車線の組み合わせの D1: 先頭車 16 行（delta_1: 4, 5 行，delta_w1: 8, 9 行），
+    それ以外の車両 28 行（delta_1: 6, 7 行，delta_w1: 12, 13 行）。列は各車両の信号 ID。"""
+    blocks = []
+    for idx, signal_id in enumerate(signal_ids):
+        if idx == 0:
+            block, rows = np.zeros((16, NUM_SIGNALS)), [(4, 5), (8, 9)]
+        else:
+            block, rows = np.zeros((28, NUM_SIGNALS)), [(6, 7), (12, 13)]
+        for plus_row, minus_row in rows:
+            block[[plus_row, minus_row], signal_id - 1] = [1, -1]
+        blocks.append(block)
+    return np.vstack(blocks)
 
-    道路 1 の組み合わせ 2（本線 2 車線目）の車両は左折・左折・直進だが，
-    D1 の列は直前の組み合わせ 1 の最後の車両（直進 → 信号 2）のものになる。
-    """
+
+def signal_id(road_id, route_id):
+    return (road_id - 1) * (NUM_ROADS - 1) + route_id
+
+
+def test_d1_of_single_lane_combination_uses_each_vehicle_signal():
+    """単一車線の組み合わせでも，D1 の列は各車両が進む方向の信号 ID になる。"""
     controller = build_controller()
     update_traffic_flow_model(controller)
     D1 = controller.traffic_flow_model['D1']
 
-    # 組み合わせ 1 の 7 台分の行: 先頭車 18 行 + 車線の先頭車 32 行 + その他 5 台 × 44 行
-    start = 18 + 32 + 44 * 5
-    end = start + 16 + 28 * 2  # 組み合わせ 2 の 3 台分
-    _, columns = np.nonzero(D1[start:end])
+    # 道路 1 の組み合わせ 1（右折車線 + 本線 1 車線目）の 7 台分の行:
+    # 先頭車 18 行 + 車線の先頭車 32 行 + その他 5 台 × 44 行
+    road1_start = 18 + 32 + 44 * 5
+    # 道路 1 の本線 2 車線目（位置の大きい順に 左折・左折・直進）
+    road1_expected = expected_single_lane_d1([signal_id(1, LEFT), signal_id(1, LEFT), signal_id(1, STRAIGHT)])
+    road1_end = road1_start + road1_expected.shape[0]
+    np.testing.assert_array_equal(D1[road1_start:road1_end], road1_expected)
 
-    assert set(columns.tolist()) == {STRAIGHT - 1}
+    # 道路 3 の本線 2 車線目（直進・左折・直進）。道路 2 は車両なし
+    road3_expected = expected_single_lane_d1([signal_id(3, STRAIGHT), signal_id(3, LEFT), signal_id(3, STRAIGHT)])
+    np.testing.assert_array_equal(D1[road1_end:road1_end + road3_expected.shape[0]], road3_expected)
 
 
-def test_single_lane_road_without_preceding_branch_vehicles_raises():
-    """今の挙動: 最初に車両がいる組み合わせが単一車線だと，D1 の計算で UnboundLocalError になる。
-
-    右折分岐のない道路（-nb のレイアウト）ではすべての組み合わせが単一車線なので，車両がいると落ちる。
-    """
+def test_traffic_flow_model_of_road_without_branch():
+    """右折分岐のない道路（-nb のレイアウト）では，すべての組み合わせが単一車線になる。"""
     controller = build_controller(
-        vehicles_map={1: [vehicle(1, MAIN, 150.0, STRAIGHT)]},
+        vehicles_map={1: [vehicle(1, MAIN, 150.0, STRAIGHT), vehicle(1, MAIN, 120.0, LEFT)]},
         num_main_lanes=1,
         branch=False,
     )
+    update_traffic_flow_model(controller)
 
-    with pytest.raises(UnboundLocalError):
-        update_traffic_flow_model(controller)
+    assert controller.vehicle_exist_flg
+    np.testing.assert_array_equal(
+        controller.traffic_flow_model['D1'],
+        expected_single_lane_d1([signal_id(1, STRAIGHT), signal_id(1, LEFT)]),
+    )
 
 
 # --- 最適化問題 ---

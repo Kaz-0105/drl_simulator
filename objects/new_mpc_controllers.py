@@ -850,7 +850,7 @@ class NewMpcController(Object):
                 lane_str_list = self.road_combinations_map[road_order_id][combination_order_id]
 
                 if len(lane_str_list) == 1:
-                    for idx in range(vehicles_df.shape[0]):
+                    for idx, vehicle_row in vehicles_df.iterrows():
                         if idx == 0:
                             # initialize D1
                             d1 = np.zeros((16, self.num_signals))
