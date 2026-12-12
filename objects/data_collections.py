@@ -83,6 +83,9 @@ class DataCollectionPoint(Object):
     def _initProps(self):
         self.id = self.com.AttValue('No')
 
+        # set position on the link [m]
+        self.position = float(self.com.AttValue('Pos'))
+
         # set type (DataCollectionPoint._connectObjects())
         self.type = None 
 

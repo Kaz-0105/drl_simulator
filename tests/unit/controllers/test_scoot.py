@@ -1,294 +1,238 @@
-"""ScootController のスプリット・サイクル長の計算の特性テスト。
+"""SCOOT の計算（objects/scoot.py）の仕様テスト。
 
-十字路 1 つ分（全道路が type 1: 本線 1 車線 + 右折車線）のスタブで ScootController を作り，
-待ち行列・飽和度・スプリット・サイクル長の更新を今の出力と比べる。
+時間の単位はすべてステップ（time_step 秒），交通量は台/ステップ。
 """
-import copy
+import math
 
+import numpy as np
 import pytest
 
-from objects.scoot_controllers import ScootController
-from tests.fakes.intersection import (
-    load_phases_df,
-    make_container,
-    make_road,
-    make_vehicles_df,
+from objects.scoot import (
+    choose_cycle,
+    choose_offset_change,
+    choose_split_change,
+    cycle_change_steps,
+    degree_of_saturation,
+    find_regions,
+    green_vector,
+    max_degree_of_saturation,
+    movement_saturation_flows,
+    performance_index,
+    predict_stop_line_arrivals,
+    resample_profile,
+    scale_stage_steps,
+    smoothing_weight,
+    step_phases,
 )
-from tests.fakes.stubs import StubConfig, StubObject
 
-NUM_ROADS = 4
-
-# config.yaml の scoot の値を写したもの（config.yaml を変えてもスナップショットが変わらないように固定する）
-SCOOT_INFO = {
-    'initial': {'split': [10, 5, 10, 5]},
-    'limits': {'cycle': {'max': 60, 'min': 20}, 'split': {'min': 4}},
-    'adjustment': {
-        'split': {
-            'normal': {'saturation': {'threshold': {'up': 0.8, 'down': 0.7}, 'max': 1}},
-            'emergency': {
-                'priority': ['queue', 'blocked', 'pass'],
-                'queue': {'flg': True, 'threshold': {'up': 0.5, 'down': 0.2}, 'max': 3},
-                'pass': {'flg': True, 'threshold': 2, 'max': 3},
-                'blocked': {'flg': True, 'max': 3},
-            },
-        },
-        'cycle': {
-            'normal': {'saturation': {'threshold': {'up': 0.8, 'down': 0.7}, 'max': 1}},
-            'emergency': {'queue': {'flg': True, 'threshold': {'up': 0.5, 'down': 0.2}, 'max': 2}},
-        },
-    },
-    'constants': {'spillback_length': 0.8, 'flow_rate': 0.2},
+# 十字路のフェーズ 1〜4（config/meta/phases/phases_4.csv と同じ）
+PHASE_MAP = {
+    1: [1, 2, 7, 8],
+    2: [4, 5, 10, 11],
+    3: [3, 4, 9, 10],
+    4: [1, 6, 7, 12],
 }
-TIME_STEP = 2
+STAGES = [1, 3, 2, 4]
 
 
-class FakeSignalController(StubObject):
-    """setPhases / deletePhases の呼び出しを記録する。"""
+# --- 信号の時間割 ---
 
-    def __init__(self):
-        super().__init__()
-        self.calls = []
-
-    def setPhases(self, phases):
-        self.calls.append(['set', list(phases)])
-
-    def deletePhases(self, type, steps):
-        self.calls.append(['delete', type, steps])
+def test_step_phases_expands_stage_lengths():
+    assert step_phases([1, 3], [3, 2]) == [1, 1, 1, 3, 3]
 
 
-class FakeDataCollectionPoint(StubObject):
-    def getFlowRate(self, duration_step):
-        return self.flow_rate
+def test_green_vector_inserts_red_step_when_signal_turns_green():
+    # 信号グループ 2（道路 1 の直進）はフェーズ 1 だけ青。最初の 1 ステップは赤が入る
+    phases = step_phases(STAGES, [4, 2, 4, 2])
+    green = green_vector(phases, signal_group_id=2, phase_map=PHASE_MAP, red_steps=1)
+    assert green.tolist() == [False, True, True, True] + [False] * 8
 
 
-def make_points(road_id, inflow_rate, num_pass_vehs=1):
-    """流入の計測点 1 つと，交差点の進行方向（左折・直進・右折）ごとの計測点。"""
-    points = [FakeDataCollectionPoint(id=1, type='input', route_id=None, flow_rate=inflow_rate, current_num_vehs=0)]
-    for route_id in (1, 2, 3):
-        points.append(FakeDataCollectionPoint(
-            id=1 + route_id, type='intersection', route_id=route_id,
-            flow_rate=0.1 * route_id + 0.01 * road_id, current_num_vehs=num_pass_vehs,
-        ))
-    return make_container(*points)
+def test_green_vector_keeps_green_across_stages():
+    # 信号グループ 1（道路 1 の左折）はフェーズ 4 → 1 で続けて青なので，サイクルの頭に赤は入らない
+    phases = step_phases(STAGES, [4, 2, 4, 2])
+    green = green_vector(phases, signal_group_id=1, phase_map=PHASE_MAP, red_steps=1)
+    assert green.tolist() == [True] * 4 + [False] * 6 + [False, True]
 
 
-# 本線 200 m，150 m 地点で右折車線（コネクタ 5 m + 45 m）が分岐。分岐後の長さは直進・右折とも 50 m。
-# id: 本線 = 100 * road_id + 1，コネクタ = + 2，右折車線 = + 3
-ROAD_SETTINGS = {
-    # 道路 1: 待ち行列は分岐後に収まっている
-    1: {'main_queue': 30.0, 'right_queue': 20.0, 'inflow_rate': 0.30, 'vehicles': []},
-    # 道路 2: 直進・右折とも分岐点まで延伸
-    2: {'main_queue': 80.0, 'right_queue': 60.0, 'inflow_rate': 0.45, 'vehicles': [
-        {'link_id': 201, 'position': 190.0}, {'link_id': 201, 'position': 170.0}, {'link_id': 201, 'position': 160.0},
-        {'link_id': 202, 'position': 2.0},
-    ]},
-    # 道路 3: Vissim の待ち行列は長いが，分岐後の最後尾は信号の近く
-    3: {'main_queue': 70.0, 'right_queue': 0.0, 'inflow_rate': 0.20, 'vehicles': [
-        {'link_id': 301, 'position': 195.0},
-    ]},
-    # 道路 4: 右折車線が詰まって直進をふさいでいる
-    4: {'main_queue': 10.0, 'right_queue': 55.0, 'inflow_rate': 0.10, 'vehicles': [
-        {'link_id': 402, 'position': 1.0},
-    ]},
-}
+def test_green_vector_red_steps_zero():
+    phases = step_phases([1, 2], [2, 2])
+    green = green_vector(phases, signal_group_id=2, phase_map=PHASE_MAP, red_steps=0)
+    assert green.tolist() == [True, True, False, False]
 
 
-def build_controller(road_settings=None):
-    road_settings = ROAD_SETTINGS if road_settings is None else road_settings
-    roads = []
-    for road_id in range(1, NUM_ROADS + 1):
-        settings = road_settings[road_id]
-        road = make_road(
-            road_id, num_main_lanes=1, road_type=1,
-            vehicles_df=make_vehicles_df(settings['vehicles']),
-            turn_ratios={1: 0.2, 2: 0.6, 3: 0.2},
-            data_collection_points=make_points(road_id, settings['inflow_rate']),
-        )
-        road.main_link.current_queue_length = settings['main_queue']
-        road.right_link.current_queue_length = settings['right_queue']
-        roads.append(road)
+# --- 計測と予測 ---
 
-    network = StubObject(simulation=StubObject(time_step=TIME_STEP), current_time=0)
-    scoot_controllers = StubObject(
-        config=StubConfig(scoot_info=copy.deepcopy(SCOOT_INFO), phases_df_map={NUM_ROADS: load_phases_df(NUM_ROADS)}),
-        executor=None,
-        shared_resources=None,
-        network=network,
-    )
-    intersection = StubObject(signal_controller=FakeSignalController(), input_roads=make_container(*roads))
-    controller = ScootController(scoot_controllers, intersection, id=1)
-
-    # ScootControllers._initElements と同じく，全交差点で共有する max_outflow_rate_map を設定する
-    controller.max_outflow_rate_map = {
-        (NUM_ROADS, 1, route_id, road.get('max_speed')): {}
-        for road in roads for route_id in range(1, NUM_ROADS)
-    }
-    return controller
+def test_smoothing_weight_averages_until_enough_samples():
+    # 最初は単純平均（1, 1/2, 1/3, ...），十分たまったら指数平滑の重みにする
+    assert [smoothing_weight(0.2, n) for n in range(7)] == pytest.approx([1.0, 0.5, 1 / 3, 0.25, 0.2, 0.2, 0.2])
 
 
-def summarize(controller):
-    """スナップショットに保存する状態（deque は list に直す）。"""
-    return {
-        'params': copy.deepcopy(controller.params),
-        'remain_steps_info': {
-            'cycle': controller.remain_steps_info['cycle'],
-            'split': [copy.deepcopy(partition) for partition in controller.remain_steps_info['split']],
-        },
-        'current_split_changes_map': dict(controller.current_split_changes_map),
-        'signal_calls': controller.signal_controller.calls,
-    }
+def test_predict_without_dispersion_only_shifts_profile():
+    profile = np.array([1.0, 0.0, 0.0, 0.0, 2.0])
+    arrivals = predict_stop_line_arrivals(profile, travel_steps=2, dispersion_alpha=0.0, dispersion_beta=1.0)
+    assert arrivals.tolist() == pytest.approx([0.0, 2.0, 1.0, 0.0, 0.0])
 
 
-# --- 初期化 ---
-
-def test_init_snapshot(snapshot):
-    controller = build_controller()
-    snapshot.assert_match('init', {
-        **summarize(controller),
-        'phases_map': controller.phases_map,
-        'branch_info_map': controller.branch_info_map,
-        'from_pos_map': controller.from_pos_map,
-        'sig_pos_map': controller.sig_pos_map,
-    })
+def test_predict_with_dispersion_spreads_platoon_and_keeps_volume():
+    profile = np.array([3.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+    arrivals = predict_stop_line_arrivals(profile, travel_steps=4, dispersion_alpha=0.35, dispersion_beta=0.8)
+    assert arrivals.sum() == pytest.approx(3.0)
+    # かたまりの先頭は β * 走行時間（≒ 3 ステップ）後に着き，その後ろに尾を引く
+    assert int(np.argmax(arrivals)) == 3
+    assert np.count_nonzero(arrivals > 1e-6) > 1
 
 
-def test_init_sets_first_phase_for_its_split():
-    controller = build_controller()
-    assert controller.signal_controller.calls == [['set', [1] * 10]]
-    # 初期スプリットはフェーズ ID 順（1, 2, 3, 4），表示順は PHASE_ORDER_LIST（1 → 3 → 2 → 4）
-    assert controller.params == {'split': {1: 10, 2: 5, 3: 10, 4: 5}, 'cycle': 30}
+# --- 飽和度 ---
+
+def test_movement_saturation_flows_share_lane_by_turn_ratio():
+    lane_groups = [{'routes': [1, 2], 'lanes': 1}, {'routes': [3], 'lanes': 1}]
+    flows = movement_saturation_flows(lane_groups, {1: 0.2, 2: 0.6, 3: 0.2}, saturation_flow_per_lane=0.5)
+    # 左折・直進は 1 車線を右左折率で分け合う
+    assert flows == pytest.approx({1: 0.125, 2: 0.375, 3: 0.5})
 
 
-# --- 交通状況の更新 ---
-
-def test_queue_and_blocked_info_snapshot(snapshot):
-    controller = build_controller()
-    controller._updateQueueInfo()
-    controller._updateBlockedInfo()
-
-    snapshot.assert_match('queue_and_blocked', {
-        'current_queue_map': controller.current_queue_map,
-        'current_max_queue_map': controller.current_max_queue_map,
-        'max_queue_map': controller.max_queue_map,
-        'blocked_map': controller.blocked_map,
-    })
+def test_movement_saturation_flows_requires_every_route():
+    with pytest.raises(ValueError):
+        movement_saturation_flows([{'routes': [1, 2], 'lanes': 1}], {1: 0.2, 2: 0.6, 3: 0.2}, 0.5)
 
 
-def test_queue_info_uses_tail_vehicle_when_vissim_queue_passes_branch():
-    controller = build_controller()
-    controller._updateQueueInfo()
-
-    # 道路 3: Vissim の待ち行列 70 m は分岐後の長さ 50 m を超えるが，最後尾の車両は信号の 5 m 手前
-    assert controller.current_queue_map[3]['straight'] == pytest.approx(5.0)
-    # 道路 2: 最後尾が分岐後の長さの 8 割以上まで来ているので Vissim の値を使う
-    assert controller.current_queue_map[2]['straight'] == pytest.approx(80.0)
+def test_degree_of_saturation():
+    assert degree_of_saturation(demand=6.0, saturation_flow=1.0, green_steps=8) == pytest.approx(0.75)
+    assert degree_of_saturation(demand=0.0, saturation_flow=1.0, green_steps=0) == 0.0
+    assert math.isinf(degree_of_saturation(demand=1.0, saturation_flow=1.0, green_steps=0))
 
 
-def test_flow_rate_and_saturation_info_snapshot(snapshot):
-    controller = build_controller()
-    controller._updateFlowRateInfo()
-    controller._updateSaturationInfo()
-
-    snapshot.assert_match('saturation', {
-        'saturation_map': controller.saturation_map,
-        'phase_max_saturation_map': controller.phase_max_saturation_map,
-        'phase_avg_saturation_map': controller.phase_avg_saturation_map,
-        'max_outflow_rate_map': {str(key): value for key, value in controller.max_outflow_rate_map.items()},
-    })
+def make_movements(demands):
+    """信号グループ 1〜12 の需要（台/サイクル）と飽和交通流率 1 台/ステップ。"""
+    return [{'signal_group_id': sg, 'demand': demands.get(sg, 0.0), 'saturation_flow': 1.0} for sg in range(1, 13)]
 
 
-# --- スプリット・サイクル長の調整 ---
-
-CYCLE_CASES = {
-    # 現在のフェーズ 1 の待ち行列が長い → サイクルを延ばす
-    'long_queue': {
-        'current_max_queue_map': {1: 0.1, 2: 0.6, 3: 0.1, 4: 0.1},
-        'max_queue_map': {1: 0.7, 2: 0.6, 3: 0.1, 4: 0.1},
-        'phase_max_saturation_map': {1: 0.75, 2: 0.75, 3: 0.75, 4: 0.75},
-    },
-    # どのフェーズも空いている → サイクルを縮める
-    'short_queue': {
-        'current_max_queue_map': {1: 0.05, 2: 0.1, 3: 0.0, 4: 0.15},
-        'max_queue_map': {1: 0.1, 2: 0.1, 3: 0.0, 4: 0.15},
-        'phase_max_saturation_map': {1: 0.3, 2: 0.9, 3: 0.2, 4: 0.75},
-    },
-    # 待ち行列は中くらいで，飽和度だけで決まる
-    'saturation_only': {
-        'current_max_queue_map': {1: 0.3, 2: 0.3, 3: 0.3, 4: 0.3},
-        'max_queue_map': {1: 0.3, 2: 0.3, 3: 0.3, 4: 0.3},
-        'phase_max_saturation_map': {1: 0.9, 2: 0.85, 3: 0.5, 4: 0.75},
-    },
-}
+def test_max_degree_of_saturation_takes_worst_movement():
+    movements = make_movements({2: 3.0, 5: 3.0})
+    # 青の実時間: 信号グループ 2 は 10 - 1 = 9，信号グループ 5 は 4 - 1 = 3（フェーズ 2 の頭に赤が 1 ステップ入る）
+    dos = max_degree_of_saturation(STAGES, [10, 5, 4, 5], PHASE_MAP, movements, red_steps=1)
+    assert dos == pytest.approx(1.0)
 
 
-@pytest.mark.parametrize('case', CYCLE_CASES)
-def test_update_cycle_snapshot(snapshot, case):
-    controller = build_controller()
-    for name, value in CYCLE_CASES[case].items():
-        setattr(controller, name, dict(value))
+# --- Split 最適化 ---
 
-    phase_change_map = controller._getPhaseChangeMap()
-    controller._updateCycle()
-
-    snapshot.assert_match(f"cycle_{case}", {'phase_change_map': phase_change_map, **summarize(controller)})
+def test_split_retards_stage_change_when_current_stage_is_saturated():
+    movements = make_movements({2: 9.0, 8: 9.0, 3: 1.0, 9: 1.0, 5: 1.0, 11: 1.0, 6: 1.0, 12: 1.0})
+    delta = choose_split_change(STAGES, [10, 6, 8, 6], stage_index=0, change_steps=2, min_steps=4,
+                                min_current_steps=1, phase_map=PHASE_MAP, movements=movements, red_steps=1)
+    assert delta == 2
 
 
-SPLIT_CASES = {
-    # 現在のフェーズ（1）の飽和度が次のフェーズより高い → 延ばす。待ち行列はどれも中くらいなので，
-    # 飽和度が最も低いフェーズ（3）から 1 ステップもらう
-    'increment_by_saturation': {
-        'current_max_queue_map': {1: 0.3, 2: 0.3, 3: 0.3, 4: 0.3},
-        'phase_avg_saturation_map': {1: 0.9, 2: 0.5, 3: 0.4, 4: 0.5},
-        'phase_max_saturation_map': {1: 0.9, 2: 0.5, 3: 0.4, 4: 0.6},
-    },
-    # 飽和度が最も低いのはフェーズ 3 だが，待ち行列の短いフェーズ（4）を優先して 1 ステップもらう
-    'increment_from_short_queue': {
-        'current_max_queue_map': {1: 0.3, 2: 0.3, 3: 0.3, 4: 0.1},
-        'phase_avg_saturation_map': {1: 0.9, 2: 0.5, 3: 0.4, 4: 0.5},
-        'phase_max_saturation_map': {1: 0.9, 2: 0.5, 3: 0.4, 4: 0.6},
-    },
-    # 現在のフェーズの飽和度が低い → 縮めて，待ち行列の長いフェーズ（2）に回す
-    'decrement_to_long_queue': {
-        'current_max_queue_map': {1: 0.3, 2: 0.7, 3: 0.6, 4: 0.3},
-        'phase_avg_saturation_map': {1: 0.2, 2: 0.5, 3: 0.4, 4: 0.5},
-        'phase_max_saturation_map': {1: 0.2, 2: 0.5, 3: 0.4, 4: 0.6},
-    },
-}
+def test_split_advances_stage_change_when_next_stage_is_saturated():
+    movements = make_movements({2: 1.0, 8: 1.0, 3: 6.0, 9: 6.0, 5: 1.0, 11: 1.0, 6: 1.0, 12: 1.0})
+    delta = choose_split_change(STAGES, [10, 6, 8, 6], stage_index=0, change_steps=2, min_steps=4,
+                                min_current_steps=1, phase_map=PHASE_MAP, movements=movements, red_steps=1)
+    assert delta == -2
 
 
-@pytest.mark.parametrize('case', SPLIT_CASES)
-def test_update_split_snapshot(snapshot, case):
-    controller = build_controller()
-    for name, value in SPLIT_CASES[case].items():
-        setattr(controller, name, dict(value))
-    # 現在のフェーズの残りを 1 ステップにして，スプリットを変えられる状態にする
-    for _ in range(9):
-        controller._proceedOneStep()
-    assert controller.split_change_flg
-
-    controller._updateSplit()
-
-    snapshot.assert_match(f"split_{case}", summarize(controller))
+def test_split_keeps_timing_when_balanced_or_empty():
+    delta = choose_split_change(STAGES, [10, 6, 8, 6], stage_index=0, change_steps=2, min_steps=4,
+                                min_current_steps=1, phase_map=PHASE_MAP, movements=make_movements({}), red_steps=1)
+    assert delta == 0
 
 
-# --- 一連の更新 ---
+def test_split_looks_only_at_movements_affected_by_the_stage_change():
+    # 最も混んでいるのはフェーズ 2 の直進（信号グループ 5, 11）だが，フェーズ 1 → 3 の切り替えでは青の長さが変わらない。
+    # 切り替えで変わる移動（フェーズ 3 の右折 3, 9）だけを見て，そちらに青を回す
+    movements = make_movements({5: 20.0, 11: 20.0, 2: 1.0, 8: 1.0, 3: 4.0, 9: 4.0})
+    delta = choose_split_change(STAGES, [10, 6, 8, 6], stage_index=0, change_steps=2, min_steps=4,
+                                min_current_steps=1, phase_map=PHASE_MAP, movements=movements, red_steps=1)
+    assert delta == -2
 
-def test_update_sequence_snapshot(snapshot):
-    """同じ交通状況のまま 3 サイクル分ほど update を繰り返したときの，スプリット・サイクル長の推移。"""
-    controller = build_controller()
-    history = []
-    for step in range(100):
-        controller.network.current_time = step * TIME_STEP
-        controller.update()
-        history.append({
-            'step': step,
-            'phase': controller.current_phase,
-            'split': dict(controller.params['split']),
-            'cycle': controller.params['cycle'],
-            'remain_cycle': controller.remain_steps_info['cycle'],
-        })
 
-    snapshot.assert_match('update_sequence', {
-        'history': history,
-        'signal_calls': controller.signal_controller.calls,
-    })
+def test_split_respects_minimum_stage_lengths():
+    movements = make_movements({2: 1.0, 8: 1.0, 3: 6.0, 9: 6.0})
+    # 今のステージはもう 5 ステップ使っていて，残りを 2 減らすと min_current_steps を下回る
+    delta = choose_split_change(STAGES, [6, 6, 8, 6], stage_index=0, change_steps=2, min_steps=4,
+                                min_current_steps=6, phase_map=PHASE_MAP, movements=movements, red_steps=1)
+    assert delta == 0
+    # 次のステージが最小なので延ばせない
+    movements = make_movements({2: 9.0, 8: 9.0})
+    delta = choose_split_change(STAGES, [10, 4, 8, 6], stage_index=0, change_steps=2, min_steps=4,
+                                min_current_steps=1, phase_map=PHASE_MAP, movements=movements, red_steps=1)
+    assert delta == 0
+
+
+# --- Offset 最適化 ---
+
+def test_performance_index_no_delay_when_arrivals_come_in_green():
+    green = np.array([True, True, True, False, False, False])
+    arrivals = np.array([0.5, 0.5, 0.0, 0.0, 0.0, 0.0])
+    assert performance_index(arrivals, green, saturation_flow=1.0, stop_weight_steps=5.0) == pytest.approx(0.0)
+
+
+def test_performance_index_counts_queue_steps_and_stops():
+    green = np.array([True, True, False, False])
+    arrivals = np.array([0.0, 0.0, 1.0, 0.0])
+    # 3 ステップ目に着いた 1 台は 3, 4 ステップ目に待ち（遅れ 2 ステップ），1 回止まる
+    assert performance_index(arrivals, green, saturation_flow=1.0, stop_weight_steps=5.0) == pytest.approx(2.0 + 5.0)
+
+
+def test_offset_change_follows_platoon():
+    # 交差点 B の流入: 到着のかたまりが赤の終わりに来る。B を 2 ステップ早めると青で通れる
+    green = np.array([False, False, False, False, True, True, True, True])
+    arrivals = np.array([0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0])
+    own_links = [{'arrivals': arrivals, 'green': green, 'saturation_flow': 1.0}]
+    delta = choose_offset_change([-2, 0, 2], own_links, downstream_links=[], stop_weight_steps=5.0)
+    assert delta == -2
+
+
+def test_offset_change_considers_downstream_links():
+    # 下流の交差点 C の流入: B が 2 ステップ遅れると，かたまりが C の青に入る
+    green = np.array([False, False, False, False, True, True, True, True])
+    arrivals = np.array([0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0])
+    downstream_links = [{'arrivals': arrivals, 'green': green, 'saturation_flow': 1.0}]
+    delta = choose_offset_change([-2, 0, 2], own_links=[], downstream_links=downstream_links, stop_weight_steps=5.0)
+    assert delta == 2
+
+
+def test_offset_change_prefers_no_change_on_tie():
+    flat = {'arrivals': np.full(4, 0.1), 'green': np.array([True, True, False, False]), 'saturation_flow': 1.0}
+    assert choose_offset_change([-1, 0, 1], [flat], [], stop_weight_steps=0.0) == 0
+
+
+# --- Cycle 最適化 ---
+
+def test_cycle_change_steps_by_cycle_length():
+    table = [{'max_cycle': 32, 'steps': 2}, {'max_cycle': 64, 'steps': 4}, {'max_cycle': None, 'steps': 8}]
+    assert [cycle_change_steps(cycle, table) for cycle in (20, 32, 33, 64, 90)] == [2, 2, 4, 4, 8]
+
+
+def test_choose_cycle_picks_shortest_cycle_meeting_target():
+    # 飽和度はサイクル長とともに下がるとする
+    dos_map = {28: 0.95, 30: 0.88, 32: 0.85}
+    assert choose_cycle([28, 30, 32], lambda cycle: dos_map[cycle], target_saturation=0.9) == 30
+    dos_map = {28: 0.7, 30: 0.65, 32: 0.6}
+    assert choose_cycle([28, 30, 32], lambda cycle: dos_map[cycle], target_saturation=0.9) == 28
+
+
+def test_choose_cycle_takes_longest_when_target_is_not_met():
+    dos_map = {28: 1.2, 30: 1.1, 32: 1.0}
+    assert choose_cycle([28, 30, 32], lambda cycle: dos_map[cycle], target_saturation=0.9) == 32
+
+
+def test_scale_stage_steps_keeps_ratio_and_minimum():
+    assert scale_stage_steps([10, 5, 10, 5], 36, min_steps=4) == [12, 6, 12, 6]
+    scaled = scale_stage_steps([10, 4, 10, 6], 26, min_steps=4)
+    assert sum(scaled) == 26 and min(scaled) >= 4
+    with pytest.raises(ValueError):
+        scale_stage_steps([10, 5, 10, 5], 15, min_steps=4)
+
+
+def test_resample_profile_stretches_pattern_and_keeps_rate():
+    profile = np.array([1.0, 0.0, 2.0, 0.0])
+    assert resample_profile(profile, 8).tolist() == [1.0, 1.0, 0.0, 0.0, 2.0, 2.0, 0.0, 0.0]
+    assert resample_profile(profile, 2).tolist() == [1.0, 2.0]
+
+
+# --- 地域 ---
+
+def test_find_regions_groups_connected_intersections():
+    adjacency = {1: {2}, 2: {1}, 3: set(), 4: {5}, 5: set()}
+    assert find_regions(adjacency) == [[1, 2], [3], [4, 5]]

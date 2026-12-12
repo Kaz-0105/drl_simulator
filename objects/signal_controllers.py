@@ -71,8 +71,11 @@ class SignalController(Object):
             mpc_info = self.config.get('mpc_info')
             self.future_phase_ids = deque(maxlen=mpc_info['remained_steps'] + mpc_info['utilize_steps'])
         elif simulation_info['control_method'] == 'scoot':
-            scoot_info = self.config.get('scoot_info')
-            self.future_phase_ids = deque(maxlen=scoot_info['limits']['cycle']['max'] - 3 * scoot_info['limits']['split']['min'])
+            # ScootController gives the phase one step at a time
+            self.future_phase_ids = deque(maxlen=2)
+        elif simulation_info['control_method'] == 'scoot_legacy':
+            scoot_legacy_info = self.config.get('scoot_legacy_info')
+            self.future_phase_ids = deque(maxlen=scoot_legacy_info['limits']['cycle']['max'] - 3 * scoot_legacy_info['limits']['split']['min'])
         elif simulation_info['control_method'] == 'max_pressure':
             max_pressure_info = self.config.get('max_pressure_info')
             self.future_phase_ids = deque(maxlen=max_pressure_info['decision_steps'] + 1)
@@ -123,6 +126,9 @@ class SignalController(Object):
         
         elif self.network.get('control_method') == 'scoot':
             self.scoot_controller = None
+
+        elif self.network.get('control_method') == 'scoot_legacy':
+            self.scoot_legacy_controller = None
 
         elif self.network.get('control_method') == 'max_pressure':
             self.max_pressure_controller = None
@@ -334,8 +340,10 @@ class SignalGroup(Object):
             mpc_info = self.config.get('mpc_info')
             self.future_signal_colors = deque(maxlen=mpc_info['remained_steps'] + mpc_info['utilize_steps'])
         elif simulatior_info['control_method'] == 'scoot':
-            scoot_info = self.config.get('scoot_info')
-            self.future_signal_colors = deque(maxlen=scoot_info['limits']['cycle']['max'] - 3 * scoot_info['limits']['split']['min'])
+            self.future_signal_colors = deque(maxlen=2)
+        elif simulatior_info['control_method'] == 'scoot_legacy':
+            scoot_legacy_info = self.config.get('scoot_legacy_info')
+            self.future_signal_colors = deque(maxlen=scoot_legacy_info['limits']['cycle']['max'] - 3 * scoot_legacy_info['limits']['split']['min'])
         elif simulatior_info['control_method'] == 'max_pressure':
             max_pressure_info = self.config.get('max_pressure_info')
             self.future_signal_colors = deque(maxlen=max_pressure_info['decision_steps'] + 1)

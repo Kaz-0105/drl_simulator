@@ -1,9 +1,45 @@
+"""SCOOT 制御器（公開文献に沿って再現したもの）。
+
+計算は objects/scoot.py の関数で行い，ここでは道路・感知器・信号とのやりとりと，
+ステップごとの進行（どのステージの何ステップ目か，いつ最適化器を動かすか）だけを扱う。
+
+    ScootControllers: 交差点のつながりから地域（共通のサイクル長で動く交差点のまとまり）を作り，
+                      一定時間ごとに地域ごとの Cycle 最適化を行う
+    ScootController : 交差点 1 つ。感知器の台数で周期流入パターンを更新し，
+                      ステージの切り替え前に Split 最適化，サイクルの最後のステージで Offset 最適化を行う
+
+隣の交差点がない場合:
+    - 道路網の端から入る流入道路も，周期流入パターン・飽和度・PI は同じように計算する
+    - 隣とつながっていない交差点は 1 つで 1 つの地域になり，Offset 最適化はしない
+"""
+import numpy as np
+
 from libs.container import Container
 from libs.object import Object
+from objects.max_pressure import movement_of_signal_group
+from objects.scoot import (
+    choose_cycle,
+    choose_offset_change,
+    choose_split_change,
+    cycle_change_steps,
+    find_regions,
+    green_vector,
+    max_degree_of_saturation,
+    movement_saturation_flows,
+    predict_stop_line_arrivals,
+    resample_profile,
+    scale_stage_steps,
+    smoothing_weight,
+    step_phases,
+)
 
-from collections import deque
-import copy
-import pandas as pd
+def upstream_intersection(road):
+    """流入道路の手前にある交差点（前の交差点の流出道路が road.upstream_road）。網の外から入るなら None。"""
+    upstream_road = road.get('upstream_road')
+    if upstream_road is None:
+        return None
+    return upstream_road.get('input_intersection')
+
 
 class ScootControllers(Container):
     def __init__(self, network):
@@ -11,980 +47,459 @@ class ScootControllers(Container):
 
         self.config = network.config
         self.executor = network.executor
-        self.shared_resources = network.shared_resources
         self.network = network
 
         self._initProps()
         self._initElements()
+        self._connectControllers()
         return
-    
+
     def _initProps(self):
-        self.max_outflow_rate_map = None
+        scoot_info = self.config.get('scoot_info')
+        time_step = self.network.simulation.get('time_step')
+
+        self.cycle_interval_steps = max(1, int(round(scoot_info['cycle']['interval'] / time_step)))
+        self.target_saturation = scoot_info['cycle']['target_saturation']
+        self.cycle_change_table = scoot_info['cycle']['change_steps']
+        self.cycle_limits = scoot_info['limits']['cycle']
+
+        self.num_steps = 0
+        self.regions = None
         return
-    
+
     def _initElements(self):
-        # set each scoot_controller
         for intersection_id, intersection in self.network.intersections.items(sorted_flg=True):
-            scoot_controller = ScootController(
-                scoot_controllers=self, 
-                intersection=intersection,
-                id=intersection_id
+            self.add(ScootController(self, intersection, intersection_id))
+        return
+
+    def _connectControllers(self):
+        # 上流・下流のつながり
+        for controller in self.getAll():
+            controller.connectUpstream(self)
+
+        # 地域（つながった交差点のまとまり）
+        adjacency = {controller.get('id'): set(controller.get('upstream_ids')) for controller in self.getAll()}
+        self.regions = find_regions(adjacency)
+
+        for region in self.regions:
+            cycles = {self[controller_id].get('cycle') for controller_id in region}
+            if len(cycles) != 1:
+                raise ValueError(f"Intersections {region} share a cycle, but their initial cycles differ: {sorted(cycles)}")
+            for controller_id in region:
+                self[controller_id].set('region', region)
+        return
+
+    def _updateCycles(self):
+        for region in self.regions:
+            controllers = [self[controller_id] for controller_id in region]
+            if not all(controller.get('profile_ready') for controller in controllers):
+                continue
+
+            cycle = controllers[0].get('target_cycle')
+            change = cycle_change_steps(cycle, self.cycle_change_table)
+            candidates = [
+                candidate for candidate in (cycle - change, cycle, cycle + change)
+                if self.cycle_limits['min'] <= candidate <= self.cycle_limits['max']
+            ]
+            new_cycle = choose_cycle(
+                candidates + [cycle],
+                lambda candidate: max(controller.maxDegreeOfSaturation(candidate) for controller in controllers),
+                self.target_saturation,
             )
-            self.add(scoot_controller)
-
-        # set max_outflow_rate_map
-        self.max_outflow_rate_map = {}
-
-        for scoot_controller in self.getAll():
-            num_roads = scoot_controller.get('num_roads')
-
-            for road in scoot_controller.roads.getAll():
-                for route_id in range(1, num_roads):
-                    self.max_outflow_rate_map[(num_roads, road.get('type'), route_id, road.get('max_speed'))] = {}
-        
-        # set max_outflow_rate_map to each scoot_controller
-        for scoot_controller in self.getAll():
-            scoot_controller.set('max_outflow_rate_map', self.max_outflow_rate_map)
-
+            if new_cycle != cycle:
+                for controller in controllers:
+                    controller.requestCycle(new_cycle)
         return
-    
+
     def update(self):
-        for scoot_controller in self.getAll():
-            scoot_controller.update()
+        if self.num_steps > 0 and self.num_steps % self.cycle_interval_steps == 0:
+            self._updateCycles()
+
+        for controller in self.getAll():
+            controller.update()
+
+        self.num_steps += 1
         return
-    
+
+
 class ScootController(Object):
-    PHASE_ORDER_LIST = [1, 3, 2, 4]
-    STRAIGHT_PHASE_LIST = [1, 2]
-    RIGHT_PHASE_LIST = [3, 4]
-
-    TURN_LEFT_ID = 1
-    GO_STRAIGHT_ID = 2
-    TURN_RIGHT_ID = 3
-
     def __init__(self, scoot_controllers, intersection, id):
         super().__init__()
 
         self.config = scoot_controllers.config
         self.executor = scoot_controllers.executor
-        self.shared_resources = scoot_controllers.shared_resources
         self.scoot_controllers = scoot_controllers
         self.network = scoot_controllers.network
 
         self._initProps(id)
         self._connectObjects(intersection)
         return
-    
-    @property
-    def current_time(self):
-        return self.network.simulation.get('current_time')
+
+    # --- 状態 ---
 
     @property
-    def first_partition(self):
-        return self.remain_steps_info['split'][0]
+    def num_stages(self):
+        return len(self.stage_phase_ids)
 
     @property
-    def second_partition(self):
-        return self.remain_steps_info['split'][1]
+    def cycle(self):
+        """保存しているステージの長さの合計（今のサイクルの一時的な変更は含まない）。"""
+        return sum(self.stage_steps)
 
     @property
-    def third_partition(self):
-        return self.remain_steps_info['split'][2]
-    
-    @property
-    def fourth_partition(self):
-        return self.remain_steps_info['split'][3]
-    
-    @property
-    def previous_partition(self):
-        return self.fourth_partition
-    
-    @property
-    def previous_phase(self):
-        return self.previous_partition['phase']['from']
+    def target_cycle(self):
+        """次のサイクルから使うサイクル長。"""
+        return self.pending_cycle if self.pending_cycle is not None else self.cycle
 
     @property
-    def current_phase(self):
-        return self.first_partition['phase']['from']
-    
-    @property
-    def next_phase(self):
-        return self.second_partition['phase']['from']
+    def profile_ready(self):
+        """どの流入道路も，サイクル内のすべての位置で 1 回以上数えたか。"""
+        return all(int(counts.min()) > 0 for counts in self.num_samples_map.values())
 
     @property
-    def cycle_change_flg(self):
-        return self.remain_steps_info['cycle'] == 0
-    
-    @property
-    def fixed_flg(self):
-        return self.current_split_changes_map['saturation'] >= self.max_change_steps_map['split']['saturation'] or self.first_partition['steps'] <= 0
+    def upstream_ids(self):
+        return sorted({upstream_id for upstream_id in self.upstream_map.values() if upstream_id is not None})
 
     @property
-    def split_change_flg(self):
-        if self.first_partition['steps'] > self.max_change_steps_map['split']['saturation']:
-            return False
-        
-        return True
-    
-    @property
-    def over_queue_flg(self):
-        if not self.emergency_flg_map['split']['queue']:
-            return False
-        
-        if self.first_partition['steps'] > self.max_change_steps_map['split']['saturation'] + 1:
-            return False
-        
-        if self.current_split_changes_map['queue'] >= self.max_change_steps_map['split']['queue']:
-            return False
+    def has_neighbors(self):
+        return len(self.upstream_ids) > 0 or len(self.downstream_links) > 0
 
-        if not self.current_max_queue_map[self.current_phase] > self.thresholds_map['split']['queue']['up']:
-            return False
-        
-        if not self.current_max_queue_map[self.current_phase] > 0.8 * max([queue for phase, queue in self.current_max_queue_map.items() if phase != self.current_phase]):
-            return False
-        
-        return True
-    
     @property
-    def sparse_queue_flg(self):
-        if not self.emergency_flg_map['split']['queue']:
-            return False
-        
-        if self.first_partition['steps'] > self.max_change_steps_map['split']['queue']:
-            return False
-        
-        if self.current_split_changes_map['queue'] >= self.max_change_steps_map['split']['queue']:
-            return False
-        
-        if not self.current_max_queue_map[self.current_phase] < self.thresholds_map['split']['queue']['down']:
-            return False
-        
-        if not any(queue > self.thresholds_map['split']['queue']['up'] for phase, queue in self.current_max_queue_map.items() if phase != self.current_phase):
-            return False
-        
-        return True
-    
-    @property
-    def no_pass_flg(self):
-        if not self.emergency_flg_map['split']['pass']:
-            return False
-        
-        if self.first_partition['steps'] > self.max_change_steps_map['split']['pass']:
-            return False
-        
-        if self.current_split_changes_map['pass'] >= self.max_change_steps_map['split']['pass']:
-            return False
-        
-        for pass_list in self.road_pass_map.values():
-            if len(pass_list) < self.thresholds_map['split']['pass']:
-                return False
-            
-            if self.first_partition['steps'] + len(pass_list) == self.params['split'][self.current_phase]:
-                return False
-            
-            if any(pass_list):
-                return False
-               
-        return True
-    
-    @property
-    def blocked_flg(self):
-        if not self.emergency_flg_map['split']['blocked']:
-            return False
-        
-        if self.first_partition['steps'] > self.max_change_steps_map['split']['blocked']:
-            return False
-        
-        if self.current_split_changes_map['blocked'] >= self.max_change_steps_map['split']['blocked']:
-            return False
-        
-        if not self.blocked_map[self.current_phase]:
-            return False
-        
-        return True
+    def current_phase_id(self):
+        return self.stage_phase_ids[self.stage_index]
+
+    # --- 初期化 ---
 
     def _initProps(self, id):
-        # set id and num_phases
         self.id = id
-        self.num_phases = len(self.PHASE_ORDER_LIST)
 
-        # set params, remain_steps_info, change_steps, and thresholds
         scoot_info = self.config.get('scoot_info')
-        self.params = {}
-        self.params['split'] = {phase_id: scoot_info['initial']['split'][phase_id - 1] for phase_id in range(1, self.num_phases + 1)}
-        self.params['cycle'] = sum(self.params['split'].values())
-        self.previous_params = copy.deepcopy(self.params)
-
-        self.remain_steps_info = {
-            'cycle': self.params['cycle'],
-            'split': deque(maxlen=self.num_phases)
-        }
-        sum_steps = 0
-        for id in range(len(self.PHASE_ORDER_LIST)):
-            sum_steps += self.params['split'][self.PHASE_ORDER_LIST[id]]
-            self.remain_steps_info['split'].append({
-                'phase': {
-                    'from': self.PHASE_ORDER_LIST[id],
-                    'to': self.PHASE_ORDER_LIST[(id + 1) % self.num_phases]
-                },
-                'steps': sum_steps,
-            })
-
-        self.limits_map = copy.deepcopy(scoot_info['limits'])
-        if sum(self.params['split'].values()) < self.limits_map['cycle']['min']:
-            raise ValueError(f"Initial cycle time is less than the minimum cycle time: {sum(self.params['split'].values())} < {self.limits_map['cycle']['min']}")
-        
-        # set thresholds_map, emergency_flg_map, and emergency_max_changes_map
-        self.thresholds_map = {}
-        self.max_change_steps_map = {}
-        self.emergency_flg_map = {}
-
-        self.thresholds_map['split'] = {}
-        self.thresholds_map['split']['saturation'] = {
-            'up': scoot_info['adjustment']['split']['normal']['saturation']['threshold']['up'],
-            'down': scoot_info['adjustment']['split']['normal']['saturation']['threshold']['down'],
-        }
-        self.max_change_steps_map['split'] = {}
-        self.max_change_steps_map['split']['saturation'] = scoot_info['adjustment']['split']['normal']['saturation']['max']
-
-        self.emergency_flg_map['split'] = {
-            'queue': scoot_info['adjustment']['split']['emergency']['queue']['flg'],
-            'pass': scoot_info['adjustment']['split']['emergency']['pass']['flg'],
-            'blocked': scoot_info['adjustment']['split']['emergency']['blocked']['flg'],
-        }
-
-        if self.emergency_flg_map['split']['queue']:
-            self.thresholds_map['split']['queue'] = {
-                'up': scoot_info['adjustment']['split']['emergency']['queue']['threshold']['up'],
-                'down': scoot_info['adjustment']['split']['emergency']['queue']['threshold']['down'],
-            }
-            self.max_change_steps_map['split']['queue'] = scoot_info['adjustment']['split']['emergency']['queue']['max']
-
-        if self.emergency_flg_map['split']['pass']:
-            self.thresholds_map['split']['pass'] = scoot_info['adjustment']['split']['emergency']['pass']['threshold']
-            self.max_change_steps_map['split']['pass'] = scoot_info['adjustment']['split']['emergency']['pass']['max']
-        
-        if self.emergency_flg_map['split']['blocked']:
-            self.max_change_steps_map['split']['blocked'] = scoot_info['adjustment']['split']['emergency']['blocked']['max']
-
-        self.thresholds_map['cycle'] = {}
-        self.thresholds_map['cycle']['saturation'] = {
-            'up': scoot_info['adjustment']['cycle']['normal']['saturation']['threshold']['up'],
-            'down': scoot_info['adjustment']['cycle']['normal']['saturation']['threshold']['down'],
-        }
-        self.max_change_steps_map['cycle'] = {}
-        self.max_change_steps_map['cycle']['saturation'] = scoot_info['adjustment']['cycle']['normal']['saturation']['max']
-
-        self.emergency_flg_map['cycle'] = {}
-        self.emergency_flg_map['cycle']['queue'] = scoot_info['adjustment']['cycle']['emergency']['queue']['flg']
-
-        if self.emergency_flg_map['cycle']['queue']:
-            self.thresholds_map['cycle']['queue'] = {
-                'up': scoot_info['adjustment']['cycle']['emergency']['queue']['threshold']['up'],
-                'down': scoot_info['adjustment']['cycle']['emergency']['queue']['threshold']['down'],
-            }
-            self.max_change_steps_map['cycle']['queue'] = scoot_info['adjustment']['cycle']['emergency']['queue']['max']
-
-        # set constants
-        self.spillback_length = scoot_info['constants']['spillback_length']
-        self.initial_flow_rate = scoot_info['constants']['flow_rate']
-
-        # set time_step
+        simulator_info = self.config.get('simulator_info')
+        self.scoot_info = scoot_info
         self.time_step = self.network.simulation.get('time_step')
+        self.red_steps = simulator_info['num_red_steps']
 
-        # set phases_map
-        self.phases_map = None
+        self.min_stage_steps = scoot_info['limits']['stage']['min']
+        self.cycle_limits = scoot_info['limits']['cycle']
 
-        # set num_roads
-        self.num_roads = None
+        self.smoothing_alpha = scoot_info['detector']['smoothing']
+        self.dispersion_alpha = scoot_info['dispersion']['alpha']
+        self.dispersion_beta = scoot_info['dispersion']['beta']
+        self.saturation_flow_per_lane = scoot_info['saturation_flow']['per_lane'] * self.time_step  # [veh/step/lane]
 
-        # set branch_info_map, from_pos_map, and sig_pos_map
-        self.branch_info_map = None
-        self.from_pos_map = None
-        self.sig_pos_map = None
+        self.split_change_steps = scoot_info['split']['change_steps']
+        self.split_permanent_change_steps = scoot_info['split']['permanent_change_steps']
 
-        # set properties for signal parameter adjustment
-        self.inflow_rate_record_map = None
-        self.outflow_rate_record_map = None
-        self.max_outflow_rate_map = None
-        self.saturation_map = None
-        self.phase_max_saturation_map = {phase_id: 0.0 for phase_id in range(1, self.num_phases + 1)}
-        self.phase_avg_saturation_map = {phase_id: 0.0 for phase_id in range(1, self.num_phases + 1)}
-        
-        # set properties for emergency signal parameter adjustment
-        self.current_split_changes_map = {type: 0 for type, flg in self.emergency_flg_map['split'].items() if flg}
-        self.current_split_changes_map['saturation'] = 0
-        self.current_queue_map = None
-        self.current_max_queue_map = {phase_id: 0.0 for phase_id in range(1, self.num_phases + 1)}
-        self.max_queue_map = {phase_id: 0.0 for phase_id in range(1, self.num_phases + 1)}
-        self.blocked_map = {phase_id: False for phase_id in range(1, self.num_phases + 1)}
-        self.road_pass_map = None
+        self.offset_flg = scoot_info['offset']['flg']
+        self.offset_change_steps = scoot_info['offset']['change_steps']
+        self.stop_weight_steps = scoot_info['offset']['stop_weight'] / self.time_step
+
+        # 上流・下流のつながり（connectUpstream）と地域（ScootControllers._connectControllers）
+        self.upstream_map = None
+        self.downstream_links = []
+        self.region = None
+
+        # 信号の進行
+        self.started_flg = False
+        self.stage_index = 0
+        self.elapsed_steps = 0
+        self.cycle_position = 0
+        self.cycle_steps = None
+        self.decided_stage_indices = set()
+        self.pending_offset = 0
+        self.pending_cycle = None
+
+        # サイクルごとの信号計画の記録
+        self.record_list = []
         return
-    
+
     def _connectObjects(self, intersection):
-        # set intersection
+        # set intersection and signal_controller
         self.intersection = intersection
         self.intersection.scoot_controller = self
-
-        # set signal_controller and roads
         self.signal_controller = self.intersection.signal_controller
-        self.roads = self.intersection.input_roads
-        
-        # set initial phases in signal_controller
-        self.signal_controller.setPhases([self.first_partition['phase']['from']] * self.first_partition['steps'])
+        self.signal_controller.scoot_controller = self
 
-        # set branch_info_map, from_pos_map, and sig_pos_map
-        self.branch_info_map, self.from_pos_map, self.sig_pos_map = {}, {}, {}
-        for road_id, road in self.roads.items():
-            if road.get('type') == 1:
-                self.branch_info_map[road_id] = {
-                    'pos': road.right_connector.get('from_pos'),
-                    'length': {
-                        'straight': road.get('length') - road.right_connector.get('from_pos'),
-                        'right': road.right_connector.get('length') - road.right_connector.get('to_pos') + road.right_link.get('length'),
-                    }
-                }
-    
-                self.from_pos_map[road_id] = {
-                    'straight': 0.0,
-                    'right_connector': road.right_connector.get('from_pos'),
-                    'right_link': road.right_connector.get('from_pos') + road.right_connector.get('length') - road.right_connector.get('to_pos'),
-                }
+        self.num_roads = self.intersection.get('num_roads')
+        intersection_type = f"{self.num_roads}-road"
+        self.phase_map = self.signal_controller.get('phase_map')
 
-                self.sig_pos_map[road_id] = {
-                    'straight': road.get('length'),
-                    'right': road.right_connector.get('from_pos') + road.right_connector.get('length') - road.right_connector.get('to_pos') + road.right_link.get('length'),
-                }
-            else:
-                raise NotImplementedError(f"Not supported road type: {road.get('type')}")
-            
-        # set num_roads
-        self.num_roads = self.roads.count()
+        # stages
+        self.stage_phase_ids = list(self.scoot_info['stages'][intersection_type])
+        self.stage_steps = list(self.scoot_info['initial']['stage_steps'][intersection_type])
+        self._validateStages()
+        self.cycle_steps = list(self.stage_steps)
 
-        # set phases_map
-        self.phases_map = {phase_id: [] for phase_id in range(1, self.num_phases + 1)}
-        phases_df = self.config.get('phases_df_map')[self.num_roads]
-        for _, phase_row in phases_df.iterrows():
-            if int(phase_row['id']) not in self.PHASE_ORDER_LIST:
-                continue
-            
-            for signal_group_order_id in range(1, self.num_roads + 1):
-                signal_group_id = int(phase_row[f"signal_group{signal_group_order_id}"])
-                road_id = (signal_group_id - 1) // (self.num_roads - 1) + 1
-                route_id = (signal_group_id - 1) % (self.num_roads - 1) + 1
-                self.phases_map[int(phase_row['id'])].append((road_id, route_id))
-        
-        self.inflow_rate_record_map = {(road_id, route_id): pd.DataFrame(columns=['time', 'inflow_rate']) for road_id in range(1, self.num_roads + 1) for route_id in range(1, self.num_roads)}
-        self.outflow_rate_record_map = {(road_id, route_id): pd.DataFrame(columns=['time', 'outflow_rate']) for road_id in range(1, self.num_roads + 1) for route_id in range(1, self.num_roads)}
-        self.saturation_map = {(road_id, route_id): 0.0 for road_id in range(1, self.num_roads + 1) for route_id in range(1, self.num_roads)}
-        
-        self.current_queue_map = {}
-        for road_id, road in self.roads.items():
-            if road.get('type') == 1:
-                self.current_queue_map[road_id] = {'straight': 0.0, 'right': 0.0}
-            else:
-                raise NotImplementedError(f"Not supported road type: {road.get('type')}")
+        # roads: 感知器，走行時間，進路ごとの割合と飽和交通流率
+        self.input_roads = self.intersection.input_roads
+        self.detectors_map, self.travel_steps_map, self.route_share_map, self.saturation_flow_map = {}, {}, {}, {}
+        lane_groups_map = self.scoot_info['saturation_flow']['lane_groups'][intersection_type]
+        for order_id, road in self.input_roads.items(sorted_flg=True):
+            detectors = [point for point in road.data_collection_points.getAll() if point.get('type') == 'input']
+            if len(detectors) == 0:
+                raise ValueError(f"Road {road.get('id')} has no input data collection point for SCOOT")
+            self.detectors_map[order_id] = detectors
+            self.travel_steps_map[order_id] = self._getTravelSteps(road, detectors)
 
-        self.road_pass_map = {}
-        for road_id, _ in self.phases_map[self.current_phase]:
-            if road_id not in self.road_pass_map.keys():
-                self.road_pass_map[road_id] = deque(maxlen=self.thresholds_map['split']['pass'])
-        return
-    
-    def _updateQueueInfo(self):
-        for road_id, road in self.roads.items():
-            if road.get('type') == 1:
-                # get tmp_queue_length from last vehicle position
-                vehicles_df = road.get('vehicles_df')
-                vehicles_df = vehicles_df[
-                    (vehicles_df['link_id'] == road.main_link.get('id')) &
-                    (vehicles_df['position'] >= self.branch_info_map[road_id]['pos'])
-                ].sort_values(by='position', ascending=True).reset_index(drop=True)
-                tmp_queue_length = 0.0 if vehicles_df.empty else self.sig_pos_map[road_id]['straight'] - vehicles_df.iloc[0]['position']
-
-                # get queue_length
-                if road.main_link.get('current_queue_length') <= self.branch_info_map[road_id]['length']['straight']:
-                    queue_length = road.main_link.get('current_queue_length')
-                elif tmp_queue_length / self.branch_info_map[road_id]['length']['straight'] >= self.spillback_length:
-                    queue_length = road.main_link.get('current_queue_length')
-                else:
-                    queue_length = tmp_queue_length
-
-                # set queue_length to current_queue_map
-                self.current_queue_map[road_id]['straight'] = queue_length
-
-                # get tmp_queue_length from last vehicle position
-                vehicles_df = road.get('vehicles_df')
-                if any(vehicles_df['link_id'] == road.right_connector.get('id')):
-                    vehicles_df = vehicles_df[vehicles_df['link_id'] == road.right_connector.get('id')].sort_values(by='position', ascending=True).reset_index(drop=True)
-                    tmp_queue_length = self.sig_pos_map[road_id]['right'] - (self.from_pos_map[road_id]['right_connector'] + vehicles_df.iloc[0]['position'])
-                elif any(vehicles_df['link_id'] == road.right_link.get('id')):
-                    vehicles_df = vehicles_df[vehicles_df['link_id'] == road.right_link.get('id')].sort_values(by='position', ascending=True).reset_index(drop=True)
-                    tmp_queue_length = self.sig_pos_map[road_id]['right'] - (self.from_pos_map[road_id]['right_link'] + vehicles_df.iloc[0]['position'])
-                else:
-                    tmp_queue_length = 0.0
-
-                # get queue_length
-                if road.right_link.get('current_queue_length') <= self.branch_info_map[road_id]['length']['right']:
-                    queue_length = road.right_link.get('current_queue_length')
-                elif tmp_queue_length / self.branch_info_map[road_id]['length']['right'] >= self.spillback_length:
-                    queue_length = road.right_link.get('current_queue_length')
-                else:
-                    queue_length = tmp_queue_length
-
-                # set queue_length to current_queue_map
-                self.current_queue_map[road_id]['right'] = queue_length
-
-            else:
-                raise NotImplementedError(f"Not supported road type: {road.get('type')}")
-
-        for phase_id in range(1, self.num_phases + 1):
-            self.current_max_queue_map[phase_id] = 0.0
-
-            if phase_id in self.STRAIGHT_PHASE_LIST:
-                road_set = set([road_id for road_id, _ in self.phases_map[phase_id]])
-            elif phase_id in self.RIGHT_PHASE_LIST:
-                road_set = set([road_id for road_id, route_id in self.phases_map[phase_id] if route_id == self.TURN_RIGHT_ID])
-            else:
-                raise NotImplementedError(f"Not supported phase id: {phase_id}")
-
-            for road_id in road_set:
-                road = self.roads[road_id]
-                if road.get('type') == 1:
-                    if phase_id in self.STRAIGHT_PHASE_LIST:
-                        self.current_max_queue_map[phase_id] = max(
-                            self.current_max_queue_map[phase_id],
-                            self.current_queue_map[road_id]['straight'] / road.get('length')
-                        )  
-                    elif phase_id in self.RIGHT_PHASE_LIST:
-                        self.current_max_queue_map[phase_id] = max(
-                            self.current_max_queue_map[phase_id],
-                            self.current_queue_map[road_id]['right'] / road.get('length')
-                        )
-                    else:
-                        raise NotImplementedError(f"Not supported phase id: {phase_id}")
-                else:
-                    raise NotImplementedError(f"Not supported road type: {road.get('type')}")
-
-            # exponential moving average for max_queue_map
-            self.max_queue_map[phase_id] = max(self.max_queue_map[phase_id], self.current_max_queue_map[phase_id])
-    
-        return
-    
-    def _updateBlockedInfo(self):
-        for phase_id in range(1, self.num_phases + 1):
-            self.blocked_map[phase_id] = False  
-            if phase_id in self.STRAIGHT_PHASE_LIST:
-                road_set = set([road_id for road_id, _ in self.phases_map[phase_id]])
-            elif phase_id in self.RIGHT_PHASE_LIST:
-                road_set = set([road_id for road_id, route_id in self.phases_map[phase_id] if route_id == self.TURN_RIGHT_ID])
-            else:
-                raise NotImplementedError(f"Not supported phase id: {phase_id}")
-            
-            for road_id in road_set:
-                road = self.roads[road_id]
-                if road.get('type') == 1:
-                    if phase_id in self.STRAIGHT_PHASE_LIST:
-                        tmp_blocked_flg = self.current_queue_map[road_id]['right'] >= self.branch_info_map[road_id]['length']['right']
-                        tmp_blocked_flg = tmp_blocked_flg and self.current_queue_map[road_id]['straight'] <= self.branch_info_map[road_id]['length']['straight'] / 2
-                        self.blocked_map[phase_id] = self.blocked_map[phase_id] or tmp_blocked_flg
-                    elif phase_id in self.RIGHT_PHASE_LIST:
-                        tmp_blocked_flg = self.current_queue_map[road_id]['straight'] >= self.branch_info_map[road_id]['length']['straight']
-                        tmp_blocked_flg = tmp_blocked_flg and self.current_queue_map[road_id]['right'] <= self.branch_info_map[road_id]['length']['right'] / 2
-                        self.blocked_map[phase_id] = self.blocked_map[phase_id] or tmp_blocked_flg
-                    else:
-                        raise NotImplementedError(f"Not supported phase id: {phase_id}")
-                else:
-                    raise NotImplementedError(f"Not supported road type: {road.get('type')}")                
-        return
-    
-    def _updatePassInfo(self):
-        if self.current_phase in self.STRAIGHT_PHASE_LIST:
-            for road_id in set([tmp_road_id for tmp_road_id, _ in self.phases_map[self.current_phase]]):
-                road = self.roads[road_id]
-                pass_flg = False
-                for data_collection_point in road.data_collection_points.getAll():
-                    if data_collection_point.get('type') != 'intersection':
-                        continue
-
-                    if data_collection_point.get('route_id') == self.TURN_RIGHT_ID:
-                        continue
-
-                    if data_collection_point.get('current_num_vehs') != 0:
-                        pass_flg = True
-                        break
-                
-                self.road_pass_map[road_id].append(pass_flg)
-        elif self.current_phase in self.RIGHT_PHASE_LIST:
-            for road_id in set([tmp_road_id for tmp_road_id, route_id in self.phases_map[self.current_phase] if route_id == self.TURN_RIGHT_ID]):
-                road = self.roads[road_id]
-                pass_flg = False
-                for data_collection_point in road.data_collection_points.getAll():
-                    if data_collection_point.get('type') != 'intersection':
-                        continue
-
-                    if data_collection_point.get('route_id') != self.TURN_RIGHT_ID:
-                        continue
-
-                    if data_collection_point.get('current_num_vehs') != 0:
-                        pass_flg = True
-                        break
-                
-                self.road_pass_map[road_id].append(pass_flg)
-        else:
-            raise NotImplementedError(f"Not supported phase id: {self.current_phase}")
-        
-        return
-    
-    def _updateFlowRateInfo(self):
-        # update inflow_rate_record_map
-        for road_id, route_id in self.phases_map[self.current_phase]:
-            # get inflow_rate_record
-            inflow_rate_record = self.inflow_rate_record_map[(road_id, route_id)]
-
-            # get inflow_rate
-            road = self.roads[road_id]
-            for data_collection_point in road.data_collection_points.getAll():
-                if data_collection_point.get('type') != 'input':
-                    continue
-
-                inflow_rate = data_collection_point.getFlowRate(duration_step=self.params['cycle'] - 1)
-                break
-            
-            # get turn_ratios
             turn_ratios = road.get('turn_ratios')
+            total_ratio = sum(turn_ratios.values())
+            self.route_share_map[order_id] = {route_id: ratio / total_ratio for route_id, ratio in turn_ratios.items()}
 
-            # add new record to inflow_rate_record
-            inflow_rate_record.loc[len(inflow_rate_record)] = {
-                'time': int(self.network.get('current_time')),
-                'inflow_rate': inflow_rate * turn_ratios[route_id] / sum(turn_ratios.values())
-            }
+            road_type = road.get('type')
+            if road_type not in lane_groups_map:
+                raise NotImplementedError(f"scoot.saturation_flow.lane_groups has no setting for {intersection_type} road type {road_type}")
+            self.saturation_flow_map[order_id] = movement_saturation_flows(
+                lane_groups_map[road_type], turn_ratios, self.saturation_flow_per_lane,
+            )
 
-        # update outflow_rate_record_map and max_outflow_rate_map
-        for road_id, route_id in self.phases_map[self.current_phase]:
-            # get outflow_rate_record
-            outflow_rate_record = self.outflow_rate_record_map[(road_id, route_id)]
+        # movements（信号グループ）
+        self.movement_list = []
+        for signal_group_id in sorted({sg for phase_id in self.stage_phase_ids for sg in self.phase_map[phase_id]}):
+            order_id, route_id = movement_of_signal_group(signal_group_id, self.num_roads)
+            self.movement_list.append({'signal_group_id': signal_group_id, 'order_id': order_id, 'route_id': route_id})
 
-            # get outflow_rate
-            road = self.roads[road_id]
-            outflow_rate = 0.0
-            for data_collection_point in road.data_collection_points.getAll():
-                if data_collection_point.get('type') != 'intersection':
-                    continue
+        # 周期流入パターン（感知器の台数，サイクル内の位置ごと）とサンプル数
+        self.profile_map = {order_id: np.zeros(self.cycle) for order_id in self.detectors_map}
+        self.num_samples_map = {order_id: np.zeros(self.cycle, dtype=int) for order_id in self.detectors_map}
 
-                if data_collection_point.get('route_id') != route_id:
-                    continue
-
-                outflow_rate += data_collection_point.getFlowRate(duration_step=self.params['split'][self.current_phase] - 1)
-
-            # add new record to outflow_rate_record
-            outflow_rate_record.loc[len(outflow_rate_record)] = {
-                'time': int(self.network.get('current_time')),
-                'outflow_rate': outflow_rate
-            }
-
-            # set new max_outflow_rate
-            tmp_key = (self.num_roads, road.get('type'), route_id, road.get('max_speed'))
-            if self.params['split'][self.current_phase] in self.max_outflow_rate_map[tmp_key]:
-                self.max_outflow_rate_map[tmp_key][self.params['split'][self.current_phase]] = max(self.max_outflow_rate_map[tmp_key][self.params['split'][self.current_phase]], outflow_rate)
-
-                for num_steps in self.max_outflow_rate_map[tmp_key].keys():
-                    if num_steps <= self.params['split'][self.current_phase]:
-                        continue
-
-                    self.max_outflow_rate_map[tmp_key][num_steps] = max(
-                        self.max_outflow_rate_map[tmp_key][num_steps], 
-                        self.max_outflow_rate_map[tmp_key][self.params['split'][self.current_phase]]
-                    )
-            else:
-                num_steps_list = sorted([num_steps for num_steps in self.max_outflow_rate_map[tmp_key].keys() if num_steps < self.params['split'][self.current_phase]])
-                if len(num_steps_list) > 0:
-                    self.max_outflow_rate_map[tmp_key][self.params['split'][self.current_phase]] = max(self.max_outflow_rate_map[tmp_key][num_steps_list[-1]], outflow_rate)
-                else:
-                    self.max_outflow_rate_map[tmp_key][self.params['split'][self.current_phase]] = max(self.initial_flow_rate, outflow_rate)
-
-        return
-    
-    def _updateSaturationInfo(self):
-        # update saturation_map
-        for road_id, route_id in self.phases_map[self.current_phase]:
-            # get road
-            road = self.roads[road_id]
-
-            # get inflow_rate and max_outflow_rate
-            inflow_rate = self.inflow_rate_record_map[(road_id, route_id)]['inflow_rate'].iloc[-1]
-            max_outflow_rate = self.max_outflow_rate_map[(self.num_roads, road.get('type'), route_id, road.get('max_speed'))][self.params['split'][self.current_phase]]
-
-            # update saturation_map 
-            self.saturation_map[(road_id, route_id)] = inflow_rate * self.params['cycle'] / (max_outflow_rate * self.params['split'][self.current_phase])    
-        
-        # update phase_max_saturation_map and phase_avg_saturation_map
-        self.phase_max_saturation_map = {}
-        for phase_id in range(1, self.num_phases + 1):
-            if phase_id in self.STRAIGHT_PHASE_LIST:
-                self.phase_max_saturation_map[phase_id] = max([self.saturation_map[(road_id, route_id)] for road_id, route_id in self.phases_map[phase_id]])
-            elif phase_id in self.RIGHT_PHASE_LIST:
-                max_saturation = 0.0
-                for road_id, route_id in self.phases_map[phase_id]:
-                    if route_id == self.TURN_RIGHT_ID:
-                        max_saturation = max(max_saturation, self.saturation_map[(road_id, route_id)])
-                self.phase_max_saturation_map[phase_id] = max_saturation
-            else:
-                raise NotImplementedError(f"Not supported phase id: {phase_id}")
-            
-        self.phase_avg_saturation_map = {}
-        for phase_id in range(1, self.num_phases + 1):
-            if phase_id in self.STRAIGHT_PHASE_LIST:
-                self.phase_avg_saturation_map[phase_id] = sum([self.saturation_map[(road_id, route_id)] for road_id, route_id in self.phases_map[phase_id]]) / len(self.phases_map[phase_id])
-            elif phase_id in self.RIGHT_PHASE_LIST:
-                saturation_list = []
-                for road_id, route_id in self.phases_map[phase_id]:
-                    if route_id == self.TURN_RIGHT_ID:
-                        saturation_list.append(self.saturation_map[(road_id, route_id)])
-                self.phase_avg_saturation_map[phase_id] = sum(saturation_list) / len(saturation_list) if len(saturation_list) > 0 else 0.0
-            else:
-                raise NotImplementedError(f"Not supported phase id: {phase_id}")
+        self.upstream_map = {order_id: None for order_id in self.detectors_map}
         return
 
-    def _updateTrafficInfo(self):
-        # update queue information
-        self._updateQueueInfo()
+    def _validateStages(self):
+        if len(self.stage_phase_ids) != len(self.stage_steps):
+            raise ValueError(f"scoot: stages {self.stage_phase_ids} and initial stage_steps {self.stage_steps} differ in length")
+        if len(self.stage_phase_ids) < 2:
+            raise ValueError(f"scoot: at least 2 stages are needed: {self.stage_phase_ids}")
+        if min(self.stage_steps) < self.min_stage_steps:
+            raise ValueError(f"scoot: initial stage_steps {self.stage_steps} are shorter than limits.stage.min {self.min_stage_steps}")
+        if self.cycle_limits['min'] < len(self.stage_phase_ids) * self.min_stage_steps:
+            raise ValueError(f"scoot: limits.cycle.min {self.cycle_limits['min']} is shorter than {len(self.stage_phase_ids)} stages x limits.stage.min {self.min_stage_steps}")
+        if not self.cycle_limits['min'] <= self.cycle <= self.cycle_limits['max']:
+            raise ValueError(f"scoot: initial cycle {self.cycle} is out of limits.cycle {self.cycle_limits}")
 
-        # update blocked information
-        self._updateBlockedInfo()
-        
-        # update vehicle passing information
-        self._updatePassInfo()
-        
-        if not (self.split_change_flg or self.over_queue_flg or self.sparse_queue_flg or self.no_pass_flg or self.blocked_flg):
-            return
-        
-        # update flow rate information
-        self._updateFlowRateInfo()
-        
-        # update saturation information
-        self._updateSaturationInfo()
-        return 
-    
-    def _updateSplit(self):
-        if self.split_change_flg:
-            if self.phase_avg_saturation_map[self.current_phase] > self.phase_avg_saturation_map[self.next_phase]:
-                self._incrementSplit()
-            else:
-                self._decrementSplit()
+        num_signal_groups = self.num_roads * (self.num_roads - 1)
+        served = {sg for phase_id in self.stage_phase_ids for sg in self.phase_map[phase_id]}
+        missing = set(range(1, num_signal_groups + 1)) - served
+        if missing:
+            raise ValueError(f"scoot: signal groups {sorted(missing)} never turn green in stages {self.stage_phase_ids}")
+        return
 
-            self.current_split_changes_map['saturation'] += 1
-            return
-
-        # emergency split update        
-        if self.over_queue_flg:
-            if self.id == 3:
-                print('Over Queue')
-            self._incrementSplit()
-            self.current_split_changes_map['queue'] += 1
-
-        elif self.blocked_flg:
-            if self.id == 3:
-                print('Blocked')
-            self._decrementSplit()
-            self.current_split_changes_map['blocked'] += 1
-
-        elif self.sparse_queue_flg:
-            if self.id == 3:
-                print('Sparse')
-            self._decrementSplit()
-            self.current_split_changes_map['queue'] += 1
-        
-        elif self.no_pass_flg:
-            if self.id == 3:
-                print('Clear')
-            self._decrementSplit()
-            self.current_split_changes_map['pass'] += 1
-
+    def _getTravelSteps(self, road, detectors):
+        """感知器から停止線までの走行時間 [step]（制限速度で走るとする）。"""
+        detector = detectors[0]
+        if detector.get('link') is road.main_link:
+            distance = road.get('length') - detector.get('position')
         else:
-            raise NotImplementedError('Not supported split update type')
-        
+            distance = road.get('length')
+        speed = road.get('max_speed') / 3.6  # [m/s]
+        return max(0, int(round(distance / speed / self.time_step)))
+
+    def connectUpstream(self, scoot_controllers):
+        """流入道路ごとに上流の交差点を探し，上流の制御器の downstream_links に自分の流入道路を登録する。"""
+        for order_id, road in self.input_roads.items(sorted_flg=True):
+            intersection = upstream_intersection(road)
+            if intersection is None or intersection is self.intersection:
+                continue
+
+            upstream_controller = scoot_controllers[intersection.get('id')]
+            self.upstream_map[order_id] = upstream_controller.get('id')
+            upstream_controller.downstream_links.append((self, order_id))
         return
-    
-    def _decrementSplit(self):
-        if self.first_partition['steps'] <= 0:
+
+    # --- 交通のモデル ---
+
+    def _movementInputs(self, cycle):
+        """飽和度の計算に渡す移動のリスト（需要はサイクル長 cycle のときの 1 サイクル分）。"""
+        movements = []
+        for movement in self.movement_list:
+            order_id, route_id = movement['order_id'], movement['route_id']
+            rate = float(self.profile_map[order_id].mean()) * self.route_share_map[order_id][route_id]
+            movements.append({
+                'signal_group_id': movement['signal_group_id'],
+                'demand': rate * cycle,
+                'saturation_flow': self.saturation_flow_map[order_id][route_id],
+            })
+        return movements
+
+    def maxDegreeOfSaturation(self, cycle=None):
+        """サイクル長を cycle にした（ステージの比は保つ）ときの，交差点の飽和度の最大値。"""
+        cycle = self.cycle if cycle is None else cycle
+        stage_steps = self.stage_steps if cycle == self.cycle else scale_stage_steps(self.stage_steps, cycle, self.min_stage_steps)
+        return max_degree_of_saturation(
+            self.stage_phase_ids, stage_steps, self.phase_map, self._movementInputs(cycle), self.red_steps,
+        )
+
+    def linkInputs(self, order_ids=None):
+        """Offset 最適化に渡すリンク（移動）のリスト。到着・青は保存しているステージの長さでのサイクル位置。"""
+        order_ids = self.profile_map.keys() if order_ids is None else order_ids
+        phases = step_phases(self.stage_phase_ids, self.stage_steps)
+        links = []
+        for movement in self.movement_list:
+            order_id, route_id = movement['order_id'], movement['route_id']
+            if order_id not in order_ids:
+                continue
+
+            arrivals = predict_stop_line_arrivals(
+                self.profile_map[order_id], self.travel_steps_map[order_id], self.dispersion_alpha, self.dispersion_beta,
+            ) * self.route_share_map[order_id][route_id]
+            links.append({
+                'arrivals': arrivals,
+                'green': green_vector(phases, movement['signal_group_id'], self.phase_map, self.red_steps),
+                'saturation_flow': self.saturation_flow_map[order_id][route_id],
+            })
+        return links
+
+    def shiftProfile(self, order_id, steps):
+        """上流の交差点の信号が steps 遅れたので，流入道路 order_id の到着パターンを steps 遅らせる。"""
+        self.profile_map[order_id] = np.roll(self.profile_map[order_id], steps)
+        self.num_samples_map[order_id] = np.roll(self.num_samples_map[order_id], steps)
+        return
+
+    def requestCycle(self, cycle):
+        """次のサイクルからサイクル長を cycle にする（ScootControllers の Cycle 最適化から呼ぶ）。"""
+        self.pending_cycle = cycle
+        return
+
+    # --- ステップごとの処理 ---
+
+    def _recordDetectorCounts(self):
+        """直前のステップに感知器を通った台数で，周期流入パターンを更新する。"""
+        position = self.cycle_position
+        if position >= self.cycle:
+            # Offset で一時的に延びたサイクルの延びた分は記録しない
             return
-        
-        if self.params['split'][self.current_phase] <= self.limits_map['split']['min']:
+
+        for order_id, detectors in self.detectors_map.items():
+            count = float(sum(detector.get('current_num_vehs') for detector in detectors))
+            weight = smoothing_weight(self.smoothing_alpha, int(self.num_samples_map[order_id][position]))
+            profile = self.profile_map[order_id]
+            profile[position] = (1.0 - weight) * profile[position] + weight * count
+            self.num_samples_map[order_id][position] += 1
+        return
+
+    def _startCycle(self):
+        # Offset の変更: 自分の流入道路の到着は早く，下流の交差点の流入道路の到着は遅く見えるようになる
+        if self.pending_offset != 0:
+            for order_id in self.profile_map:
+                self.shiftProfile(order_id, -self.pending_offset)
+            for controller, order_id in self.downstream_links:
+                controller.shiftProfile(order_id, self.pending_offset)
+            self.pending_offset = 0
+
+        # Cycle の変更
+        if self.pending_cycle is not None:
+            if self.pending_cycle != self.cycle:
+                self.stage_steps = scale_stage_steps(self.stage_steps, self.pending_cycle, self.min_stage_steps)
+                for order_id in self.profile_map:
+                    self.profile_map[order_id] = resample_profile(self.profile_map[order_id], self.cycle)
+                    self.num_samples_map[order_id] = resample_profile(self.num_samples_map[order_id], self.cycle).astype(int)
+            self.pending_cycle = None
+
+        self.cycle_steps = list(self.stage_steps)
+        self.stage_index = 0
+        self.elapsed_steps = 0
+        self.cycle_position = 0
+        self.decided_stage_indices = set()
+
+        self.record_list.append({
+            'time': int(self.network.simulation.get('current_time')),
+            'cycle': self.cycle,
+            'stage_steps': list(self.stage_steps),
+        })
+        return
+
+    def _advanceStep(self):
+        if not self.started_flg:
+            self.started_flg = True
+            self._startCycle()
             return
-        
-        # get increment_phase_id
-        increment_phase_id = None
-        for partition_id in range(self.num_phases - 1):
-            partition = self.remain_steps_info['split'][partition_id]
 
-            if self.current_max_queue_map[partition['phase']['to']] <= self.thresholds_map['split']['queue']['up']:
-                continue
-
-            if increment_phase_id is None or self.current_max_queue_map[partition['phase']['to']] > self.current_max_queue_map[increment_phase_id]:
-                increment_phase_id = partition['phase']['to']
-        
-        if increment_phase_id is None:
-            for partition_id in range(self.num_phases - 1):
-                partition = self.remain_steps_info['split'][partition_id]
-
-                if increment_phase_id is None or self.phase_max_saturation_map[partition['phase']['to']] > self.phase_max_saturation_map[increment_phase_id]:
-                    increment_phase_id = partition['phase']['to']
-
-        # update split parameter for current phase and increment phase
-        self.params['split'][self.current_phase] -= 1
-        self.params['split'][increment_phase_id] += 1
-
-        # update partition information
-        for partition_id in range(self.num_phases - 1):
-            partition = self.remain_steps_info['split'][partition_id]
-
-            if partition['phase']['from'] == increment_phase_id:
-                break
-
-            partition['steps'] -= 1
-
-        # update signal_controller
-        self.signal_controller.deletePhases(type='end', steps=1)
-        return
-    
-    def _incrementSplit(self):
-        # get decrement_phase_id
-        decrement_phase_id = None
-
-        for partition_id in range(self.num_phases - 1):
-            partition = self.remain_steps_info['split'][partition_id]
-            if self.params['split'][partition['phase']['to']] <= self.limits_map['split']['min']:
-                continue
-
-            if self.current_max_queue_map[partition['phase']['to']] >= self.thresholds_map['split']['queue']['down']:
-                continue
-
-            if decrement_phase_id is None or self.current_max_queue_map[partition['phase']['to']] < self.current_max_queue_map[decrement_phase_id]:
-                decrement_phase_id = partition['phase']['to']
-        
-        if decrement_phase_id is None:
-            for partition_id in range(self.num_phases - 1):
-                partition = self.remain_steps_info['split'][partition_id]
-                if self.params['split'][partition['phase']['to']] <= self.limits_map['split']['min']:
-                    continue
-
-                if decrement_phase_id is None or self.phase_max_saturation_map[partition['phase']['to']] < self.phase_max_saturation_map[decrement_phase_id]:
-                    decrement_phase_id = partition['phase']['to']
-        
-        if decrement_phase_id is None:
+        self.elapsed_steps += 1
+        self.cycle_position += 1
+        if self.elapsed_steps < self.cycle_steps[self.stage_index]:
             return
-        
-        # update split parameter for current phase and decrement phase
-        self.params['split'][self.current_phase] += 1
-        self.params['split'][decrement_phase_id] -= 1
 
-        # update partition information
-        for partition_id in range(self.num_phases - 1):
-            partition = self.remain_steps_info['split'][partition_id]
-
-            if partition['phase']['from'] == decrement_phase_id:
-                break
-
-            partition['steps'] += 1
-
-        # update signal_controller
-        self.signal_controller.setPhases([self.current_phase])
-
-        return
-    
-    def _updateCycle(self):
-        # get phase_change_map
-        phase_change_map = self._getPhaseChangeMap()
-
-        # update split information
-        cumulative_change_steps = 0
-        for partition_id, partition in enumerate(self.remain_steps_info['split']):
-            cumulative_change_steps += phase_change_map[partition['phase']['from']]
-
-            partition['steps'] += cumulative_change_steps
-            self.params['split'][partition['phase']['from']] += phase_change_map[partition['phase']['from']]
-
-            if partition_id != 0:
-                continue
-            
-            if phase_change_map[partition['phase']['from']] > 0:
-                self.signal_controller.setPhases([partition['phase']['from']] * phase_change_map[partition['phase']['from']])
-
-            elif phase_change_map[partition['phase']['from']] < 0:
-                self.signal_controller.deletePhases(type='end', steps=-phase_change_map[partition['phase']['from']])
-
-        # update cycle information
-        self.params['cycle'] += cumulative_change_steps    
-
-        # show update information
-        self._showInfo('update')
-
-        # update previous_params
-        self.previous_params = copy.deepcopy(self.params)
-        return
-    
-    def _getPhaseChangeMap(self):
-        phase_change_flg_map = {phase_id: False for phase_id in range(1, self.num_phases + 1)}
-        phase_change_map = {phase_id: 0 for phase_id in range(1, self.num_phases + 1)}
-        cumurative_change_steps = 0
-
-        for phase_id in range(1, self.num_phases + 1):
-            tmp_queue = self.current_max_queue_map[phase_id] if self.current_phase != phase_id else self.max_queue_map[phase_id]
-
-            if tmp_queue <= self.thresholds_map['cycle']['queue']['up']:
-                continue
-
-            if tmp_queue <= 0.8 * max([queue for phase_id, queue in self.current_max_queue_map.items() if phase_id != self.current_phase]):
-                continue
-
-            phase_change_flg_map[phase_id] = True
-
-            change_steps = min(
-                self.limits_map['cycle']['max'] - self.params['cycle'] - cumurative_change_steps, 
-                self.max_change_steps_map['cycle']['queue']
-            )
-            if change_steps <= 0: continue
-
-            phase_change_map[phase_id] = change_steps
-            cumurative_change_steps += phase_change_map[phase_id]
-
-        for phase_id in range(1, self.num_phases + 1):
-            if phase_change_flg_map[phase_id]:
-                continue
-
-            tmp_queue = self.current_max_queue_map[phase_id] if self.current_phase != phase_id else self.max_queue_map[phase_id]
-
-            if tmp_queue >= self.thresholds_map['cycle']['queue']['down']:
-                continue
-
-            if tmp_queue >= max([queue for phase_id, queue in self.current_max_queue_map.items() if phase_id != self.current_phase]):
-                continue
-
-            phase_change_flg_map[phase_id] = True
-
-            change_steps = min(
-                self.params['cycle'] + cumurative_change_steps - self.limits_map['cycle']['min'], 
-                self.max_change_steps_map['cycle']['queue'], 
-                self.params['split'][phase_id] - self.limits_map['split']['min']
-            )
-            if change_steps <= 0: continue
-
-            if self.first_partition['phase']['from'] == phase_id:
-                change_steps = min(change_steps, self.first_partition['steps'])
-
-            phase_change_map[phase_id] = - change_steps
-            cumurative_change_steps += phase_change_map[phase_id]
-        
-        saturation_phase_list = sorted(range(1, self.num_phases + 1), key=lambda phase_id: self.phase_max_saturation_map[phase_id], reverse=True)
-        for phase_id in reversed(saturation_phase_list):
-            if phase_change_flg_map[phase_id]:
-                continue
-
-            if self.phase_max_saturation_map[phase_id] >= self.thresholds_map['cycle']['saturation']['down']:
-                continue
-            
-            phase_change_flg_map[phase_id] = True
-
-            change_steps = min(
-                self.params['cycle'] + cumurative_change_steps - self.limits_map['cycle']['min'], 
-                self.max_change_steps_map['cycle']['saturation'], 
-                self.params['split'][phase_id] - self.limits_map['split']['min']
-            )
-            if change_steps <= 0: continue
-
-            if self.first_partition['phase']['from'] == phase_id:
-                change_steps = min(change_steps, self.first_partition['steps'])
-            
-            phase_change_map[phase_id] = - change_steps
-            cumurative_change_steps += phase_change_map[phase_id]
-
-        for phase_id in saturation_phase_list:
-            if phase_change_flg_map[phase_id]:
-                continue
-
-            if self.phase_max_saturation_map[phase_id] <= self.thresholds_map['cycle']['saturation']['up']:
-                continue
-
-            phase_change_flg_map[phase_id] = True
-
-            change_steps = min(
-                self.limits_map['cycle']['max'] - self.params['cycle'] - cumurative_change_steps, 
-                self.max_change_steps_map['cycle']['saturation']
-            )
-            if change_steps <= 0: continue
-
-            phase_change_map[phase_id] = change_steps
-            cumurative_change_steps += phase_change_map[phase_id]
-
-        return phase_change_map
-
-    def _proceedOneStep(self):
-        # update split information
-        if self.first_partition['steps'] == 0:
-            last_partition = self.remain_steps_info['split'].popleft()
-            last_partition['steps'] = self.params['cycle']
-            self.remain_steps_info['split'].append(last_partition)
-
-            self.road_pass_map = {}
-            if self.current_phase in self.STRAIGHT_PHASE_LIST:
-                for road_id, _ in self.phases_map[self.current_phase]:
-                    if road_id not in self.road_pass_map.keys():
-                        self.road_pass_map[road_id] = deque(maxlen=self.thresholds_map['split']['pass'])
-            
-            elif self.current_phase in self.RIGHT_PHASE_LIST:
-                for road_id, route_id in self.phases_map[self.current_phase]:
-                    if route_id == self.TURN_LEFT_ID:
-                        continue
-
-                    if road_id not in self.road_pass_map.keys():
-                        self.road_pass_map[road_id] = deque(maxlen=self.thresholds_map['split']['pass'])
-
-            self.current_split_changes_map = {type: 0 for type, flg in self.emergency_flg_map['split'].items() if flg}
-            self.current_split_changes_map['saturation'] = 0
-
-            self.signal_controller.setPhases([self.first_partition['phase']['from']] * self.first_partition['steps'])
-        
-        for partition in self.remain_steps_info['split']:
-            partition['steps'] -= 1
-
-        # update cycle information
-        if self.remain_steps_info['cycle'] == 0:
-            self.remain_steps_info['cycle'] = self.params['cycle']
-            self.max_queue_map = {phase_id: 0.0 for phase_id in range(1, self.num_phases + 1)}
-
-        self.remain_steps_info['cycle'] -= 1
+        self.stage_index += 1
+        self.elapsed_steps = 0
+        if self.stage_index >= self.num_stages:
+            self._startCycle()
         return
 
-    def _showInfo(self, type):
-        print('==============================================')
-        if type == 'update':
-            print('status: update parameters')
-            print(f"intersection id: {self.id}")
-            print(f"cycle: {self.previous_params['cycle']} -> {self.params['cycle']} steps")
-            for phase_id in self.PHASE_ORDER_LIST:
-                print(f"phase {phase_id}: {self.previous_params['split'][phase_id]} -> {self.params['split'][phase_id]} steps")
+    def _decide(self):
+        """ステージの終わりが近づいたら，最適化器を 1 回だけ動かす。"""
+        if not self.profile_ready:
+            return
 
+        stage_index = self.stage_index
+        if stage_index in self.decided_stage_indices:
+            return
+
+        last_stage_flg = stage_index == self.num_stages - 1
+        change_steps = self.offset_change_steps if last_stage_flg else self.split_change_steps
+        remaining_steps = self.cycle_steps[stage_index] - self.elapsed_steps  # このステップを含む
+        if remaining_steps > change_steps + 1:
+            return
+
+        self.decided_stage_indices.add(stage_index)
+        if last_stage_flg:
+            self._optimizeOffset()
         else:
-            raise NotImplementedError(f"Not supported type: {type}")
-    
+            self._optimizeSplit(stage_index)
+        return
+
+    def _optimizeSplit(self, stage_index):
+        delta = choose_split_change(
+            self.stage_phase_ids, self.cycle_steps, stage_index,
+            change_steps=self.split_change_steps,
+            min_steps=self.min_stage_steps,
+            min_current_steps=self.elapsed_steps + 1,
+            phase_map=self.phase_map,
+            movements=self._movementInputs(self.cycle),
+            red_steps=self.red_steps,
+        )
+        if delta == 0:
+            return
+
+        # 今のサイクルだけの変更
+        self.cycle_steps[stage_index] += delta
+        self.cycle_steps[stage_index + 1] -= delta
+
+        # 保存している計画には少しだけ反映する
+        permanent = self.split_permanent_change_steps if delta > 0 else -self.split_permanent_change_steps
+        if (self.stage_steps[stage_index] + permanent >= self.min_stage_steps
+                and self.stage_steps[stage_index + 1] - permanent >= self.min_stage_steps):
+            self.stage_steps[stage_index] += permanent
+            self.stage_steps[stage_index + 1] -= permanent
+        return
+
+    def _optimizeOffset(self):
+        if not self.offset_flg or not self.has_neighbors:
+            return
+
+        last_index = self.num_stages - 1
+        candidates = [0, self.offset_change_steps]
+        if self.cycle_steps[last_index] - self.offset_change_steps >= max(self.min_stage_steps, self.elapsed_steps + 1):
+            candidates.append(-self.offset_change_steps)
+
+        downstream_links = []
+        for controller, order_id in self.downstream_links:
+            if controller.get('profile_ready'):
+                downstream_links.extend(controller.linkInputs([order_id]))
+
+        delta = choose_offset_change(candidates, self.linkInputs(), downstream_links, self.stop_weight_steps)
+        if delta == 0:
+            return
+
+        # 最後のステージを延ばす・縮めて，次のサイクルの始まりをずらす
+        self.cycle_steps[last_index] += delta
+        self.pending_offset += delta
+        return
+
     def update(self):
-        # update traffic information
-        self._updateTrafficInfo()
+        if self.started_flg:
+            self._recordDetectorCounts()
 
-        # update cycle
-        if self.cycle_change_flg:
-            self._updateCycle()
-        
-        # if cycle adjustment leads first_partition to be fixed, proceed one step without split adjustment and return
-        if self.fixed_flg:
-            self._proceedOneStep()
-            return
-        
-        # update split
-        if self.split_change_flg or self.over_queue_flg or self.sparse_queue_flg or self.no_pass_flg or self.blocked_flg:
-            self._updateSplit()
-        
-        # proceed one step
-        self._proceedOneStep()
+        self._advanceStep()
+        self._decide()
+        self.signal_controller.setPhases([self.current_phase_id])
         return

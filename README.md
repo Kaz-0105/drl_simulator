@@ -6,7 +6,8 @@ PTV Vissim を COM API 経由で動かし，信号機の制御手法を切り替
 | --- | --- | --- |
 | 深層強化学習 | `drl` | Ape-X ベースの DQN（PyTorch）。交差点ごとにエージェントが現示を選ぶ |
 | モデル予測制御 | `mpc` | 待ち車両数を目的関数として，予測ホライズン内の現示列を最適化する |
-| SCOOT | `scoot` | 飽和度・待ち行列長に応じてスプリットとサイクル長を調整する適応制御 |
+| SCOOT | `scoot` | 公開文献に沿って再現した SCOOT。上流の感知器の台数から周期流入パターンを作り，スプリット・オフセット・サイクル長を少しずつ調整する |
+| 旧 SCOOT | `scoot_legacy` | 以前の実装。飽和度・待ち行列長に応じてスプリットとサイクル長を調整する（過去の結果と比べるために残している） |
 
 ## 目次
 
@@ -65,7 +66,7 @@ uv run main.py
 
 | 制御手法 | 1 回の実行で回すシミュレーション |
 | --- | --- |
-| `mpc` / `scoot` | 1 回（`simulation_time` 秒）で終了 |
+| `mpc` / `scoot` / `scoot_legacy` | 1 回（`simulation_time` 秒）で終了 |
 | `drl`（`test`） | 1 回で終了 |
 | `drl`（`train`） | 1 エピソードごとに Vissim を開き直し，`drl.stop` の条件を満たすまで繰り返す |
 
@@ -77,7 +78,7 @@ uv run main.py
 
 | キー | 説明 |
 | --- | --- |
-| `control_method` | `drl` / `mpc` / `scoot` |
+| `control_method` | `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure` |
 | `seed` | Vissim の乱数シード。`mpc`・`scoot`・DRL の `test` で使う（DRL の `train` では毎回 101〜10000 からランダムに選ぶ） |
 | `layout_name` | `layout/` 以下のディレクトリ名（例: `7-4-1`） |
 | `inflow_name` | 流入パターン名。`layout/<layout_name>/link_input_tags/<inflow_name>.csv` を使う（例: `balanced_800`） |
@@ -118,7 +119,18 @@ uv run main.py
 
 ### `scoot`
 
-スプリットの初期値（`initial.split`），サイクル長とスプリットの上下限（`limits`），飽和度・待ち行列長などに応じた調整の閾値（`adjustment`）を設定します。
+公開文献（Hunt et al. 1981, TRRL LR 1014; Robertson & Bretherton 1991, IEEE Trans. Vehicular Technology 40(1)）に沿って再現した SCOOT です。SCOOT は商用の製品で細部は公開されていないので，論文などでは「SCOOT-like」として扱ってください。計算は [objects/scoot.py](objects/scoot.py)，ステップごとの処理は [objects/scoot_controllers.py](objects/scoot_controllers.py) にあります。
+
+- 使う情報は，流入道路の上流端の感知器（`input` 型の計測点）の台数だけです。サイクル内の位置ごとに指数平滑して周期流入パターンを作り，走行時間と Robertson の分散モデルで停止線への到着を予測します。
+- **Split**: ステージが切り替わる前に，切り替えを `split.change_steps` だけ早める・そのまま・遅らせるのうち，切り替えで青の長さが変わる移動の飽和度の最大値が最も小さいものを選びます。保存している計画には `split.permanent_change_steps` だけ反映します。
+- **Offset**: サイクルの最後のステージで 1 回，次のサイクルの始まりを `offset.change_steps` だけ早める・そのまま・遅らせるのうち，自分の流入リンクと下流の交差点の流入リンクの PI（遅れ + `offset.stop_weight` × 停止回数）が最も小さいものを選びます。
+- **Cycle**: `cycle.interval` 秒ごとに，地域の中で最も混んでいる交差点の飽和度が `cycle.target_saturation` 以下になる最も短いサイクル長を選びます。
+- 交差点のつながりは `road.upstream_road`（Vissim のコネクタから記録した道路のつながり）から求めます。つながった交差点のまとまりが 1 つの地域になり，地域の中は同じサイクル長で動きます（初期のサイクル長もそろえる必要があります）。隣とつながっていない交差点は Offset 最適化をしません。
+- 飽和交通流率は `saturation_flow.per_lane` と，交差点の形・道路 type ごとの停止線の車線のまとまり（`saturation_flow.lane_groups`）から求めます。同じ車線を使う進路は右左折率で分け合います。
+
+### `scoot_legacy`
+
+以前の SCOOT 風の実装です（[objects/scoot_legacy_controllers.py](objects/scoot_legacy_controllers.py)）。スプリットの初期値（`initial.split`），サイクル長とスプリットの上下限（`limits`），飽和度・待ち行列長などに応じた調整の閾値（`adjustment`）を設定します。
 
 ### `save`
 
