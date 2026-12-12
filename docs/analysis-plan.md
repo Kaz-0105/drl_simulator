@@ -77,7 +77,7 @@
 | D. 空間の違い | なし（交差点ごとの値は箱ひげ図の点として出るだけ） | ★交差点 × 手法のヒートマップ，道路網の上に交差点の値を色で示す図（`intersections.csv` の `name` を格子の位置として使えるか要確認） |
 | E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率 | ★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），フェーズの切り替え回数・継続時間の分布，青時間の割合（`green_rate_comparison` を作り直す） |
 | F. 学習過程 | 報酬の推移 | ★学習の記録（`session.csv` の待ち行列長・更新間隔・エポック数，`epsilon_record.csv`。`training_record` を作り直す），`active_phases.csv` の推移 |
-| G. 計算コスト | MPC の計算時間の分布 | 手法ごとの計算時間の比較（DRL の推論時間を含める。今は MPC だけ保存している） |
+| G. 計算コスト | MPC の計算時間の分布 | 手法ごとの計算時間の比較（DRL の推論時間は `calc_time.csv` に保存済み。SCOOT・Max-Pressure は保存していない） |
 | 表 | 統計量，順位，外れ値，報酬の統計量 | 論文用の表（平均 ± 標準偏差，改善率）を LaTeX でも出せるようにする |
 
 ## 構成
@@ -307,4 +307,4 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 4. **手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。`methods.yaml` の `where` に書けるキーがあるか，`config_id` を直接指定するしかないか。
 5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
 6. **古い結果**: `scoot` を作り直す前の結果（`data/` に残っているもの）は，`scoot_legacy` として扱ってよいか。区別する手がかり（保存された `config.yaml` のキーなど）はあるか。
-7. **計算時間の保存**: G のために DRL・Max-Pressure の計算時間も保存するよう，シミュレーション側（[objects/network.py](../objects/network.py)）を変えてよいか。
+7. **計算時間の保存**: G のために SCOOT・Max-Pressure の計算時間も保存するよう，シミュレーション側（[objects/network.py](../objects/network.py)）を変えてよいか。
