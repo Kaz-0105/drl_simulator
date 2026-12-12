@@ -82,19 +82,26 @@ feature           ●──●    ●●         <Issue番号>-<camelCaseの説�
 | ブランチ | 役割 | 作成元 | マージ先 |
 | --- | --- | --- | --- |
 | `main` | 安定版。直接コミットしない | - | - |
-| `develop` | 開発の統合先。直接コミットしない | `main` | `main` |
+| `develop` | 開発の統合先。直接コミットせず，作業ブランチをマージする | `main` | `main` |
 | `<Issue番号>-<説明>` | 機能追加・修正・実験 | `develop` | `develop` |
 | `hotfix-<説明>` | main の緊急修正 | `main` | `main` と `develop` |
 
 - 作業ブランチ名は `<Issue番号>-<camelCaseの説明>`（例: `143-addRewardType`）。
-- 作業ブランチ → `develop` へは Pull Request でマージする。
-- `develop` が安定したら `develop` → `main` へ Pull Request でマージする。
+- 作業ブランチ → `develop` へは，Pull Request を作らずにローカルでマージして push してよい（Claude も確認なしで実施してよい）。
+- `develop` が安定したら `develop` → `main` へ Pull Request でマージする。`main` への push・マージは必ずユーザーの確認を取る。
 - `main` と `develop` で直接作業しない。作業を始める前に必ずブランチを切る。
 
 ```bash
+# 作業開始
 git switch develop
 git pull origin develop
 git switch -c 143-addRewardType
+
+# 作業完了後，developへ取り込んでpush
+git switch develop
+git pull origin develop
+git merge 143-addRewardType
+git push origin develop
 ```
 
 ## コミット規約
