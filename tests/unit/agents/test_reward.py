@@ -3,7 +3,6 @@
 今の計算結果をそのまま期待値にしている（正しいかどうかは問わない）。
 報酬の計算を直すときは，ここの期待値も一緒に書き換える。
 """
-import numpy as np
 import pandas as pd
 import pytest
 
@@ -140,23 +139,6 @@ def test_queue_all_exponential_weight_uses_max_close_threshold():
     agent._getWaitingVehiclesReward()
 
     assert agent.half_life_map == {1: 80.0, 2: 80.0, 3: 80.0, 4: 80.0}
-
-
-def test_movement_bonus_applies_only_to_moving_vehicles_on_bonus_routes():
-    agent = make_waiting_vehicles_agent()
-    vehicles_df = vehicles(route_id=[1, 1, 2, 3], position_2=[0.0] * 4, wait_flg=[False, True, False, False])
-
-    bonus_array = agent._getMovementBonusArray(vehicles_df, bonus_route_list=[1, 2])
-
-    np.testing.assert_allclose(bonus_array, [1.3, 1.0, 1.3, 1.0])
-
-
-def test_spillback_bonus_applies_to_all_vehicles_on_spillback_road():
-    agent = make_waiting_vehicles_agent()
-    vehicles_df = vehicles(route_id=[1, 2], position_2=[0.0, 0.0], wait_flg=[False, True])
-
-    np.testing.assert_allclose(agent._getSpillbackBonusArray(vehicles_df, road_id=1), [1.0, 1.0])
-    np.testing.assert_allclose(agent._getSpillbackBonusArray(vehicles_df, road_id=2), [1.2, 1.2])
 
 
 # --- speedy_vehicles ---

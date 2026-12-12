@@ -2,6 +2,7 @@ from libs.container import Container
 from libs.object import Object
 from libs.torch_module import ExtendedModule
 from objects.neural_networks.apex.proto_q_net import ProtoQNet
+from objects import rewards
 
 
 import torch
@@ -802,89 +803,29 @@ class LocalAgent(Object):
     
     def _getWaitingVehiclesReward(self):
         # (the number of not-waiting vehicles) - (the number of waiting vehicles) + (the number of passing vehicles)
-        reward = 0
-        num_vehs = 0
-
-        # get bonus_route_list_map
-        bonus_route_list_map = {road_id: [] for road_id in range(1, self.num_roads + 1)}
-        if self.previous_action is not None:
-            for signal_group_id in self.phase_map[self.previous_action]:
-                bonus_route_list_map[(signal_group_id - 1) // (self.num_roads - 1) + 1].append((signal_group_id - 1) % (self.num_roads - 1) + 1)
+        bonus_route_list_map = rewards.get_bonus_route_list_map(self.phase_map, self.previous_action, self.num_roads)
 
         # update half_life_map if needed
         if self.weight_flg and self.weight_type in ['queue_exponential', 'queue_all_exponential']:
             self._updateHalfLifeMap()
-        
-        # the number of waiting and not-waiting vehicles
-        for (road_id, _), vehicles_df in self.vehicles_df_map.items():
-            if vehicles_df.shape[0] == 0:
-                continue
-            
-            # get weight_array
-            if self.weight_flg:
-                weight_array = self._getWeightArray(
-                    vehicles_df=vehicles_df, 
-                    road_id=road_id, 
-                )
-            else:
-                weight_array = np.ones(vehicles_df.shape[0])
-            
-            # get movement_bonus_array
-            movement_bonus_array = self._getMovementBonusArray(
-                vehicles_df=vehicles_df,
-                bonus_route_list=bonus_route_list_map[road_id]
-            )
-            
-            # get spillback_bonus_array
-            spillback_bonus_array = self._getSpillbackBonusArray(
-                vehicles_df=vehicles_df,
-                road_id=road_id
-            )
-            
-            # get element-wise multiplication of weight_array and movement_bonus_array
-            weight_bonus_array = weight_array * movement_bonus_array * spillback_bonus_array
 
-            # get num_vehs and not-normalized reward
-            num_vehs += (weight_bonus_array).sum()
-            reward += np.dot(
-                np.where(vehicles_df['wait_flg'].to_numpy(), -1.0, 1.0),
-                weight_bonus_array
-            )
-
-        # the number of passing vehicles
-        for road_id, road in self.roads.items():
-            for data_collection_point in road.data_collection_points.getAll():
-                if data_collection_point.get('type') != 'intersection':
-                    continue
-
-                for data_collection_measurement in data_collection_point.data_collection_measurements.getAll():
-                    if data_collection_measurement.get('type') == 'multiple':
-                        continue
-                    
-                    # get num_pass_vehs
-                    num_vehs_record = data_collection_measurement.get('num_vehs_record')
-                    num_pass_vehs = num_vehs_record['num_vehs'].tail(self.duration_steps).sum()
-
-                    # update not-normalized reward and num_vehs
-                    bonus = 1 + self.pass_bonus
-
-                    if data_collection_point.get('route_id') in bonus_route_list_map[road_id]:
-                        bonus *= (1 + self.movement_bonus)
-
-                    if self.roads[road_id].get('spillback_flg'):
-                        bonus *= (1 + self.spillback_bonus)
-
-                    reward += num_pass_vehs * bonus
-                    num_vehs += num_pass_vehs * bonus
-        
-        # normalize the reward
-        reward = reward / num_vehs if num_vehs > 0 else 0
+        reward = rewards.waiting_vehicles_reward(
+            vehicles_df_map=self.vehicles_df_map,
+            pass_counts=self._collectPassCounts(),
+            bonus_route_list_map=bonus_route_list_map,
+            spillback_flg_map={road_id: road.get('spillback_flg') for road_id, road in self.roads.items()},
+            params=rewards.WaitingVehiclesParams(
+                pass_bonus=self.pass_bonus,
+                movement_bonus=self.movement_bonus,
+                spillback_bonus=self.spillback_bonus,
+            ),
+            half_life_map=self.half_life_map if self.weight_flg else None,
+        )
 
         if not self.reward_scaling_flg:
             return reward
-        
-        reward = self.reward_scaling_function(reward).item()
-        return reward
+
+        return self.reward_scaling_function(reward)
 
     def _updateHalfLifeMap(self):
         if self.weight_type == 'queue_exponential':
@@ -897,42 +838,35 @@ class LocalAgent(Object):
         else:
             raise NotImplementedError(f"Not supported weight_type: {self.weight_type}")
         return
-    
-    def _getWeightArray(self, vehicles_df, road_id):
-        decay_constant = np.log(2) / self.half_life_map[road_id]
-        return np.exp(-decay_constant * vehicles_df['position_2'].to_numpy())
-        
-    def _getMovementBonusArray(self, vehicles_df: pd.DataFrame, bonus_route_list: list) -> np.ndarray:
-        bonus_array = np.ones(vehicles_df.shape[0])
-        mask = np.isin(vehicles_df['route_id'].to_numpy(), bonus_route_list) & (~vehicles_df['wait_flg'].to_numpy())
-        bonus_array[mask] += self.movement_bonus
-        return bonus_array
 
-    def _getSpillbackBonusArray(self, vehicles_df: pd.DataFrame, road_id: int) -> np.ndarray:
-        bonus_array = np.ones(vehicles_df.shape[0])
-        if self.roads[road_id].get('spillback_flg'): 
-            bonus_array += self.spillback_bonus
-        return bonus_array
-    
-    def _getSpeedyVehiclesReward(self):
-        reward = 0
-        num_vehs = 0
-        for (road_id, _), vehicles_df in self.vehicles_df_map.items():
-            if vehicles_df.shape[0] == 0:
-                continue
+    def _collectPassCounts(self):
+        """交差点の計測器（'multiple' を除く）ごとに，直近 duration_steps ステップの通過台数を集める。"""
+        pass_counts = []
+        for road_id, road in self.roads.items():
+            for data_collection_point in road.data_collection_points.getAll():
+                if data_collection_point.get('type') != 'intersection':
+                    continue
 
-            road = self.roads[road_id]
-            v_max = road.get('max_speed')
+                for data_collection_measurement in data_collection_point.data_collection_measurements.getAll():
+                    if data_collection_measurement.get('type') == 'multiple':
+                        continue
 
-            for _, vehicle_row in vehicles_df.iterrows():
-                if vehicle_row['speed'] <= self.speed_threshold * v_max:
-                    reward -= 1
-                else:
-                    reward += 1
-            
-            num_vehs += vehicles_df.shape[0]
+                    num_vehs_record = data_collection_measurement.get('num_vehs_record')
+                    pass_counts.append(rewards.PassCount(
+                        road_id=road_id,
+                        route_id=data_collection_point.get('route_id'),
+                        num_vehs=num_vehs_record['num_vehs'].tail(self.duration_steps).sum(),
+                    ))
+        return pass_counts
 
-        for road in self.roads.getAll():
+    def _collectSpeedyPassCounts(self):
+        """speedy_vehicles 報酬用の通過台数。
+
+        今の挙動: 各計測点の「最後の」計測器だけを数え，'multiple' も除外しない
+        （num_vehs_record を読む行が計測器のループの外にあるため）。_collectPassCounts とは結果が違う。
+        """
+        pass_counts = []
+        for road_id, road in self.roads.items():
             for data_collection_point in road.data_collection_points.getAll():
                 if data_collection_point.get('type') != 'intersection':
                     continue
@@ -942,46 +876,36 @@ class LocalAgent(Object):
                         continue
 
                 num_vehs_record = data_collection_measurement.get('num_vehs_record')
-                num_vehs_list = num_vehs_record['num_vehs'].tail(self.duration_steps).tolist()
-                reward += sum(num_vehs_list)
-                num_vehs += sum(num_vehs_list)
-        
-        reward = reward / num_vehs if num_vehs > 0 else 0
+                pass_counts.append(rewards.PassCount(
+                    road_id=road_id,
+                    route_id=data_collection_point.get('route_id'),
+                    num_vehs=sum(num_vehs_record['num_vehs'].tail(self.duration_steps).tolist()),
+                ))
+        return pass_counts
 
-        return reward
-    
+    def _getSpeedyVehiclesReward(self):
+        return rewards.speedy_vehicles_reward(
+            vehicles_df_map=self.vehicles_df_map,
+            max_speed_map={road_id: road.get('max_speed') for road_id, road in self.roads.items()},
+            pass_counts=self._collectSpeedyPassCounts(),
+            speed_threshold=self.speed_threshold,
+        )
+
     def _getSpaceReward(self):
-        reward = 0
-        for road_order_id in range(1, self.num_roads + 1):
-            road = self.roads[road_order_id]
-            space = ((road.get('length') - self.road_max_queue_map[road_order_id]) / road.get('length')) * 10 - 5  # -5〜5に正規化
-            reward += space
+        return rewards.space_reward(
+            length_map={road_order_id: self.roads[road_order_id].get('length') for road_order_id in range(1, self.num_roads + 1)},
+            max_queue_map=self.road_max_queue_map,
+            num_roads=self.num_roads,
+        )
 
-        return reward
-    
     def _getThroughputReward(self):
-        reward = 0
-        for road in self.roads.getAll():
-            for data_collection_point in road.data_collection_points.getAll():
-                if data_collection_point.get('type') != 'intersection':
-                    continue
-
-                for data_collection_measurement in data_collection_point.data_collection_measurements.getAll():
-                    if data_collection_measurement.get('type') == 'multiple':
-                        continue
-                    
-                    num_vehs_record = data_collection_measurement.get('num_vehs_record')
-                    num_pass_vehs = num_vehs_record['num_vehs'].tail(self.duration_steps).sum()
-                    reward += num_pass_vehs
-
-        # change the unit to veh/step
-        reward = reward / self.duration_steps
+        reward = rewards.throughput_reward(self._collectPassCounts(), self.duration_steps)
 
         # # normalize the reward by baseline and shift to around -1 to 1
         # reward = reward / self.baseline - 1
 
         return reward
-    
+
     def _updateLearningDataList(self):
         if self.infer_flg == False:
             return
@@ -1160,11 +1084,11 @@ class WaitingVehiclesRewardScaler(ExtendedModule):
         self.scale_type = waiting_vehicles_info['scaler']['type']
         if self.scale_type == 'tanh':
             self.alpha = waiting_vehicles_info['scaler']['tanh']['alpha']
-            self.center = (3 - self.num_roads) / (self.num_roads - 1)
+            self.center = rewards.waiting_vehicles_reward_center(self.num_roads)
 
         elif self.scale_type == 'tanh_linear':
             self.alpha = waiting_vehicles_info['scaler']['tanh_linear']['alpha']
-            self.center = (3 - self.num_roads) / (self.num_roads - 1)
+            self.center = rewards.waiting_vehicles_reward_center(self.num_roads)
     
         else:
             raise NotImplementedError(f"Not supported reward_scaling_type: {self.scale_type}")
@@ -1172,17 +1096,12 @@ class WaitingVehiclesRewardScaler(ExtendedModule):
         return
 
     def forward(self, reward):
+        """スケーリングした報酬を float で返す。"""
         if self.scale_type == 'tanh':
-            reward = torch.tanh(torch.tensor(self.alpha * (reward - self.center), dtype=torch.float32))
+            return rewards.tanh_scale(reward, self.alpha, self.center)
         elif self.scale_type == 'tanh_linear':
-            if reward < self.center:
-                reward = torch.tanh(torch.tensor(self.alpha * (reward - self.center), dtype=torch.float32))
-            else:
-                reward = self.alpha * (reward - self.center)
-                reward = torch.tensor(reward, dtype=torch.float32)
+            return rewards.tanh_linear_scale(reward, self.alpha, self.center)
         else:
             raise NotImplementedError(f"Not supported reward_scaling_type: {self.scale_type}")
-        
-        return  reward
     
 
