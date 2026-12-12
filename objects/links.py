@@ -264,8 +264,6 @@ class Link(Object):
         elif self.type in ['main', 'link', 'left', 'right']:
             self.from_links = Links(self)
             self.to_links = Links(self)
-            self.from_lanes = Lanes(self)
-            self.to_lanes = Lanes(self)
         else:
             raise NotImplementedError(f"Not supported link type: {self.type}")
         
