@@ -48,13 +48,15 @@ uv run main.py
 uv run pytest                 # 普段のテスト（Vissim 不要，数秒で終わる）
 uv run pytest -m vissim       # Vissim が必要なテスト（手動で実行）
 uv run pytest -m "vissim or not vissim"   # すべて
+uv run pytest --update-snapshots          # 特性テストの期待値（tests/fixtures/snapshots/）を作り直す
 ```
 
 - コミット前に `uv run pytest` を通す。
 - バグを直すときは，先にそのバグを再現するテストを書く。
 - 新しい報酬・状態量・制御ロジックは，計算部分を関数にしてテストから書く（TDD）。
 - 既存コードの「今の挙動」を記録するテスト（特性テスト）は，正しいかどうかわからない挙動もそのまま期待値にする。挙動を直すときにテストも書き換える。
-- 上位オブジェクト（`config`, `master_agent` など）が必要なクラスは，[tests/fakes/stubs.py](tests/fakes/stubs.py) のスタブに必要な属性だけを持たせて渡す。
+- 上位オブジェクト（`config`, `master_agent` など）が必要なクラスは，[tests/fakes/stubs.py](tests/fakes/stubs.py) のスタブに必要な属性だけを持たせて渡す。交差点 1 つ分の道路・リンク・車両データは [tests/fakes/intersection.py](tests/fakes/intersection.py)，コンストラクタを通さない `LocalAgent` は [tests/fakes/local_agent.py](tests/fakes/local_agent.py) で作る。
+- 特性テストの期待値は `snapshot` fixture（`snapshot.assert_match('名前', value)`）で `tests/fixtures/snapshots/` に保存して比べる。
 - テストは CPU で動かし，乱数は [tests/conftest.py](tests/conftest.py) で毎回固定する。ファイルを書き出すクラスは pytest の `tmp_path` に出す。`data/` の実験結果は使わない。
 - Vissim が必要なテストには `@pytest.mark.vissim`，数分以上かかるテストには `@pytest.mark.slow` を付ける（普段は実行されない）。
 - 期待値（スナップショット）を作り直すコミットは，コードの変更と分け，理由を本文に書く。

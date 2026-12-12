@@ -5,7 +5,7 @@
 - 作成日: 2026-12-12
 - 対象: `develop`（cee165cea）時点のコード
 - 関連: [refactoring-plan.md](refactoring-plan.md)（特に「C. ヘキサゴナルアーキテクチャの適用」と「進め方」）
-- 進捗: Phase 0（土台づくり）と Phase 1（依存の少ない部分の単体テスト）を実施済み。次は Phase 2（既存ロジックの特性テスト）
+- 進捗: Phase 0（土台づくり），Phase 1（依存の少ない部分の単体テスト），Phase 2（既存ロジックの特性テスト）を実施済み。次は Phase 3（計算部分の切り出しと TDD）
 
 ## 目的
 
@@ -44,14 +44,21 @@
 
 ```
 tests/
-├── conftest.py              # 共通の fixture（設定のスタブ，乱数の固定など）
-├── fixtures/                # 小さな入力データ（CSV, YAML, 保存した期待値）
+├── conftest.py              # 共通の fixture（乱数の固定，CPU，snapshot）と --update-snapshots
+├── fixtures/                # 小さな入力データ（CSV, YAML）
+│   └── snapshots/           # 特性テストの期待値（テストファイルのパスごと，.json / .npz）
 ├── fakes/                   # 偽の COM オブジェクト，上位オブジェクトのスタブ
+│   ├── stubs.py             # StubObject, StubConfig など
+│   ├── intersection.py      # 十字路 1 つ分の道路・リンク・車線，車両データ，フェーズ定義の読み込み
+│   └── local_agent.py       # LocalAgent をコンストラクタなしで作る，計測器のスタブ
+├── helpers/                 # snapshot.py（スナップショットの保存と比較）
 ├── unit/
 │   ├── libs/                # test_common.py, test_container.py, test_executor.py
 │   ├── buffers/             # test_sum_tree.py
 │   ├── neural_networks/     # test_proto_q_net.py
-│   └── agents/              # test_reward.py, test_rotate_state.py
+│   ├── agents/              # test_reward.py, test_rotate_state.py
+│   ├── controllers/         # test_new_mpc_matrices.py, test_scoot.py
+│   └── helpers/             # test_snapshot.py
 ├── integration/             # 偽の COM を使った Network の組み立て
 └── vissim/                  # Vissim が必要なテスト（スモーク・回帰）
 ```
@@ -145,6 +152,35 @@ class StubBuffer(Common):
 
 完了条件: 報酬 4 種類，状態の回転，MPC の行列について，今の出力を固定したテストがある。
 
+#### 実施内容
+
+- スナップショット: `snapshot` fixture（[tests/helpers/snapshot.py](../tests/helpers/snapshot.py)）。`snapshot.assert_match('名前', value)` で，`ndarray`（の dict）は `.npz`，それ以外は `.json` に保存して比べる。浮動小数点数は相対誤差 1e-9 まで一致とみなす。期待値がないときは書き出してテストを失敗させ，`uv run pytest --update-snapshots` で作り直す。
+- `LocalAgent` はコンストラクタが Network 全体を必要とするので，`__new__` で作り，計算が読む属性だけを入れる（[tests/fakes/local_agent.py](../tests/fakes/local_agent.py)）。
+- `NewMpcController` と `ScootController` は，十字路 1 つ分のスタブ（[tests/fakes/intersection.py](../tests/fakes/intersection.py)）を渡して本物のコンストラクタで作る。フェーズ定義は `config/meta/phases/` の CSV を読む。
+- MPC・SCOOT の設定値は `config.yaml` の値をテストに写して固定した（`config.yaml` を変えてもスナップショットが変わらないように）。
+
+| 対象 | テスト | 内容 |
+| --- | --- | --- |
+| 報酬 | [test_reward.py](../tests/unit/agents/test_reward.py) | waiting_vehicles（重み 3 種，スケーラ 2 種，movement / spillback ボーナス），speedy_vehicles，space，throughput |
+| 状態の回転 | [test_rotate_state.py](../tests/unit/agents/test_rotate_state.py) | 道路の付け替え，対称フェーズ，4 回で元に戻る，90° × 2 = 180°，データ拡張の件数，割引累積報酬 |
+| MPC | [test_new_mpc_matrices.py](../tests/unit/controllers/test_new_mpc_matrices.py) | 道路パラメータ，交通流モデル（A〜E，pos_vehs），変数の並び，最適化問題（P, q, Peq, qeq, f, 上下限，整数性） |
+| SCOOT | [test_scoot.py](../tests/unit/controllers/test_scoot.py) | 待ち行列・閉塞の判定，飽和度，サイクル長の調整 3 通り，スプリットの調整 3 通り，100 ステップの推移 |
+
+#### 特性テストで見つかった今の挙動（直すかどうかは未定）
+
+テストには今の挙動をそのまま書いてある。直すときは先にテストを「正しい挙動」に書き換えてから直す（TDD）。
+
+1. **`NewMpcController._updateD1` が別の車両の信号 ID を使う**（[new_mpc_controllers.py](../objects/new_mpc_controllers.py) の単一車線の分岐）。ループが `for idx in range(...)` で `vehicle_row` を更新しないため，直前に処理した組み合わせの最後の車両の信号 ID が入る。`test_d1_of_single_lane_combination_uses_previous_vehicle_signal`
+2. **右折分岐のない道路で `NewMpcController` が落ちる**。上と同じ原因で，最初に車両がいる組み合わせが単一車線だと `UnboundLocalError`。`-nb` のレイアウトでは必ず起きる。`test_single_lane_road_without_preceding_branch_vehicles_raises`
+3. **speedy_vehicles 報酬が各計測点の最後の計測器しか数えない**。`num_vehs_record` を読む行が計測器のループの外にあり，`'multiple'` の計測器も除外されない。`test_speedy_vehicles_reward_counts_only_last_measurement_of_each_point`
+4. **回転後の state の `intersection` の形が違う**。元は `(1, 17)`，`_rotateState` の後は `(17,)`（`unsqueeze` していない）。`test_rotated_intersection_is_not_unsqueezed`
+5. **space 報酬は使われていない**。`road_max_queue_map` を設定する場所がなく，`_initProps` も `reward_type: space` を受け付けない。
+
+#### 未決事項の決定
+
+- MPC の特性テストは，実験で使っている `NewMpcController`（`definition: 4`）だけに書いた。`MpcController`（definition 1〜3）は対象外。
+- 本物の `Config` は使わず，スタブで必要な設定だけを渡す。
+
 ### Phase 3: 計算部分の切り出しと TDD
 
 Phase 2 のテストを安全網にして，計算部分をクラスの外に出す。
@@ -207,5 +243,5 @@ def _getWaitingVehiclesReward(self):
 - **GPU**: テストはすべて CPU で動くようにする（`device` を fixture で `cpu` に固定）。
 - **スレッド**: `Executor` を使う処理はテストでは `max_workers=1` にして順序を固定する。
 - **ファイル書き込み**: `ApexBuffer` などファイルに保存するクラスは，pytest の `tmp_path` に書き出すようにする。保存先をコンストラクタの外から渡せない場合は，Phase 2 で最小限の変更を入れる。
-- **要確認**: `config.yaml` の読み込み（[config/config.py](../config/config.py)）は watchdog でファイルを監視する。テストで本物の `Config` を使うか，スタブだけで済ませるか。
-- **要確認**: MPC は目的関数の設定（`waiting_vehicles` の `definition` が 4・5 かどうか）で `MpcController` と `NewMpcController`（[new_mpc_controllers.py](../objects/new_mpc_controllers.py)）を使い分けている。特性テストは両方に書くか，実験で使っている方だけにするか。
+- **決定（Phase 2）**: `config.yaml` の読み込み（[config/config.py](../config/config.py)）は watchdog でファイルを監視するので，テストでは本物の `Config` を使わず，スタブだけで済ませる。
+- **決定（Phase 2）**: MPC は目的関数の設定（`waiting_vehicles` の `definition` が 4・5 かどうか）で `MpcController` と `NewMpcController`（[new_mpc_controllers.py](../objects/new_mpc_controllers.py)）を使い分けている。特性テストは実験で使っている `NewMpcController` だけに書いた。`MpcController` を変更するときは，先に同じ形の特性テストを足す。
