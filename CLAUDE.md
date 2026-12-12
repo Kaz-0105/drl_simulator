@@ -60,6 +60,7 @@ uv run pytest --update-snapshots          # 特性テストの期待値（tests/
 - 特性テストの期待値は `snapshot` fixture（`snapshot.assert_match('名前', value)`）で `tests/fixtures/snapshots/` に保存して比べる。
 - テストは CPU で動かし，乱数は [tests/conftest.py](tests/conftest.py) で毎回固定する。ファイルを書き出すクラスは pytest の `tmp_path` に出す。`data/` の実験結果は使わない。
 - Vissim が必要なテストには `@pytest.mark.vissim`，数分以上かかるテストには `@pytest.mark.slow` を付ける（普段は実行されない）。
+- 動作確認やテストのために Vissim でシミュレーションを回すときは，`simulator.simulation_time` を 200 秒程度に短くする（既定値は本番の実験用）。テスト用に変えた `config.yaml` の値はコミットしない。
 - 期待値（スナップショット）を作り直すコミットは，コードの変更と分け，理由を本文に書く。
 
 ## ディレクトリ構成
