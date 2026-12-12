@@ -36,9 +36,13 @@ for m in $METHODS; do
   rc=$?
   echo "[$(date '+%F %T')] end $m rc=$rc elapsed=$(( $(date +%s) - start ))s" | tee -a "$OUT/status.log"
   rm -rf "$OUT/$m"; mkdir -p "$OUT/$m"
-  cp config/config.yaml "$OUT/$m/config.yaml"
-  src=$(ls -d "$METRICS"/simulator_*/"$m" 2>/dev/null | head -1)
-  [ -n "$src" ] && cp -r "$src"/. "$OUT/$m/"
+  # <手法>/config_N/ の中身を <出力先>/<手法>/ に平らに置く（手法の設定は method_config.yaml）
+  src=$(ls -d "$METRICS"/simulator_*/"$m"/config_* 2>/dev/null | head -1)
+  if [ -n "$src" ]; then
+    cp -r "$src"/. "$OUT/$m/"
+    mv "$OUT/$m/config.yaml" "$OUT/$m/method_config.yaml"
+    cp config/config.yaml "$OUT/$m/config.yaml"
+  fi
 done
 rm -rf "$METRICS"
 [ -e "$STASH" ] && mv "$STASH" "$METRICS"
