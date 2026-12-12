@@ -1,33 +1,36 @@
 # シミュレーション環境の作成
 ## 仮想環境の作り方
 
+パッケージ管理には [uv](https://docs.astral.sh/uv/) を使う．
+uvが入っていない場合は，PowerShellで下記のコマンドを入力してインストールする．
+
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
 ルートディレクトリにて下記のコマンドを入力．
 
 ```
-python -m venv venv 
-source venv/Scripts/activate
+uv sync
 ```
 
-これによりvenvフォルダが作成され，仮想環境の作成が可能になる．
+これにより`.venv`フォルダが作成され，`pyproject.toml`と`uv.lock`に記載されたパッケージがインストールされる．
+Python本体（`.python-version`に記載のバージョン）がなければuvが自動で取得する．
 
-次に下記コマンドを打ち込むことで，任意のモジュールを仮想環境上にインストールできる．
-
-```
-pip install {モジュール名}
-```
-
-終了するときは下記コマンドを入力．
+シミュレーションは下記のコマンドで実行する（仮想環境の有効化は不要）．
 
 ```
-deactivate
+uv run main.py
 ```
 
-必要なパッケージは`requirements.txt`にまとめてある．
-これらをまとめてインストールする場合は下記のコマンドを入力．
+モジュールを追加・削除するときは下記のコマンドを入力．`pyproject.toml`と`uv.lock`が自動で更新されるので，両方をコミットする．
 
 ```
-pip install -r requirements.txt
+uv add {モジュール名}
+uv remove {モジュール名}
 ```
+
+torchはCUDA 11.8版をPyTorchの公式indexから取得するよう`pyproject.toml`で設定している．
 
 ## yamlファイルの作り方
 以下の記事を参照するとよい．
@@ -36,7 +39,7 @@ https://qiita.com/mnoguchi/items/75fb224918f452a409cd
 
 
 ## Pythonのバージョンについて
-3.7以上にしてほしい．
+3.11を使う（`.python-version`で指定）．
 
 
 # シミュレーションのパラメータについて

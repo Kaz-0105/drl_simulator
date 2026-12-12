@@ -16,20 +16,20 @@ PTV Vissim（COM API 経由）を用いた信号機制御シミュレーター�
 ## 実行環境
 
 - OS: Windows（Vissim と `win32com` が必須。Linux/Mac では動かない）
-- Python: 3.7 以上（venv は `venv/`）
+- Python: 3.11（`.python-version`）。パッケージ管理は uv（`pyproject.toml` / `uv.lock`，仮想環境は `.venv/`）
 - Vissim のバージョン: <!-- TODO -->
-- GPU: あれば CUDA を使用（`torch.cuda.is_available()` で自動判定）
+- GPU: あれば CUDA を使用（`torch.cuda.is_available()` で自動判定）。torch は CUDA 11.8 版を PyTorch の index から取得
 
 ```bash
-python -m venv venv
-source venv/Scripts/activate   # PowerShell の場合: venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+uv sync
 ```
+
+- 依存の追加・削除は `uv add` / `uv remove` で行い，`pyproject.toml` と `uv.lock` を一緒にコミットする（`pip install` は使わない）。
 
 ## 実行方法
 
 ```bash
-python main.py
+uv run main.py
 ```
 
 設定はすべて [config/config.yaml](config/config.yaml) で行う。主な項目:
@@ -153,6 +153,6 @@ docs: CLAUDE.mdを追加
 - Vissim の COM 呼び出しは重いので，ループ内での不要な呼び出しを避ける。
 - `layout/` 内の `.inpx` / `.layx` は Vissim で編集するファイル。手で書き換えない。
 - `data/` 以下の大量の結果ファイルは読み込まない・変更しない。
-- `venv/` は触らない。
+- `.venv/` は触らない（中身は `uv sync` で作り直す）。
 
 <!-- TODO: その他，よくハマる点・やってほしくないことを追記 -->

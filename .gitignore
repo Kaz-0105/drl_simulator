@@ -1,4 +1,5 @@
 venv/
+.venv/
 data/drl
 data/performance_metrics
 .vscode/
