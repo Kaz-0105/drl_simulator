@@ -1,4 +1,5 @@
 from libs.common import Common
+from libs.layout import getVissimFilePathMap
 from config.config import Config
 from libs.executor import Executor
 from libs.shared_resource import SharedResources
@@ -45,11 +46,8 @@ class Vissim(Common):
     def _initProps(self):
         # set layout file path map
         simulator_info = self.config.get('simulator_info')
-        self.layout_file_path_map = {
-            'inpx': self.root_dir_path / 'layout' / simulator_info['layout_name'] / 'network.inpx',
-            'layx': self.root_dir_path / 'layout' / simulator_info['layout_name'] / 'network.layx'
-        }
-        self.layout_dir_path = self.root_dir_path / 'layout' / simulator_info['layout_name']
+        self.layout_dir_path = self.config.get('layout_dir_path')
+        self.layout_file_path_map = getVissimFilePathMap(self.layout_dir_path)
 
         # set change_handle_flg
         self.config_change_flg = simulator_info['config_change']['flg']
