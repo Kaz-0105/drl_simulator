@@ -19,13 +19,15 @@ class DelayMeasurements(Container):
     
     def update(self):
         # get data from com object
-        delay_measurement_ids = [tmp_data[1] for tmp_data in self.com.GetMultiAttValues('No')]
-        delays = [tmp_data[1] for tmp_data in self.com.GetMultiAttValues('VehDelay(Current, Last, All)')]
+        delay_rows = self.network.vissim.simulator_port.read_attributes(
+            self.com,
+            ('No', 'VehDelay(Current, Last, All)'),
+        )
 
         # set current_delay for each delay measurement
-        for index, delay_measurement_id in enumerate(delay_measurement_ids):
+        for delay_measurement_id, delay in delay_rows:
             delay_measurement = self[delay_measurement_id]
-            self.executor.submit(delay_measurement.update, delays[index])
+            self.executor.submit(delay_measurement.update, delay)
         
         return
 
@@ -75,7 +77,7 @@ class DelayMeasurement(Object):
         return self.travel_time_measurement.get('route_id')
 
     def _initProps(self):
-        self.id = self.com.AttValue('No')
+        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
         self.record_list = []
         self.record_df = None
         self.type_link_map = {}

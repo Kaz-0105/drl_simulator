@@ -48,7 +48,7 @@ class SignalController(Object):
 
     def _initProps(self):
         # set id
-        self.id = int(self.com.AttValue('No'))
+        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
 
         simulation_info = self.config.get('simulator_info')
 
@@ -273,7 +273,7 @@ class SignalGroup(Object):
 
     def _initProps(self):
         # set id
-        self.id = int(self.com.AttValue('No'))
+        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
 
         # set route_id (NetworkBuilder._connectSignalControllers())
         self.route_id = None
@@ -369,6 +369,9 @@ class SignalGroup(Object):
         if len(self.record_list) > 1 and self.record_list[-2]['value'] == self.record_list[-1]['value']:
             return
         
-        self.com.SetAttValue('SigState', self.current_signal_color)
+        self.network.vissim.simulator_port.set_signal_state(
+            self.com,
+            self.current_signal_color,
+        )
         return
         

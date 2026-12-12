@@ -16,12 +16,14 @@ class QueueCounters(Container):
     
     def update(self):
         # get data from com object
-        queue_counter_ids = [tmp_data[1] for tmp_data in self.com.GetMultiAttValues('No')]
-        queue_lengths = [tmp_data[1] for tmp_data in self.com.GetMultiAttValues('QLen(Current, Last)')]
+        queue_rows = self.network.vissim.simulator_port.read_attributes(
+            self.com,
+            ('No', 'QLen(Current, Last)'),
+        )
 
         # update queue_length_record for each queue counter
-        for index, queue_counter_id in enumerate(queue_counter_ids):
-            self.executor.submit(self[queue_counter_id].update, queue_lengths[index])
+        for queue_counter_id, queue_length in queue_rows:
+            self.executor.submit(self[queue_counter_id].update, queue_length)
         return
     
     def sync(self, type):
@@ -55,7 +57,7 @@ class QueueCounter(Object):
 
     def _initProps(self):
         # set id
-        self.id = self.com.AttValue('No')
+        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
 
         # initialize queue_length_list
         self.record_list = []

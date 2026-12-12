@@ -79,29 +79,10 @@ class Simulation(Common):
         
     def _setParametersToVissim(self):
         # Vissimにパラメータを設定
-        self.vissim.simulator_port.configure('RandSeed', self.seed)
-        self.vissim.simulator_port.configure('SimPeriod', self.simulation_time + 2)
-
-        # シミュレーションの速度について
-        self.com.SetAttValue('UseAllCores', True)
-        self.com.SetAttValue('UseMaxSimSpeed', True)
-
-        # Queueの測定とDelayの測定とDataCollectionの測定の設定
-        evaluation_com = self.vissim.com.Evaluation
-        evaluation_com.SetAttValue('DelaysCollectData', True)
-        evaluation_com.SetAttValue('DelaysFromTime', 0)
-        evaluation_com.SetAttValue('DelaysToTime', self.simulation_time + 2)
-        evaluation_com.SetAttValue('DelaysInterval', self.time_step)
-
-        evaluation_com.SetAttValue('QueuesCollectData', True)
-        evaluation_com.SetAttValue('QueuesFromTime', 0)
-        evaluation_com.SetAttValue('QueuesToTime', self.simulation_time + 2)
-        evaluation_com.SetAttValue('QueuesInterval', self.time_step)
-
-        evaluation_com.SetAttValue('DataCollCollectData', True)
-        evaluation_com.SetAttValue('DataCollFromTime', 0)
-        evaluation_com.SetAttValue('DataCollToTime', self.simulation_time + 2)
-        evaluation_com.SetAttValue('DataCollInterval', self.time_step)
+        simulator_port = self.vissim.simulator_port
+        simulator_period = self.simulation_time + 2
+        simulator_port.configure_run(self.seed, simulator_period)
+        simulator_port.configure_evaluation(simulator_period, self.time_step)
         return
     
     def _runApex(self):
@@ -284,14 +265,11 @@ class Simulation(Common):
         # 信号機の操作権限を取得
         for signal_controller in self.network.signal_controllers.getAll():
             for signal_group in signal_controller.signal_groups.getAll():
-                signal_group.com.SetAttValue('SigState', self.RED)
+                self.vissim.simulator_port.set_signal_state(signal_group.com, self.RED)
         
         return
     
     def activate(self, simulation_id):
-        # set com object
-        self.com = self.vissim.com.Simulation
-
         self._updateProps(simulation_id)
         self._setParametersToVissim()
         return

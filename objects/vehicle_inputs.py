@@ -14,9 +14,10 @@ class VehicleInput(Object):
         super().__init__()
         self.config = vehicle_inputs.config
         self.vehicle_inputs = vehicle_inputs
+        self.network = vehicle_inputs.network
         self.com = com
 
-        self.id = self.com.AttValue('No')
+        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
 
         # set link (NetworkBuilder._connectVehicleInputs())
         self.link = None

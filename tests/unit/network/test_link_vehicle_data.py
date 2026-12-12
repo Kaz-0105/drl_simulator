@@ -7,6 +7,7 @@ from objects.links import Link
 from tests.fakes.intersection import make_container
 from tests.fakes.stubs import StubObject
 from tests.fakes.vissim_com import FakeCom, FakeComCollection, InlineExecutor
+from objects.simulator_port import FakeAdapter
 from tests.helpers.frames import frame_to_snapshot
 
 LINK_ID = 12
@@ -30,7 +31,10 @@ def make_routing_decisions():
 
 
 def make_link(rows, road_id=5):
-    network = StubObject(vehicle_routing_decisions=make_routing_decisions())
+    network = StubObject(
+        vehicle_routing_decisions=make_routing_decisions(),
+        vissim=StubObject(simulator_port=FakeAdapter()),
+    )
     link = Link.__new__(Link)
     Object.__init__(link)
     link.id = LINK_ID

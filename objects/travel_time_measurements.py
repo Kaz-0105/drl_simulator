@@ -31,7 +31,7 @@ class TravelTimeMeasurement(Object):
     
     def _initProps(self):
         # set id
-        self.id = self.com.AttValue('No')
+        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
 
         # set route_id (NetworkBuilder._connectTravelTimeMeasurements())
         self.route_id = None

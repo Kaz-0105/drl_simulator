@@ -43,6 +43,7 @@ class NetworkBuilder:
         self.network = network
         self.config = network.config
         self.com = network.com
+        self.port = network.vissim.simulator_port
         return
 
     def build(self):
@@ -68,41 +69,47 @@ class NetworkBuilder:
             network.intersections.add(Intersection(intersection_row, network.intersections))
 
         # links and their lanes
-        network.links = self._makeLedger(Links, com=net_com.Links)
+        links_com = self.port.get_child(net_com, 'Links')
+        network.links = self._makeLedger(Links, com=links_com)
         link_info_map = self._makeLinkInfoMap()
-        for link_com in net_com.Links.GetAll():
-            link = Link(com=link_com, links=network.links, link_info=link_info_map.get(int(link_com.AttValue('No')), {}))
+        for link_com in self.port.get_all(links_com):
+            link_id = int(self.port.get_attribute(link_com, 'No'))
+            link = Link(com=link_com, links=network.links, link_info=link_info_map.get(link_id, {}))
             network.links.add(link)
 
             link.lanes = self._makeContainer(Lanes, link, link=link, network=network)
-            for lane_com in link_com.Lanes.GetAll():
+            for lane_com in self.port.get_all(self.port.get_child(link_com, 'Lanes')):
                 link.lanes.add(Lane(lane_com, link.lanes))
 
-        network.vehicle_inputs = self._makeLedger(VehicleInputs, com=net_com.VehicleInputs)
-        for vehicle_input_com in net_com.VehicleInputs.GetAll():
+        vehicle_inputs_com = self.port.get_child(net_com, 'VehicleInputs')
+        network.vehicle_inputs = self._makeLedger(VehicleInputs, com=vehicle_inputs_com)
+        for vehicle_input_com in self.port.get_all(vehicle_inputs_com):
             network.vehicle_inputs.add(VehicleInput(vehicle_input_com, network.vehicle_inputs))
 
         # vehicle routing decisions and their vehicle routes
-        network.vehicle_routing_decisions = self._makeLedger(VehicleRoutingDecisions, com=net_com.VehicleRoutingDecisionsStatic)
-        for vehicle_routing_decision_com in net_com.VehicleRoutingDecisionsStatic.GetAll():
+        routing_decisions_com = self.port.get_child(net_com, 'VehicleRoutingDecisionsStatic')
+        network.vehicle_routing_decisions = self._makeLedger(VehicleRoutingDecisions, com=routing_decisions_com)
+        for vehicle_routing_decision_com in self.port.get_all(routing_decisions_com):
             vehicle_routing_decision = VehicleRoutingDecision(vehicle_routing_decision_com, network.vehicle_routing_decisions)
             network.vehicle_routing_decisions.add(vehicle_routing_decision)
 
             vehicle_routing_decision.vehicle_routes = self._makeContainer(
                 VehicleRoutes, vehicle_routing_decision,
                 vehicle_routing_decision=vehicle_routing_decision,
-                com=vehicle_routing_decision_com.VehRoutSta,
+                com=self.port.get_child(vehicle_routing_decision_com, 'VehRoutSta'),
             )
-            for vehicle_route_com in vehicle_routing_decision_com.VehRoutSta.GetAll():
+            for vehicle_route_com in self.port.get_all(self.port.get_child(vehicle_routing_decision_com, 'VehRoutSta')):
                 vehicle_routing_decision.vehicle_routes.add(VehicleRoute(vehicle_route_com, vehicle_routing_decision.vehicle_routes))
 
-        network.signal_heads = self._makeLedger(SignalHeads, com=net_com.SignalHeads)
-        for signal_head_com in net_com.SignalHeads.GetAll():
+        signal_heads_com = self.port.get_child(net_com, 'SignalHeads')
+        network.signal_heads = self._makeLedger(SignalHeads, com=signal_heads_com)
+        for signal_head_com in self.port.get_all(signal_heads_com):
             network.signal_heads.add(SignalHead(signal_head_com, network.signal_heads))
 
         # signal controllers and their signal groups
-        network.signal_controllers = self._makeLedger(SignalControllers, com=net_com.SignalControllers)
-        for signal_controller_com in net_com.SignalControllers.GetAll():
+        signal_controllers_com = self.port.get_child(net_com, 'SignalControllers')
+        network.signal_controllers = self._makeLedger(SignalControllers, com=signal_controllers_com)
+        for signal_controller_com in self.port.get_all(signal_controllers_com):
             signal_controller = SignalController(signal_controller_com, network.signal_controllers)
             network.signal_controllers.add(signal_controller)
 
@@ -110,30 +117,35 @@ class NetworkBuilder:
                 SignalGroups, signal_controller,
                 signal_controller=signal_controller,
                 network=network,
-                com=signal_controller_com.SGs,
+                com=self.port.get_child(signal_controller_com, 'SGs'),
             )
-            for signal_group_com in signal_controller_com.SGs.GetAll():
+            for signal_group_com in self.port.get_all(self.port.get_child(signal_controller_com, 'SGs')):
                 signal_controller.signal_groups.add(SignalGroup(signal_group_com, signal_controller.signal_groups))
 
         # measurements
-        network.queue_counters = self._makeLedger(QueueCounters, com=net_com.QueueCounters)
-        for queue_counter_com in net_com.QueueCounters.GetAll():
+        queue_counters_com = self.port.get_child(net_com, 'QueueCounters')
+        network.queue_counters = self._makeLedger(QueueCounters, com=queue_counters_com)
+        for queue_counter_com in self.port.get_all(queue_counters_com):
             network.queue_counters.add(QueueCounter(queue_counter_com, network.queue_counters))
 
-        network.travel_time_measurements = self._makeLedger(TravelTimeMeasurements, com=net_com.VehicleTravelTimeMeasurements)
-        for travel_time_measurement_com in net_com.VehicleTravelTimeMeasurements.GetAll():
+        travel_time_measurements_com = self.port.get_child(net_com, 'VehicleTravelTimeMeasurements')
+        network.travel_time_measurements = self._makeLedger(TravelTimeMeasurements, com=travel_time_measurements_com)
+        for travel_time_measurement_com in self.port.get_all(travel_time_measurements_com):
             network.travel_time_measurements.add(TravelTimeMeasurement(travel_time_measurement_com, network.travel_time_measurements))
 
-        network.delay_measurements = self._makeLedger(DelayMeasurements, com=net_com.DelayMeasurements)
-        for delay_measurement_com in net_com.DelayMeasurements.GetAll():
+        delay_measurements_com = self.port.get_child(net_com, 'DelayMeasurements')
+        network.delay_measurements = self._makeLedger(DelayMeasurements, com=delay_measurements_com)
+        for delay_measurement_com in self.port.get_all(delay_measurements_com):
             network.delay_measurements.add(DelayMeasurement(delay_measurement_com, network.delay_measurements))
 
-        network.data_collection_points = self._makeLedger(DataCollectionPoints, com=net_com.DataCollectionPoints)
-        for data_collection_point_com in net_com.DataCollectionPoints.GetAll():
+        data_collection_points_com = self.port.get_child(net_com, 'DataCollectionPoints')
+        network.data_collection_points = self._makeLedger(DataCollectionPoints, com=data_collection_points_com)
+        for data_collection_point_com in self.port.get_all(data_collection_points_com):
             network.data_collection_points.add(DataCollectionPoint(data_collection_point_com, network.data_collection_points))
 
-        network.data_collection_measurements = self._makeLedger(DataCollectionMeasurements, com=net_com.DataCollectionMeasurements)
-        for data_collection_measurement_com in net_com.DataCollectionMeasurements.GetAll():
+        data_collection_measurements_com = self.port.get_child(net_com, 'DataCollectionMeasurements')
+        network.data_collection_measurements = self._makeLedger(DataCollectionMeasurements, com=data_collection_measurements_com)
+        for data_collection_measurement_com in self.port.get_all(data_collection_measurements_com):
             network.data_collection_measurements.add(DataCollectionMeasurement(data_collection_measurement_com, network.data_collection_measurements))
         return
 
@@ -250,14 +262,16 @@ class NetworkBuilder:
                 continue
 
             # set from_link and to_link
-            link.from_link = links[int(link.com.AttValue('FromLink'))]
+            link.from_link = links[int(self.port.get_attribute(link.com, 'FromLink'))]
             link.from_link.to_links.add(link)
-            link.to_link = links[int(link.com.AttValue('ToLink'))]
+            link.to_link = links[int(self.port.get_attribute(link.com, 'ToLink'))]
             link.to_link.from_links.add(link)
 
             # set to_lane and from_lane
-            link.to_lane = link.to_link.lanes[link.com.ToLane.AttValue('Index')]
-            link.from_lane = link.from_link.lanes[link.com.FromLane.AttValue('Index')]
+            to_lane_com = self.port.get_child(link.com, 'ToLane')
+            from_lane_com = self.port.get_child(link.com, 'FromLane')
+            link.to_lane = link.to_link.lanes[self.port.get_attribute(to_lane_com, 'Index')]
+            link.from_lane = link.from_link.lanes[self.port.get_attribute(from_lane_com, 'Index')]
             if link.to_link.get('type') in ['main', 'link']:
                 link.to_lane.from_connectors.add(link)
                 link.from_lane.to_connectors.add(link)
@@ -319,7 +333,7 @@ class NetworkBuilder:
 
     def _connectVehicleInputs(self):
         for vehicle_input in self.network.vehicle_inputs.getAll():
-            link = self.network.links[int(vehicle_input.com.AttValue('Link'))]
+            link = self.network.links[int(self.port.get_attribute(vehicle_input.com, 'Link'))]
             vehicle_input.link = link
             link.set('vehicle_input', vehicle_input)
         return
@@ -327,7 +341,8 @@ class NetworkBuilder:
     def _connectVehicleRoutingDecisions(self):
         for vehicle_routing_decision in self.network.vehicle_routing_decisions.getAll():
             # set link
-            link = self.network.links[int(vehicle_routing_decision.com.Link.AttValue('No'))]
+            link_com = self.port.get_child(vehicle_routing_decision.com, 'Link')
+            link = self.network.links[int(self.port.get_attribute(link_com, 'No'))]
             vehicle_routing_decision.link = link
             link.vehicle_routing_decision = vehicle_routing_decision
 
@@ -370,7 +385,8 @@ class NetworkBuilder:
 
         for vehicle_route in vehicle_routing_decision.vehicle_routes.getAll():
             # set connector
-            connector = self.network.links[int(vehicle_route.com.DestLink.AttValue('No'))]
+            destination_link_com = self.port.get_child(vehicle_route.com, 'DestLink')
+            connector = self.network.links[int(self.port.get_attribute(destination_link_com, 'No'))]
             vehicle_route.connector = connector
             connector.vehicle_route = vehicle_route
             vehicle_route.route_id = road_route_map[connector.to_link.road.get('id')]
@@ -384,12 +400,14 @@ class NetworkBuilder:
     def _connectSignalHeads(self):
         for signal_head in self.network.signal_heads.getAll():
             # set connector
-            connector = self.network.links[int(signal_head.com.Lane.Link.AttValue('No'))]
+            signal_lane_com = self.port.get_child(signal_head.com, 'Lane')
+            signal_link_com = self.port.get_child(signal_lane_com, 'Link')
+            connector = self.network.links[int(self.port.get_attribute(signal_link_com, 'No'))]
             signal_head.connector = connector
             connector.signal_head = signal_head
 
             # set lane
-            lane = connector.lanes[int(signal_head.com.Lane.AttValue('Index'))]
+            lane = connector.lanes[int(self.port.get_attribute(signal_lane_com, 'Index'))]
             signal_head.lane = lane
             lane.signal_head = signal_head
 
@@ -410,8 +428,10 @@ class NetworkBuilder:
 
     def _connectSignalGroup(self, signal_group):
         # set signal_heads
-        for signal_head_com in signal_group.com.SigHeads.GetAll():
-            signal_group.signal_heads.add(self.network.signal_heads[int(signal_head_com.AttValue('No'))])
+        signal_heads_com = self.port.get_child(signal_group.com, 'SigHeads')
+        for signal_head_com in self.port.get_all(signal_heads_com):
+            signal_head_id = int(self.port.get_attribute(signal_head_com, 'No'))
+            signal_group.signal_heads.add(self.network.signal_heads[signal_head_id])
 
         # set road
         road_list = []
@@ -473,7 +493,8 @@ class NetworkBuilder:
     def _connectQueueCounters(self):
         for queue_counter in self.network.queue_counters.getAll():
             # set link
-            queue_counter.link = self.network.links[queue_counter.com.Link.AttValue('No')]
+            link_com = self.port.get_child(queue_counter.com, 'Link')
+            queue_counter.link = self.network.links[self.port.get_attribute(link_com, 'No')]
             queue_counter.link.queue_counter = queue_counter
 
             # set road
@@ -484,8 +505,10 @@ class NetworkBuilder:
     def _connectTravelTimeMeasurements(self):
         for travel_time_measurement in self.network.travel_time_measurements.getAll():
             # set link
-            start_link = self.network.links[int(travel_time_measurement.com.StartLink.AttValue('No'))]
-            end_link = self.network.links[int(travel_time_measurement.com.EndLink.AttValue('No'))]
+            start_link_com = self.port.get_child(travel_time_measurement.com, 'StartLink')
+            end_link_com = self.port.get_child(travel_time_measurement.com, 'EndLink')
+            start_link = self.network.links[int(self.port.get_attribute(start_link_com, 'No'))]
+            end_link = self.network.links[int(self.port.get_attribute(end_link_com, 'No'))]
             travel_time_measurement.start_link = start_link
             travel_time_measurement.end_link = end_link
 
@@ -513,13 +536,14 @@ class NetworkBuilder:
 
         # connect to travel_time_measurements
         for delay_measurement in delay_measurements.getAll():
-            travel_time_measurements_com = delay_measurement.com.VehTravTmMeas
+            travel_time_measurements_com = self.port.get_child(delay_measurement.com, 'VehTravTmMeas')
 
             # 複数のVehicleTravelTimeMeasurementに接続することも可能であるが，それは認めない
-            if travel_time_measurements_com.Count > 1:
+            if self.port.get_count(travel_time_measurements_com) > 1:
                 raise ValueError('DelayMeasurement is connected to multiple VehicleTravelTimeMeasurements.')
 
-            measurement_id = travel_time_measurements_com.GetAll()[0].AttValue('No')
+            measurement_com = self.port.get_all(travel_time_measurements_com)[0]
+            measurement_id = self.port.get_attribute(measurement_com, 'No')
             travel_time_measurement = self.network.travel_time_measurements[measurement_id]
 
             delay_measurement.set('travel_time_measurement', travel_time_measurement)
@@ -569,10 +593,12 @@ class NetworkBuilder:
             com = data_collection_point.com
 
             # set link and lane
-            link = self.network.links[com.Lane.Link.AttValue('No')]
+            lane_com = self.port.get_child(com, 'Lane')
+            link_com = self.port.get_child(lane_com, 'Link')
+            link = self.network.links[self.port.get_attribute(link_com, 'No')]
             data_collection_point.link = link
             link.data_collection_points.add(data_collection_point)
-            data_collection_point.lane = link.lanes[com.Lane.AttValue('Index')]
+            data_collection_point.lane = link.lanes[self.port.get_attribute(lane_com, 'Index')]
             data_collection_point.lane.data_collection_point = data_collection_point
 
             # set type (intersection, input, output)
@@ -605,8 +631,10 @@ class NetworkBuilder:
 
     def _connectDataCollectionMeasurements(self):
         for data_collection_measurement in self.network.data_collection_measurements.getAll():
-            for data_collection_point_com in data_collection_measurement.com.DataCollectionPoints.GetAll():
-                data_collection_point = self.network.data_collection_points[data_collection_point_com.AttValue('No')]
+            data_collection_points_com = self.port.get_child(data_collection_measurement.com, 'DataCollectionPoints')
+            for data_collection_point_com in self.port.get_all(data_collection_points_com):
+                data_collection_point_id = self.port.get_attribute(data_collection_point_com, 'No')
+                data_collection_point = self.network.data_collection_points[data_collection_point_id]
                 data_collection_measurement.data_collection_points.add(data_collection_point)
                 data_collection_point.data_collection_measurements.add(data_collection_measurement)
 

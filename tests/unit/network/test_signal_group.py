@@ -5,6 +5,7 @@
 from collections import deque
 
 from objects.signal_controllers import SignalGroup
+from objects.simulator_port import FakeAdapter
 from tests.fakes.stubs import StubObject
 
 R = SignalGroup.RED
@@ -27,7 +28,10 @@ def make_signal_group(maxlen):
     signal_group.future_signal_colors = deque(maxlen=maxlen)
     signal_group.last_requested_signal_color = None
     signal_group.com = FakeSignalGroupCom()
-    signal_group.network = StubObject(current_time=0)
+    signal_group.network = StubObject(
+        current_time=0,
+        vissim=StubObject(simulator_port=FakeAdapter()),
+    )
     return signal_group
 
 

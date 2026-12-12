@@ -86,6 +86,9 @@ def test_measurements_fetch_num_vehs_in_one_com_call():
     measurements.add(first)
     measurements.add(second)
     measurements.executor = InlineExecutor()
+    from objects.simulator_port import FakeAdapter
+    from tests.fakes.stubs import StubObject
+    measurements.network = StubObject(vissim=StubObject(simulator_port=FakeAdapter()))
     measurements.com = FakeComCollection([
         {'No': 9, 'Vehs(Current, Last, All)': 2},
         {'No': 8, 'Vehs(Current, Last, All)': None},

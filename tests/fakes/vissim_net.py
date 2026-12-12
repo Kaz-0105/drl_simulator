@@ -11,6 +11,7 @@ import pandas as pd
 
 from libs.layout import findLayoutDirPath
 from objects.network import Network
+from objects.simulator_port import FakeAdapter
 from tests.fakes.stubs import StubConfig, StubObject
 from tests.fakes.vissim_com import FakeCom, InlineExecutor
 
@@ -124,6 +125,7 @@ def make_network(layout_name, control_method='mpc'):
     network.config = config
     network.executor = InlineExecutor()
     network.com = load_fake_net(layout_name)
+    network.vissim = StubObject(simulator_port=FakeAdapter(network=network.com))
     network.simulation = StubObject(inflow_name=inflow_name, time_step=1, current_time=0)
     network.control_method = control_method
     if control_method == 'drl':
