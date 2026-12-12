@@ -8,3 +8,5 @@ data/performance_metrics
 **/__pycache__/
 **/network.results/
 
+data/analysis/.cache/
+data/analysis/reports/
