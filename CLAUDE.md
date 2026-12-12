@@ -1,0 +1,145 @@
+# CLAUDE.md
+
+このファイルは Claude Code がこのリポジトリで作業する際のガイドです。
+
+## プロジェクト概要
+
+PTV Vissim（COM API 経由）を用いた信号機制御シミュレーター。
+以下の制御手法を切り替えて比較評価できる。
+
+- `drl`  : 深層強化学習（Ape-X ベースの DQN 系，PyTorch）
+- `mpc`  : モデル予測制御
+- `scoot`: SCOOT 方式の適応制御
+
+<!-- TODO: 研究の目的・評価指標（遅延，待ち台数など）を 1〜2 行で追記 -->
+
+## 実行環境
+
+- OS: Windows（Vissim と `win32com` が必須。Linux/Mac では動かない）
+- Python: 3.7 以上（venv は `venv/`）
+- Vissim のバージョン: <!-- TODO -->
+- GPU: あれば CUDA を使用（`torch.cuda.is_available()` で自動判定）
+
+```bash
+python -m venv venv
+source venv/Scripts/activate   # PowerShell の場合: venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## 実行方法
+
+```bash
+python main.py
+```
+
+設定はすべて [config/config.yaml](config/config.yaml) で行う。主な項目:
+
+- `simulator.control_method`: `drl` / `mpc` / `scoot`
+- `simulator.layout_name`: `layout/` 以下のディレクトリ名（例: `9-4-1`）
+- `simulator.inflow_name`: 流入パターン名（例: `balanced_800`）
+- `simulator.max_workers`: 並列実行数
+- `drl.simulation_type`: `train` / `test`
+
+<!-- TODO: テストの実行方法があれば追記（現状なし？） -->
+
+## ディレクトリ構成
+
+| パス | 内容 |
+| --- | --- |
+| `main.py` | エントリポイント。`objects.vissim.Vissim` を生成して `run()` |
+| `config/` | `config.yaml`（実験設定），`figure_config.yaml`（図の体裁），`meta/`（フェーズ・右左折率の定義） |
+| `libs/` | 共通基盤（`Common`, `Object`, `Container`, `Executor`, `SharedResources` など） |
+| `objects/` | シミュレーション要素（交差点・道路・リンク・信号）と制御器（DRL エージェント，MPC，SCOOT） |
+| `objects/neural_networks/` | DRL のネットワーク定義（`apex/`） |
+| `layout/<name>/` | 道路網ごとの Vissim ファイル（`network.inpx` 等）と CSV（`roads.csv`, `intersections.csv` など） |
+| `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
+| `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト） |
+| `results/plots/` | 出力図 |
+
+### レイアウト名の命名規則
+
+<!-- TODO: `9-4-1-c-3-sb` などの各要素の意味（交差点数-道路数-?-...，`sb`/`nb` の意味）を記載 -->
+
+## コード規約
+
+- クラスは `libs/common.py` の `Common` を継承する。属性アクセスは `obj.get('name')` / `obj.set('name', value)` を使う。
+- 同種オブジェクトの集合は `Container` を継承し，`elements` 辞書で管理する（例: `Intersections` と `Intersection`）。
+- メソッド名は camelCase（例: `_initProps`, `getKeys`）。
+- 並列処理は `Executor`（`ThreadPoolExecutor`）経由で `submit` / `wait` する。
+- 新しい設定値は `config.yaml` に追加し，コード内にハードコードしない。
+- コメントは日本語・英語どちらでも可。<!-- TODO: 方針があれば -->
+
+## ブランチ運用
+
+```
+main ─────────●────────────────●──── 安定版（実験に使える状態）
+               \              /
+develop ────────●──●──●──●───●────── 開発の統合先
+                 \    /  \  /
+feature           ●──●    ●●         <Issue番号>-<camelCaseの説明>
+```
+
+| ブランチ | 役割 | 作成元 | マージ先 |
+| --- | --- | --- | --- |
+| `main` | 安定版。直接コミットしない | - | - |
+| `develop` | 開発の統合先。直接コミットしない | `main` | `main` |
+| `<Issue番号>-<説明>` | 機能追加・修正・実験 | `develop` | `develop` |
+| `hotfix-<説明>` | main の緊急修正 | `main` | `main` と `develop` |
+
+- 作業ブランチ名は `<Issue番号>-<camelCaseの説明>`（例: `143-addRewardType`）。
+- 作業ブランチ → `develop` へは Pull Request でマージする。
+- `develop` が安定したら `develop` → `main` へ Pull Request でマージする。
+- `main` と `develop` で直接作業しない。作業を始める前に必ずブランチを切る。
+
+```bash
+git switch develop
+git pull origin develop
+git switch -c 143-addRewardType
+```
+
+## コミット規約
+
+### 形式
+
+```
+<type>(#<Issue番号>): <要約>
+
+<本文（任意）: 何を・なぜ変えたか>
+```
+
+- 要約は日本語で簡潔に（50文字程度まで），末尾に句点を付けない。
+- Issue 番号はブランチ名の番号と同じものを付ける。Issue がない場合は `(#<番号>)` を省略する。
+- 1 コミット 1 目的。コードの変更と実験結果の保存は別コミットにする。
+
+### type 一覧
+
+| type | 用途 |
+| --- | --- |
+| `feat` | 新機能（新しい制御手法・報酬・状態量・レイアウトなど） |
+| `fix` | バグ修正 |
+| `refactor` | 挙動を変えないコード整理 |
+| `config` | `config/` 以下の設定変更 |
+| `exp` | 実験結果・学習経過の保存（`data/`, `results/`） |
+| `analysis` | `misc/analysis/` の集計・可視化スクリプト |
+| `layout` | `layout/` 以下の道路網の追加・変更 |
+| `docs` | README・CLAUDE.md などのドキュメント |
+| `chore` | 依存関係・`.gitignore` などその他 |
+
+### 例
+
+```
+feat(#143): 報酬にthroughputタイプを追加
+fix(#144): 車両がいないときにMPCの最適化が失敗する問題を修正
+exp(#135): balanced_800で40エピソード学習した結果を保存
+config(#135): 学習率を1e-5に変更
+docs: CLAUDE.mdを追加
+```
+
+## 注意事項
+
+- Vissim の COM 呼び出しは重いので，ループ内での不要な呼び出しを避ける。
+- `layout/` 内の `.inpx` / `.layx` は Vissim で編集するファイル。手で書き換えない。
+- `data/` 以下の大量の結果ファイルは読み込まない・変更しない。
+- `venv/` は触らない。
+
+<!-- TODO: その他，よくハマる点・やってほしくないことを追記 -->
