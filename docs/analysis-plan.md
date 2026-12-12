@@ -1,0 +1,310 @@
+# 分析・図の作成の再設計（ドラフト）
+
+`misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
+
+- 作成日: 2026-12-12
+- 状態: ドラフト（未決事項は末尾の「決めること」にまとめた）
+- 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
+- 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
+
+## 目的
+
+1. **整理する。** 読み込み・集計・描画・保存を分け，各スクリプトに重複して書かれている処理を 1 か所にまとめる。
+2. **漏れをなくす。** 「何を知りたいか」で図を分類し，分類ごとに足りない図を作る。
+3. **まとめて作れるようにする。** 1 回のコマンドで，論文や報告に必要な図と表をすべて作り直せるようにする。
+4. **Claude にも任せやすくする。** 図を作る手順と図を追加する手順を skill にまとめる。
+
+## 現状
+
+### スクリプトの一覧
+
+| 分類 | スクリプト | 出力 | 対応している手法 |
+| --- | --- | --- | --- |
+| 手法の比較 | `performance_metric_box_plots/{single,multiple}` | 箱ひげ図＋点 | mpc, scoot, drl |
+| 手法の比較 | `performance_metric_bar_plots` | 棒グラフ | mpc, scoot, drl |
+| 手法の比較 | `num_best_plots/{single,multiple}` | 1 位になった回数の棒グラフ | mpc, scoot, drl |
+| 時系列 | `performance_metric_time_series_plots/single_intersection/road_level` | 道路ごとの折れ線 | mpc, scoot, drl（描画は drl の 2 手法に固定） |
+| 時系列 | `performance_metric_time_series_plots/single_intersection/lane_level` | 車線の種類ごとの折れ線 | mpc, scoot |
+| 時系列 | `performance_metric_time_series_plots/multiple_intersection` | 道路網全体の折れ線 | mpc, scoot |
+| 時系列 | `performance_trajectory_plots/multiple_intersection` | 2 指標の軌跡 | mpc, scoot |
+| フェーズ | `phase_distribution` | フェーズの種類ごとの割合（積み上げ棒） | mpc, scoot, drl |
+| フェーズ | `phase_outflow` | フェーズの種類ごとの時間・流出率・報酬 | drl（4-phase と proposed のみ） |
+| 学習 | `reward_transition`，`reward_transition2` | 報酬の推移 | drl |
+| 計算時間 | `calc_time_cdf_plots` | 計算時間の分布 | mpc |
+| 表 | `performance_metric_stats/{single,multiple}`，`performance_metric_ranking`，`reward_stats` | CSV | — |
+| 入力の作成 | `calc_inflows`，`multi_intersection_input_calculation` | 流入量の計算 | —（結果の分析ではない） |
+
+### 問題点
+
+- **読み込みの処理が重複している。** `data/performance_metrics/<layout>/<inflow>/simulator_*/<method>/config_*/intersection_*/` を走査し，`config.yaml` を分析用の設定と照らし合わせる処理が，ほぼすべてのスクリプトにそれぞれ書かれている（各 100 行前後）。
+- **設定の照合が壊れやすい。** 「この結果はどの手法か」を，保存された `config.yaml` と分析用の `config.yaml` にコピーした設定の**完全一致**で判定している。設定項目が 1 つ増えるだけで，昔の結果を読めなくなる。分析用の `config.yaml` が数百行あるのもこのため。
+- **手法の名前がスクリプトに埋め込まれている。** `macro` / `4-phase` / `proposed`（DRL），`4-phase` / `8-phase` / `17-phase`（MPC）が分岐として書かれている。`max_pressure` と `scoot_legacy` を読むスクリプトはない。
+- **指標の定義が散らばっている。** 「小さいほうが良い指標」の一覧や `delay_type` の選び方が，スクリプトごとに書かれている。
+- **single と multiple でほぼ同じコードがある。** 違いは道路ごとの値を集計するかどうかだけ。
+- **書き方がそろっていない。** `main()` を持つスクリプトと，上から順に実行するスクリプトが混ざっている。
+- **作り直せない図がある。** `results/plots/` の `green_rate_comparison`，`training_record`，`weight_comparison` を作ったスクリプトが残っていない。
+- **まとめて実行する方法がない。** 図ごとに `config.yaml` を書き換えてスクリプトを 1 本ずつ実行している。
+
+## 方針
+
+1. **読み込み・集計・描画・保存を分ける。** 描画関数は「整然データ（tidy な `DataFrame`）と図の設定を受け取り，`Figure` を返す」だけにする。ファイルの走査と保存は描画関数の外で行う。
+2. **実験結果は一覧表（カタログ）から選ぶ。** `data/` を 1 回走査して，結果 1 件を 1 行とする一覧表を作る。手法は「一覧表の絞り込み条件」として名前を付けて定義する（設定の完全一致はやめる）。
+3. **手法・指標・図の種類を登録制にする。** 新しい手法や図を追加するときに，既存のコードを書き換えずに済むようにする。
+4. **図の作成は宣言的に書く。** 「どの図を，どの条件で，どこに出すか」をレポートの YAML に並べ，1 回のコマンドで全部作る。
+5. **今の図と同じものが出ることを確かめてから置き換える。** 移行が終わるまで，今のスクリプトは消さない。
+
+## 図の分類（MECE）
+
+図を「何を知りたいか」で 7 つに分ける。どの図も，このどれか 1 つだけに入るようにする。
+
+| 問い | 分類 | 見る単位 |
+| --- | --- | --- |
+| どの手法が良いか | **A. 総合性能** | シナリオ（レイアウト × 流入 × 交差点）ごとの要約値 |
+| 条件によってどう変わるか | **B. 条件への依存** | 流入量・レイアウト・パラメータを横軸にした要約値 |
+| いつ差が出るか | **C. 時間変化** | 時系列 |
+| どこで差が出るか | **D. 空間の違い** | 交差点・道路・車線ごと |
+| なぜ差が出るか | **E. 制御の振る舞い** | フェーズの選択・切り替え・流出 |
+| 学習はうまく進んだか（DRL） | **F. 学習過程** | エピソードごとの記録 |
+| 実際に使えるか | **G. 計算コスト** | 制御 1 回あたりの計算時間 |
+
+### 分類ごとの今ある図と足りない図
+
+| 分類 | 今ある図 | 足りない図（★: 優先して作りたいもの） |
+| --- | --- | --- |
+| A. 総合性能 | 箱ひげ図，棒グラフ，1 位の回数 | ★基準手法（SCOOT など）に対する改善率の図（計算はしているが描いていない），手法どうしの散布図（同じシナリオの 2 手法を x・y にとる） |
+| B. 条件への依存 | なし（`weight_comparison` は作り方が残っていない） | ★流入量を横軸にした指標の折れ線（手法別），★パラメータを変えたときの比較（`weight_comparison` の一般化），レイアウトの比較 |
+| C. 時間変化 | 道路網・交差点・道路・車線の時系列，2 指標の軌跡 | 単位（道路網・交差点・道路・車線）を引数で選べる 1 つの時系列図にまとめる。手法の差の時系列 |
+| D. 空間の違い | なし（交差点ごとの値は箱ひげ図の点として出るだけ） | ★交差点 × 手法のヒートマップ，道路網の上に交差点の値を色で示す図（`intersections.csv` の `name` を格子の位置として使えるか要確認） |
+| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率 | ★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），フェーズの切り替え回数・継続時間の分布，青時間の割合（`green_rate_comparison` を作り直す） |
+| F. 学習過程 | 報酬の推移 | ★学習の記録（`session.csv` の待ち行列長・更新間隔・エポック数，`epsilon_record.csv`。`training_record` を作り直す），`active_phases.csv` の推移 |
+| G. 計算コスト | MPC の計算時間の分布 | 手法ごとの計算時間の比較（DRL の推論時間を含める。今は MPC だけ保存している） |
+| 表 | 統計量，順位，外れ値，報酬の統計量 | 論文用の表（平均 ± 標準偏差，改善率）を LaTeX でも出せるようにする |
+
+## 構成
+
+### ディレクトリ
+
+分析は Vissim のシミュレーション（`objects/`）と独立しているので，トップレベルに `analysis/` パッケージとして置く。
+
+```
+analysis/
+├── __main__.py           # コマンド（uv run python -m analysis ...）
+├── catalog.py            # data/ を走査して実験結果の一覧表を作る
+├── methods.py            # 手法の定義（名前 → 絞り込み条件）を読む
+├── metrics.py            # 指標の定義（列名・単位・良い向き・ラベル）
+├── loaders.py            # 一覧表の行から，時系列・要約値・学習記録を読み込む
+├── summaries.py          # 時系列 → シナリオごとの要約値，改善率，順位
+├── style.py              # 図の体裁（libs/figure_config.py を移す）
+├── registry.py           # 図・表の種類の登録
+├── plots/                # 1 図種 1 ファイル。分類の記号を接頭辞にする
+│   ├── a_box.py
+│   ├── a_bar.py
+│   ├── a_num_best.py
+│   ├── a_improvement.py
+│   ├── b_sweep.py
+│   ├── c_time_series.py
+│   ├── c_trajectory.py
+│   ├── d_heatmap.py
+│   ├── e_phase_share.py
+│   ├── e_phase_outflow.py
+│   ├── e_phase_timeline.py
+│   ├── f_reward.py
+│   ├── f_training_record.py
+│   └── g_calc_time.py
+└── tables/
+    ├── stats.py
+    └── ranking.py
+
+config/analysis/
+├── methods.yaml          # 手法の定義
+├── metrics.yaml          # 指標の表示名・単位（必要なら）
+└── reports/
+    ├── all.yaml          # 登録されている図をすべて作る
+    └── <報告名>.yaml     # 論文・発表ごとの図の組み合わせ
+```
+
+- `misc/analysis/calc_inflows` と `multi_intersection_input_calculation` は結果の分析ではなく入力を作る道具なので，`misc/tools/` に移す。
+- `config/figure_config.yaml` はそのまま使う。レポートごとに上書きできるようにする（論文用は大きな文字，スライド用は別の大きさ，など）。
+
+### データの流れ
+
+```
+data/performance_metrics/...  ─┐
+data/drl/.../session/...      ─┼─▶ catalog（一覧表） ─▶ methods で絞り込み ─▶ loaders（読み込み）
+                               ┘                                                    │
+                                                                                     ▼
+                                     出力（PNG/PDF/CSV） ◀─ plots / tables ◀─ summaries（集計）
+```
+
+### 一覧表（カタログ）
+
+`data/` を 1 回走査し，結果 1 件を 1 行とする `DataFrame` を作る。
+
+| 列 | 例 | 出どころ |
+| --- | --- | --- |
+| `source` | `metrics` / `drl_session` | 走査したディレクトリ |
+| `layout`，`inflow` | `7-4-1`，`balanced_500` | ディレクトリ名 |
+| `simulator_id`，`control_method`，`config_id` | `1`，`drl`，`3` | ディレクトリ名 |
+| `intersection` | `1` | ディレクトリ名 |
+| `path` | 結果のディレクトリ | — |
+| `cfg.<キー>` | `cfg.drl.reward.type` | `simulator_*/config.yaml` と `config_*/config.yaml` を平らにしたもの |
+
+- 走査は数千ディレクトリになるので，結果を `data/analysis/.cache/catalog.parquet` に保存し，ディレクトリの更新時刻が変わったときだけ作り直す。
+- 時系列の CSV もキャッシュの対象にするかは，速度を測ってから決める。
+
+### 手法の定義（`config/analysis/methods.yaml`）
+
+手法に表示名を付け，一覧表の絞り込み条件で定義する。**指定したキーだけを比べる**ので，設定項目が増えても昔の結果を読める。
+
+```yaml
+methods:
+  scoot:
+    label: SCOOT
+    where:
+      control_method: scoot
+  mpc_4:
+    label: MPC (4-phase)
+    where:
+      control_method: mpc
+      cfg.mpc.num_phases: 4                 # 例。実際のキー名は確認して決める
+      cfg.mpc.objective_function.signal_change.weight: 12
+  drl_proposed:
+    label: DRL (proposed)
+    where:
+      control_method: drl
+      config_id: 5                          # キーで区別できないときは ID を直接指定してもよい
+  max_pressure:
+    label: Max-Pressure
+    where:
+      control_method: max_pressure
+```
+
+- 1 つの手法に複数の `config_id` が当てはまるときは警告を出し，どれを使ったかを出力の記録（後述）に残す。
+- 色と並び順も `methods.yaml` で決め，どの図でも同じ手法は同じ色にする。
+
+### 指標の定義（`analysis/metrics.py`）
+
+```python
+METRICS = {
+    'queue_avg': Metric(column='queue_avg', unit='m',    better='lower',  label='Average Queue Length'),
+    'delay_avg': Metric(column='delay_avg_{delay_type}', unit='s', better='lower', label='Average Delay'),
+    'speed_avg': Metric(column='speed_avg', unit='km/h', better='higher', label='Average Speed'),
+    ...
+}
+```
+
+- 「良い向き」をここだけで決め，1 位の判定・改善率・順位で共通に使う。
+- `delay_type` はレポートの共通設定にする。
+
+### 図の種類（`analysis/plots/`）
+
+各ファイルに次の 2 つを書き，`registry.py` に登録する。
+
+```python
+@registerPlot('a_box')
+class BoxPlot:
+    category = 'A'
+    requires = 'summary'          # summary / time_series / session / calc_time
+
+    def prepare(self, data, spec) -> pd.DataFrame:
+        """読み込んだデータから，描画に使う整然データを作る（テストしやすい部分）"""
+
+    def draw(self, df, spec, style) -> Figure:
+        """整然データを受け取って描く。ファイルは書かない"""
+```
+
+- `prepare` は純粋な関数にし，pytest で値を確かめる（[testing-plan.md](testing-plan.md) と同じやり方）。
+- `draw` は「例外なく描けて，軸・凡例の数が正しい」ことだけを確かめる（画像の比較はしない）。
+- 単一交差点と複数交差点は `scale: intersection | network | road | lane` の引数で切り替え，ファイルを分けない。
+
+### レポート（`config/analysis/reports/*.yaml`）
+
+まとめて作る図を並べる。図ごとに必要な分だけ書き，残りは `defaults` を使う。
+
+```yaml
+name: paper_2026
+output_dir: data/analysis/reports/paper_2026
+defaults:
+  layouts: [9-4-1-c-1, 9-4-1-c-2, 9-4-1-c-3, 9-4-1-c-4]
+  inflows: [balanced_500, balanced_600, balanced_700, balanced_800]
+  methods: [scoot, mpc_4, drl_4phase, drl_proposed, max_pressure]
+  metrics: [queue_avg, delay_avg, speed_avg]
+  delay_type: 1
+  formats: [png, pdf]
+figures:
+  - plot: a_box
+  - plot: a_improvement
+    baseline: scoot
+  - plot: b_sweep
+    x: inflow
+  - plot: c_time_series
+    scale: network
+    layouts: [9-4-1-c-3]
+    inflows: [balanced_800]
+  - plot: e_phase_share
+  - plot: f_reward
+    methods: [drl_4phase, drl_proposed]
+tables:
+  - table: stats
+    formats: [csv, tex]
+```
+
+`reports/all.yaml` は「登録されているすべての図を既定の設定で作る」レポートで，新しい結果が入ったときの確認に使う。
+
+### コマンド
+
+```bash
+uv run python -m analysis list                       # 登録されている図・表と手法の一覧
+uv run python -m analysis catalog                    # 一覧表を作り直して件数を表示
+uv run python -m analysis run paper_2026             # レポートの図をすべて作る
+uv run python -m analysis run paper_2026 --only a_box,b_sweep
+uv run python -m analysis run all --dry-run          # 読み込む結果と出力先だけを表示
+```
+
+- 出力先には図と一緒に `manifest.json` を書く。中身は，各図に使った `config_id`・件数・コミットのハッシュ・作成日時。どの結果から作った図かを後でたどれるようにする。
+- 出力先に `index.md` も書き，作った図を一覧で見られるようにする。
+- 図どうしは独立しているので，`--jobs N` で並列に作れるようにする（matplotlib はスレッドで安全に使えないため，プロセスで並列にする）。
+
+## skill の導入
+
+`.claude/skills/` に 2 つ置く。
+
+| skill | 使う場面 | 中身 |
+| --- | --- | --- |
+| `make-figures` | 「この結果で図を作って」「論文用の図を作り直して」 | レポートの選び方と書き方，`analysis run` の実行，`manifest.json` と出力の確認，図を見て気づいたことの報告 |
+| `add-plot` | 「〇〇の図を追加したい」 | 分類（A〜G）のどこに入るかの判断，`prepare` のテストを先に書く手順，登録，`all.yaml` への追加 |
+
+- 実験を回すサブエージェント `experiment-runner` は，分析を `analysis run` で行うように書き換える（今は分析のやり方を毎回考えている）。
+- skill は「手順」を書くもので，図の中身の仕様は `analysis/` のコードとこの文書に書く。
+
+## テスト
+
+- `tests/fixtures/analysis/` に，小さな偽の `data/` ディレクトリ（2 レイアウト × 2 流入 × 3 手法 × 2 交差点，時系列は数十行）を置く。
+- `catalog.py`: 偽の `data/` から正しい一覧表ができること，`config.yaml` の入れ子が平らになること。
+- `methods.py`: 絞り込みで正しい行が選ばれること，複数当てはまるときに警告が出ること。
+- `summaries.py`: 要約値・改善率・1 位の回数が手で計算した値と一致すること。
+- 移行のとき: 今のスクリプトが `data/analysis/` に出している CSV（`performance_metric_df.csv`，`performance_metric_stat.csv`）と，新しい集計の値が一致することを確かめる（このテストは実データを使うので `@pytest.mark.slow` にし，移行が終わったら消す）。
+
+## 進め方
+
+| 段階 | 内容 | 終わりの条件 |
+| --- | --- | --- |
+| 0 | この文書を決める | 「決めること」に答えが出る |
+| 1 | `catalog`・`methods`・`metrics`・`loaders`・`summaries` を作る（TDD） | 今の `performance_metric_df.csv` と同じ値が出る |
+| 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る |
+| 3 | C・E・F・G の今ある図を移す。時系列を 1 つにまとめる | 今のスクリプトの図をすべて新しい仕組みで作れる |
+| 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
+| 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
+| 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
+
+段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
+
+## 決めること
+
+1. **置き場所**: トップレベルの `analysis/` でよいか（`misc/analysis/` の中に作り直す案もある）。
+2. **コード規約**: 分析のコードは `Common` / `Container` を継承せず，関数と小さなクラスで書いてよいか（シミュレーションのオブジェクトとは独立しているため）。camelCase の名前は守る。
+3. **出力先**: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする，という分け方でよいか。
+4. **手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。`methods.yaml` の `where` に書けるキーがあるか，`config_id` を直接指定するしかないか。
+5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
+6. **古い結果**: `scoot` を作り直す前の結果（`data/` に残っているもの）は，`scoot_legacy` として扱ってよいか。区別する手がかり（保存された `config.yaml` のキーなど）はあるか。
+7. **計算時間の保存**: G のために DRL・Max-Pressure の計算時間も保存するよう，シミュレーション側（[objects/network.py](../objects/network.py)）を変えてよいか。
