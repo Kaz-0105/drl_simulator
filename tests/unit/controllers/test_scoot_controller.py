@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from libs.container import Container
-from objects.scoot_controllers import ScootControllers, find_upstream_intersection
+from objects.scoot_controllers import ScootControllers, upstream_intersection
 from tests.fakes.intersection import load_phase_map, make_container
 from tests.fakes.stubs import StubConfig, StubObject
 
@@ -45,19 +45,13 @@ class FakeSignalController(StubObject):
 
 
 def make_link(link_id, road=None):
-    return StubObject(id=link_id, road=road, from_links=Container())
-
-
-def connect(from_link, to_link):
-    """from_link → コネクタ → to_link"""
-    connector = StubObject(id=1000 + from_link.get('id'), from_link=from_link, to_link=to_link, from_links=Container())
-    to_link.from_links.add(connector)
+    return StubObject(id=link_id, road=road)
 
 
 def make_input_road(road_id, counts, length=100.0, detector_position=10.0, max_speed=36):
     """流入道路。counts は感知器の台数を返す関数（呼ぶたびに 1 ステップ分）。"""
     road = StubObject(id=road_id, type=1, length=length, max_speed=max_speed,
-                      turn_ratios={1: 0.2, 2: 0.6, 3: 0.2}, input_intersection=None)
+                      turn_ratios={1: 0.2, 2: 0.6, 3: 0.2}, input_intersection=None, upstream_road=None)
     road.main_link = make_link(10 * road_id, road)
     detector = DetectorStub(counts, type='input', link=road.main_link, position=detector_position)
     road.data_collection_points = make_container(detector)
@@ -107,21 +101,15 @@ def constant(value):
 
 # --- 上流の交差点の探索 ---
 
-def test_find_upstream_intersection_follows_connectors():
-    upstream_intersection = StubObject(id=1)
-    output_road = StubObject(id=9, input_intersection=upstream_intersection)
-    output_link = make_link(90, output_road)
-    middle_link = make_link(95, None)  # 交差点の間の中間リンク
-    input_link = make_link(10, StubObject(id=1, input_intersection=None))
-    connect(output_link, middle_link)
-    connect(middle_link, input_link)
-
-    assert find_upstream_intersection(input_link) is upstream_intersection
+def test_upstream_intersection_is_the_intersection_of_upstream_road():
+    intersection = StubObject(id=1)
+    output_road = StubObject(id=9, input_intersection=intersection)
+    input_road = StubObject(id=10, upstream_road=output_road)
+    assert upstream_intersection(input_road) is intersection
 
 
-def test_find_upstream_intersection_returns_none_at_network_boundary():
-    input_link = make_link(10, StubObject(id=1, input_intersection=None))
-    assert find_upstream_intersection(input_link) is None
+def test_upstream_intersection_is_none_at_network_boundary():
+    assert upstream_intersection(StubObject(id=10, upstream_road=None)) is None
 
 
 # --- 1 交差点 ---
@@ -189,8 +177,8 @@ def make_pair(counts_1=None, counts_2=None):
     intersection_1 = make_intersection(1, counts_1)
     intersection_2 = make_intersection(2, counts_2)
 
-    output_road = StubObject(id=50, input_intersection=intersection_1)
-    connect(make_link(500, output_road), intersection_2.input_roads[4].main_link)
+    # Links._connectObjects（objects/road_connections.py の connect_roads）が記録するつながり
+    intersection_2.input_roads[4].upstream_road = StubObject(id=50, input_intersection=intersection_1)
     return intersection_1, intersection_2
 
 

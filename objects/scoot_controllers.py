@@ -33,29 +33,12 @@ from objects.scoot import (
     step_phases,
 )
 
-# 上流の交差点を探すときにたどるリンクの数の上限
-MAX_UPSTREAM_SEARCH_DEPTH = 5
-
-
-def find_upstream_intersection(link, depth=MAX_UPSTREAM_SEARCH_DEPTH):
-    """流入道路の本線リンクから上流へリンクをたどり，最初に見つかった交差点の流出道路の交差点を返す。
-
-    交差点の流出道路（road.input_intersection がある道路）→ コネクタ（→ 中間のリンク）→ 流入道路，
-    というつながりを想定する。見つからなければ None（道路網の端から入る流入道路）。
-    """
-    if depth <= 0:
+def upstream_intersection(road):
+    """流入道路の手前にある交差点（前の交差点の流出道路が road.upstream_road）。網の外から入るなら None。"""
+    upstream_road = road.get('upstream_road')
+    if upstream_road is None:
         return None
-
-    for connector in link.from_links.getAll():
-        from_link = connector.from_link
-        road = getattr(from_link, 'road', None)
-        if road is not None and getattr(road, 'input_intersection', None) is not None:
-            return road.input_intersection
-
-        upstream = find_upstream_intersection(from_link, depth - 1)
-        if upstream is not None:
-            return upstream
-    return None
+    return upstream_road.get('input_intersection')
 
 
 class ScootControllers(Container):
@@ -314,11 +297,11 @@ class ScootController(Object):
     def connectUpstream(self, scoot_controllers):
         """流入道路ごとに上流の交差点を探し，上流の制御器の downstream_links に自分の流入道路を登録する。"""
         for order_id, road in self.input_roads.items(sorted_flg=True):
-            upstream_intersection = find_upstream_intersection(road.main_link)
-            if upstream_intersection is None or upstream_intersection is self.intersection:
+            intersection = upstream_intersection(road)
+            if intersection is None or intersection is self.intersection:
                 continue
 
-            upstream_controller = scoot_controllers[upstream_intersection.get('id')]
+            upstream_controller = scoot_controllers[intersection.get('id')]
             self.upstream_map[order_id] = upstream_controller.get('id')
             upstream_controller.downstream_links.append((self, order_id))
         return
