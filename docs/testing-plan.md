@@ -17,7 +17,7 @@
 
 - テストコード，pytest，テスト用の設定はない。動作確認は `uv run main.py` で Vissim を回して目で見ている。
 - Vissim の COM を直接呼んでいるのは `objects/` の 11 ファイル（`links.py`, `signal_controllers.py`, `simulation.py`, `vissim.py`, 計測器まわりなど）。`self.com.AttValue(...)` の形で各クラスに散らばっている。
-- 制御器（`local_agents.py`, `mpc_controllers.py`, `scoot_controllers.py`）や学習まわり（`apex_buffer.py`, `proto_q_net.py`）は COM を直接呼ばない。ただし `upper_object.config` や `self.roads` など，上位オブジェクトの属性をたどって値を読む。
+- 制御器（`local_agents.py`, `mpc_controllers.py`, `scoot_legacy_controllers.py`）や学習まわり（`apex_buffer.py`, `proto_q_net.py`）は COM を直接呼ばない。ただし `upper_object.config` や `self.roads` など，上位オブジェクトの属性をたどって値を読む。
 - 乱数のシードは `config.yaml` の `simulator.seed` で Vissim に渡している（[objects/simulation.py](../objects/simulation.py)）。
 
 ## 方針
@@ -57,7 +57,7 @@ tests/
 │   ├── buffers/             # test_sum_tree.py
 │   ├── neural_networks/     # test_proto_q_net.py
 │   ├── agents/              # test_reward.py（特性），test_reward_functions.py（仕様），test_rotate_state.py
-│   ├── controllers/         # test_new_mpc_matrices.py, test_scoot.py
+│   ├── controllers/         # test_new_mpc_matrices.py, test_scoot_legacy.py, test_scoot.py, test_scoot_controller.py
 │   └── helpers/             # test_snapshot.py
 ├── integration/             # 偽の COM を使った Network の組み立て
 └── vissim/                  # Vissim が必要なテスト（スモーク・回帰）
@@ -164,7 +164,8 @@ class StubBuffer(Common):
 | 報酬 | [test_reward.py](../tests/unit/agents/test_reward.py) | waiting_vehicles（重み 3 種，スケーラ 2 種，movement / spillback ボーナス），speedy_vehicles，space，throughput |
 | 状態の回転 | [test_rotate_state.py](../tests/unit/agents/test_rotate_state.py) | 道路の付け替え，対称フェーズ，4 回で元に戻る，90° × 2 = 180°，データ拡張の件数，割引累積報酬 |
 | MPC | [test_new_mpc_matrices.py](../tests/unit/controllers/test_new_mpc_matrices.py) | 道路パラメータ，交通流モデル（A〜E，pos_vehs），変数の並び，最適化問題（P, q, Peq, qeq, f, 上下限，整数性） |
-| SCOOT | [test_scoot.py](../tests/unit/controllers/test_scoot.py) | 待ち行列・閉塞の判定，飽和度，サイクル長の調整 3 通り，スプリットの調整 3 通り，100 ステップの推移 |
+| 旧 SCOOT | [test_scoot_legacy.py](../tests/unit/controllers/test_scoot_legacy.py) | 待ち行列・閉塞の判定，飽和度，サイクル長の調整 3 通り，スプリットの調整 3 通り，100 ステップの推移 |
+| SCOOT（仕様） | [test_scoot.py](../tests/unit/controllers/test_scoot.py)，[test_scoot_controller.py](../tests/unit/controllers/test_scoot_controller.py) | 青の時間割（赤の挿入），周期流入パターン，分散モデル，飽和度，Split / Offset / Cycle の最適化器，地域の分け方，上流の交差点の探索，信号の進行 |
 
 #### 特性テストで見つかった今の挙動（3〜5 は直すかどうか未定）
 

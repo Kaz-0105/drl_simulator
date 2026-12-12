@@ -9,7 +9,8 @@ PTV Vissim（COM API 経由）を用いた信号機制御シミュレーター�
 
 - `drl`  : 深層強化学習（Ape-X ベースの DQN 系，PyTorch）
 - `mpc`  : モデル予測制御
-- `scoot`: SCOOT 方式の適応制御
+- `scoot`: SCOOT（公開文献に沿って再現したもの。上流の感知器の台数だけを使い，Split・Offset・Cycle を調整する）
+- `scoot_legacy`: 以前の SCOOT 風の適応制御（過去の結果と比べるために残している）
 - `max_pressure`: Max-Pressure 制御（Varaiya 2013。各交差点で上流と下流の車両数の差が最大のフェーズを選ぶ）
 
 <!-- TODO: 研究の目的・評価指標（遅延，待ち台数など）を 1〜2 行で追記 -->
@@ -35,7 +36,7 @@ uv run main.py
 
 設定はすべて [config/config.yaml](config/config.yaml) で行う。主な項目:
 
-- `simulator.control_method`: `drl` / `mpc` / `scoot` / `max_pressure`
+- `simulator.control_method`: `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure`
 - `simulator.layout_name`: `layout/` 以下のディレクトリ名（例: `9-4-1`）
 - `simulator.inflow_name`: 流入パターン名（例: `balanced_800`）
 - `simulator.max_workers`: 並列実行数
