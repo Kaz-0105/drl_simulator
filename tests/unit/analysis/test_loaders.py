@@ -57,3 +57,12 @@ def test_empty_selection_gives_empty_frame(catalog):
 
     assert values.empty
     assert 'queue_avg' in values.columns
+
+
+def test_readIntersectionNames_finds_layout_by_name(tmp_path):
+    from analysis.loaders import readIntersectionNames
+    layout_dir = tmp_path / '7-intersections' / '7-4-1'
+    layout_dir.mkdir(parents=True)
+    (layout_dir / 'intersections.csv').write_text('﻿id,name,num_roads\n1,"(1, 1, 1)",4\n2,"(3, 1, 1)",4\n', encoding='utf-8')
+
+    assert readIntersectionNames('7-4-1', layout_root=tmp_path) == {1: '(1, 1, 1)', 2: '(3, 1, 1)'}

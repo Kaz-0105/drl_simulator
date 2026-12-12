@@ -1,6 +1,14 @@
 import pytest
 
-from analysis.methods import DEFAULT_METHODS_PATH, Method, loadMethods, matchWhere, selectMethods
+from analysis.methods import (
+    DEFAULT_METHODS_PATH,
+    Method,
+    loadMethods,
+    matchWhere,
+    mergeMethods,
+    orderMethods,
+    selectMethods,
+)
 from tests.helpers.analysis_data import drlConfig, timeSeries, writeResult
 from analysis.catalog import scanCatalog
 
@@ -132,3 +140,49 @@ def test_default_methods_file_is_valid():
     assert {'scoot', 'mpc_4', 'drl_proposed', 'drl_macro', 'drl_4phase', 'max_pressure'} <= set(methods)
     for method in methods.values():
         assert 'control_method' in method.where
+
+
+def test_selectMethods_where_for_applies_only_to_that_control_method(data_dir):
+    """DRL だけにある設定（報酬など）で絞っても，SCOOT の行は残る。"""
+    writeResult(data_dir, '7-4-1', 'balanced_500', 1, 'drl', 3, drlConfig(True, 17, duration_steps=3), {1: timeSeries(1)})
+    catalog = scanCatalog(data_dir)
+
+    selected, record = selectMethods(catalog, [SCOOT, DRL_PROPOSED], where_for={'drl': {'cfg.duration_steps': 5}})
+
+    assert set(record.loc[record['method'] == 'drl_proposed', 'config_id']) == {1}
+    assert selected.groupby('method', observed=True).size().to_dict() == {'scoot': 8, 'drl_proposed': 8}
+
+
+def test_mergeMethods_overrides_given_fields_and_keeps_others():
+    base = {'scoot': SCOOT, 'mpc_4': MPC_4}
+
+    merged = mergeMethods(base, {'scoot': {'label': 'SCOOT (old)'}})
+
+    assert merged['scoot'].label == 'SCOOT (old)'
+    assert merged['scoot'].where == SCOOT.where
+    assert merged['scoot'].color == SCOOT.color
+    assert merged['mpc_4'] is MPC_4
+
+
+def test_mergeMethods_adds_new_method_after_existing_ones():
+    merged = mergeMethods({'scoot': SCOOT}, {'scoot_old': {'label': 'Old', 'where': {'control_method': 'scoot'}}})
+
+    assert list(merged) == ['scoot', 'scoot_old']
+    assert merged['scoot_old'].order > merged['scoot'].order
+
+
+def test_mergeMethods_requires_where_for_new_method():
+    with pytest.raises(ValueError, match='where'):
+        mergeMethods({}, {'new_method': {'label': 'New'}})
+
+
+def test_orderMethods_follows_given_names():
+    ordered = orderMethods({'scoot': SCOOT, 'mpc_4': MPC_4, 'drl_macro': DRL_MACRO}, ['drl_macro', 'scoot'])
+
+    assert [m.name for m in ordered] == ['drl_macro', 'scoot']
+    assert [m.order for m in ordered] == [0, 1]
+
+
+def test_orderMethods_rejects_unknown_name():
+    with pytest.raises(KeyError, match='no_such'):
+        orderMethods({'scoot': SCOOT}, ['no_such'])
