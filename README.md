@@ -80,8 +80,8 @@ uv run main.py
 | --- | --- |
 | `control_method` | `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure` |
 | `seed` | Vissim の乱数シード。`mpc`・`scoot`・DRL の `test` で使う（DRL の `train` では毎回 101〜10000 からランダムに選ぶ） |
-| `layout_name` | `layout/` 以下のディレクトリ名（例: `7-4-1`） |
-| `inflow_name` | 流入パターン名。`layout/<layout_name>/link_input_tags/<inflow_name>.csv` を使う（例: `balanced_800`） |
+| `layout_name` | レイアウトのディレクトリ名（例: `7-4-1`）。`layout/` 以下から名前で探すので，グループのディレクトリは書かない |
+| `inflow_name` | 流入パターン名。`layout/<グループ>/<layout_name>/link_input_tags/<inflow_name>.csv` を使う（例: `balanced_800`） |
 | `simulation_time` | 1 回のシミュレーションの長さ [s] |
 | `time_step` | 制御の時間刻み [s]。1 ステップごとに現示を決めて Vissim を進める |
 | `num_red_steps` | 現示を切り替えるときに挟む全赤のステップ数 |
@@ -145,7 +145,7 @@ uv run main.py
 - **同じ設定で実行すると，前回の続きから学習を再開します**（モデル・オプティマイザ・エピソード数を読み込む）。最初から学習し直したいときは，対応する `config_<N>` を消すか，設定を変えてください。
 - `stop.episode` は**これまでの累計**のエピソード数です。保存済みのエピソード数がこれを超えていると `ValueError` で止まります。続けて学習するときは `stop.episode` を増やします。
 - フォルダを選ぶときの照合には `layout_name` と `inflow_name` を使いません。そのため，**別のレイアウトでも交差点の形が同じなら同じモデルを使い回します**。
-- 探索率 ε は交差点ごとに `layout/<layout_name>/epsilons.csv` で指定します（1 行目が交差点 1）。エピソードごとに 1 行ずつずらして割り当てるので，各交差点がいろいろな ε で学習します。
+- 探索率 ε は交差点ごとに `layout/<グループ>/<layout_name>/epsilons.csv` で指定します（1 行目が交差点 1）。エピソードごとに 1 行ずつずらして割り当てるので，各交差点がいろいろな ε で学習します。
 - 学習中は評価指標（`data/performance_metrics`）を保存しません。
 
 ### テスト（`simulation_type: test`）
@@ -190,57 +190,14 @@ data/drl/simulator_<N>/
 
 ## レイアウト（道路網）
 
-### 命名規則
+道路網は `layout/<グループ>/<layout_name>/` に置き，`config.yaml` には `layout_name`（例: `9-4-1-c-3-sb`）だけを書きます。命名規則・各レイアウトの中身（交差点数・右左折率・右折分岐・流入パターン・使える制御手法）・ファイルの役割は [layout/README.md](layout/README.md) にまとめています。
 
-```
-<交差点数>-<1 交差点あたりの道路数>-<道路 type>[-c-<右左折率 ID>][-sb | -nb]
-```
-
-| 部分 | 意味 |
-| --- | --- |
-| 交差点数 | 道路網に含まれる交差点の数（1, 4, 7, 9, 16, 20） |
-| 道路数 | 3: 三差路，4: 十字路，5: 五差路 |
-| 道路 type | `roads.csv` の `type`（下の表） |
-| `c-<ID>` | 全交差点で使う右左折率のテンプレート ID（[turn_ratio_4.csv](config/meta/turn_ratio/turn_ratio_4.csv)。1: 均等，2: 左折が多い，3: 直進が多い，4: 右折が多い，…） |
-| `-sb` | short branch。右折分岐を短くした版（分岐長 30 m。通常は 50 m） |
-| `-nb` | no branch。右折分岐がない版 |
-
-道路 type は車線の構成と進路の割り当てを表します（SCOOT では十字路のみに対応）。
-
-| type | 分岐前 | 分岐後 | 進路 |
+| グループ | レイアウト | mpc / scoot / max_pressure | drl |
 | --- | --- | --- | --- |
-| 1 | 1 車線 | 2 車線 | 左車線: 左折・直進，右車線: 右折 |
-| 2 | 2 車線 | 3 車線 | 左車線: 左折・直進，中央車線: 直進，右車線: 右折 |
-| 3 | 分岐なし | - | - |
-
-### すぐに使えるレイアウト
-
-今のコードは流入パターンを `link_input_tags/` フォルダから読むため，このフォルダがあるレイアウトだけが動きます。DRL ではさらに `epsilons.csv` が必要です。
-
-| レイアウト | mpc / scoot | drl | 流入パターン |
-| --- | --- | --- | --- |
-| `1-4-1` | ○ | × | `balanced_500`〜`balanced_800` |
-| `7-4-1`, `7-4-1-sb`, `7-4-1-nb` | ○ | ○ | `balanced_500`〜`balanced_800`, `main-minor`, `unbalanced`（`-nb` は `balanced_400` もある） |
-| `9-4-1-c-1`〜`9-4-1-c-7`（`-sb` 付きも） | ○ | ○ | `balanced_500`〜`balanced_800`, `main-minor`, `unbalanced_1`〜`unbalanced_5` |
-
-`1-4-2`, `4-4-*`, `9-3-1`, `9-4-1`, `9-4-2`, `9-5-1`, `16-4-*`, `20-4-*` は旧形式（`link_input_tags.csv` が 1 ファイルだけ）なので，そのまま指定すると `FileNotFoundError` になります。使うときは `link_input_tags/<流入名>.csv` の形に直してください。
-
-### レイアウトのファイル
-
-`layout/<layout_name>/` に次のファイルを置きます。
-
-| ファイル | 内容 |
-| --- | --- |
-| `network.inpx`, `network.layx` | Vissim のネットワークとレイアウト。Vissim で編集し，手で書き換えない |
-| `roads.csv` | 道路（`id`, `max_speed`, `type`） |
-| `road_link_tags.csv` | 道路と Vissim のリンクの対応（`road_id`, `link_id`, `type`: `main` / `right` など） |
-| `intersections.csv` | 交差点（`id`, `num_roads` など） |
-| `intersection_road_tags.csv` | 交差点と道路の対応（`type`: `input` / `output`，`order_id`: 交差点内での道路の順番） |
-| `intersection_turn_ratio_tags.csv` | 交差点の流入道路ごとの右左折率テンプレート ID |
-| `link_input_tags/<流入名>.csv` | 流入リンクごとの交通量（`link_id`, `input_volume` [veh/h]） |
-| `epsilons.csv` | DRL の交差点ごとの探索率 ε（DRL のみ必要） |
-
-交差点の形ごとの現示の定義は [config/meta/phases/](config/meta/phases/) に，右左折率のテンプレートは [config/meta/turn_ratio/](config/meta/turn_ratio/) にあります。
+| `1-intersection/` | `1-4-1` | ○ | × |
+| `7-intersections/` | `7-4-1`, `7-4-1-sb`, `7-4-1-nb` | ○ | ○ |
+| `9-intersections/` | `9-4-1-c-1`〜`9-4-1-c-7`（`-sb` 付きも） | ○ | ○ |
+| `legacy/` | 旧形式（`1-4-2`, `4-4-*`, `9-3-1`, `9-4-1`, `9-4-2`, `9-5-1`, `16-4-*`, `20-4-*`）。今のコードでは読めない | × | × |
 
 ## 結果の集計・可視化
 
@@ -275,7 +232,7 @@ uv run misc/analysis/performance_metric_box_plots/single/plot.py
 | `objects/` | シミュレーションの要素（交差点・道路・リンク・信号など）と制御器（DRL エージェント，MPC，SCOOT） |
 | `objects/neural_networks/apex/` | DRL の Q ネットワーク |
 | `objects/buffers/` | Ape-X のリプレイバッファ |
-| `layout/` | 道路網ごとの Vissim ファイルと CSV |
+| `layout/` | 道路網ごとの Vissim ファイルと CSV（[layout/README.md](layout/README.md)） |
 | `misc/analysis/` | 結果の集計・可視化スクリプト |
 | `data/` | 実験結果・学習データ |
 | `results/plots/` | 出力図 |

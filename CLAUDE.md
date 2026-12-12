@@ -37,7 +37,7 @@ uv run main.py
 設定はすべて [config/config.yaml](config/config.yaml) で行う。主な項目:
 
 - `simulator.control_method`: `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure`
-- `simulator.layout_name`: `layout/` 以下のディレクトリ名（例: `9-4-1`）
+- `simulator.layout_name`: レイアウトのディレクトリ名（例: `9-4-1-c-3`）。`layout/` 以下から名前で探すので，グループのディレクトリは書かない
 - `simulator.inflow_name`: 流入パターン名（例: `balanced_800`）
 - `simulator.max_workers`: 並列実行数
 - `drl.simulation_type`: `train` / `test`
@@ -73,7 +73,7 @@ uv run pytest --update-snapshots          # 特性テストの期待値（tests/
 | `libs/` | 共通基盤（`Common`, `Object`, `Container`, `Executor`, `SharedResources` など） |
 | `objects/` | シミュレーション要素（交差点・道路・リンク・信号）と制御器（DRL エージェント，MPC，SCOOT，Max-Pressure） |
 | `objects/neural_networks/` | DRL のネットワーク定義（`apex/`） |
-| `layout/<name>/` | 道路網ごとの Vissim ファイル（`network.inpx` 等）と CSV（`roads.csv`, `intersections.csv` など） |
+| `layout/<グループ>/<name>/` | 道路網ごと。Vissim のファイルは `vissim/`，その上に CSV（`roads.csv` など）。構成と一覧は [layout/README.md](layout/README.md) |
 | `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
 | `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト） |
 | `results/plots/` | 出力図 |
@@ -211,6 +211,7 @@ docs: CLAUDE.mdを追加
 
 - Vissim の COM 呼び出しは重いので，ループ内での不要な呼び出しを避ける。
 - `layout/` 内の `.inpx` / `.layx` は Vissim で編集するファイル。手で書き換えない。
+- レイアウトを追加・変更したら [layout/README.md](layout/README.md) の一覧も直す。レイアウト名は `layout/` 全体で重ならないようにする。
 - `data/` 以下の大量の結果ファイルは読み込まない・変更しない。
 - `.venv/` は触らない（中身は `uv sync` で作り直す）。
 
