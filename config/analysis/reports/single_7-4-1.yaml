@@ -1,0 +1,68 @@
+# 7-4-1 系（7 交差点・右左折率が交差点ごとに違う）で，SCOOT（前の実装）と DRL の 3 手法を交差点ごとに比べる。
+# misc/analysis の performance_metric_box_plots/single，performance_metric_bar_plots，num_best_plots/single と
+# performance_metric_stats/single を置き換える。
+name: single_7-4-1
+
+method_definitions:
+  # 前の SCOOT（scoot_legacy）の最終版の結果。今は scoot/ にあり，docs/scoot-rerun-plan.md で scoot_legacy/ に移す。
+  # 移した後もこの条件で読める
+  scoot_legacy:
+    label: SCOOT
+    where:
+      control_method: {in: [scoot, scoot_legacy]}
+      cfg.stages: {exists: false}
+      cfg.limits.cycle.min: 20
+      cfg.initial.split: [10, 5, 10, 5]
+  drl_macro: {label: Macro-State DRL}
+  drl_4phase: {label: 4-Phase DRL}
+  drl_proposed: {label: Proposed DRL}
+
+labels:
+  metrics:
+    delay_avg: {label: Average Delay Time, short: Delay Time}
+    delay_max: {label: Maximum Delay Time}
+    speed_avg: {label: Average Vehicle Speed, short: Vehicle Speed}
+    reward: {label: Total Reward}
+  inflows:
+    balanced_500: 'Balanced: 500 veh/h'
+    balanced_600: 'Balanced: 600 veh/h'
+    balanced_700: 'Balanced: 700 veh/h'
+    balanced_800: 'Balanced: 800 veh/h'
+    main-minor: 'Main-Minor: NS 900 veh/h, EW 500 veh/h'
+    unbalanced: 'Unbalanced: NE 900 veh/h, SW 500 veh/h'
+
+defaults:
+  layouts: [7-4-1, 7-4-1-sb]
+  methods: [scoot_legacy, drl_macro, drl_4phase, drl_proposed]
+  metrics: [queue_avg, queue_max, delay_avg, delay_max, speed_avg, phase_changes, reward]
+  where:
+    sim.seed: 1
+    sim.simulation_time: 500
+    sim.time_step: 2
+    sim.num_red_steps: 1
+  where_for:
+    drl:
+      cfg.reward.waiting_vehicles.bonus.movement: 0.1
+      cfg.state.road.inflow: true       # 道路の流入量を状態に入れた版（入れていない古い結果を除く）
+  delay_type: 1
+  scale: intersection
+  formats: [png]
+
+figures:
+  - plot: a_box
+    point_groups:
+      title: Branch Length
+      groups:
+        50 m: [7-4-1]
+        30 m: [7-4-1-sb]
+      colors: ['#4878D0', '#D65F5F']
+  - plot: a_bar
+    xticklabels: [1-1-1, 3-1-1, 1-3-1, 1-1-3, 1-3-3, 3-1-3, 3-3-1]
+    xlabel: Turning Rate Patterns (Left-Straight-Right)
+  - plot: a_num_best
+    metrics: [queue_avg, delay_avg, speed_avg]
+
+tables:
+  - table: stats
+    baseline: scoot_legacy
+    formats: [csv, tex]

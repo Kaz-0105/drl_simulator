@@ -40,3 +40,19 @@ def loadScenarioValues(selected: pd.DataFrame, metric_names: list, params: dict 
     if 'method' in selected and isinstance(selected['method'].dtype, pd.CategoricalDtype):
         values['method'] = pd.Categorical(values['method'], dtype=selected['method'].dtype)
     return values
+
+
+def findLayoutDir(layout: str, layout_root: Path = None) -> Path:
+    """layout/<グループ>/<layout>/ を名前で探す。"""
+    from analysis import ROOT_DIR
+    layout_root = Path(layout_root or ROOT_DIR / 'layout')
+    found = [p for p in layout_root.glob(f"*/{layout}") if p.is_dir()]
+    if not found:
+        raise FileNotFoundError(f"レイアウト '{layout}' が {layout_root} にありません")
+    return found[0]
+
+
+def readIntersectionNames(layout: str, layout_root: Path = None) -> dict:
+    """{交差点番号: 名前}（layout/<グループ>/<layout>/intersections.csv の name）。"""
+    intersections = pd.read_csv(findLayoutDir(layout, layout_root) / 'intersections.csv', encoding='utf-8-sig')
+    return dict(zip(intersections['id'].astype(int), intersections['name'].astype(str)))

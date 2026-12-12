@@ -8,6 +8,7 @@
     キー: {in: [...]}   値がどれかに等しい
     キー: {exists: true / false}   キーがある（値が欠損でない）／ない
 """
+import dataclasses
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -45,6 +46,43 @@ def loadMethods(path: Path = DEFAULT_METHODS_PATH) -> dict:
         )
         for order, (name, definition) in enumerate(definitions.items())
     }
+
+
+def mergeMethods(base: dict, definitions: dict) -> dict:
+    """base（{名前: Method}）に，レポートで書いた手法の定義を重ねる。
+
+    既にある手法は書いたフィールド（label / color / where）だけを置き換える。
+    新しい手法は where が必要で，既存の手法の後ろに並ぶ。
+    """
+    merged = dict(base)
+    next_order = max((m.order for m in base.values()), default=-1) + 1
+    for name, definition in (definitions or {}).items():
+        definition = definition or {}
+        unknown = set(definition) - {'label', 'color', 'where'}
+        if unknown:
+            raise ValueError(f"手法 '{name}' の定義に知らない項目があります: {sorted(unknown)}")
+        if name in merged:
+            merged[name] = dataclasses.replace(merged[name], **definition)
+            continue
+        if 'where' not in definition:
+            raise ValueError(f"新しい手法 '{name}' には where が必要です")
+        merged[name] = Method(
+            name=name,
+            label=definition.get('label', name),
+            where=definition['where'],
+            color=definition.get('color'),
+            order=next_order,
+        )
+        next_order += 1
+    return merged
+
+
+def orderMethods(methods: dict, names: list) -> list:
+    """names の順に手法を選び，その順を order にして返す（図の並び順になる）。"""
+    unknown = [name for name in names if name not in methods]
+    if unknown:
+        raise KeyError(f"手法 {unknown} は定義されていません（{', '.join(methods)}）")
+    return [dataclasses.replace(methods[name], order=order) for order, name in enumerate(names)]
 
 
 def _toComparable(value):
@@ -89,10 +127,12 @@ def matchWhere(catalog: pd.DataFrame, where: dict) -> pd.Series:
     return mask
 
 
-def selectMethods(catalog: pd.DataFrame, methods: list, where: dict = None):
+def selectMethods(catalog: pd.DataFrame, methods: list, where: dict = None, where_for: dict = None):
     """手法ごとに行を選び，`method` 列（並び順付きのカテゴリ）を付けて返す。
 
-    where は全手法に共通で掛ける条件（レイアウト・流入・学習率など）。
+    where は全手法に共通で掛ける条件（レイアウト・流入・シードなど）。
+    where_for は {control_method: 条件} で，その control_method の行にだけ掛ける条件
+    （DRL の報酬のように，他の手法の設定にはないキー）。
 
     Returns:
         (selected, record)
@@ -101,6 +141,11 @@ def selectMethods(catalog: pd.DataFrame, methods: list, where: dict = None):
     """
     methods = sorted(methods, key=lambda m: m.order)
     common_mask = matchWhere(catalog, where) if where else pd.Series(True, index=catalog.index)
+    for control_method, condition in (where_for or {}).items():
+        is_target = catalog['control_method'] == control_method if 'control_method' in catalog else False
+        if not is_target.any():
+            continue
+        common_mask &= ~is_target | matchWhere(catalog[is_target], condition).reindex(catalog.index, fill_value=False)
     frames = []
     for method in methods:
         rows = catalog[common_mask & matchWhere(catalog, method.where)].copy()

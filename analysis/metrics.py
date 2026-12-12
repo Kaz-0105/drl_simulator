@@ -48,19 +48,29 @@ class Metric:
     unit: str
     better: str                                       # 'lower' / 'higher'
     summarize: Callable[[pd.DataFrame, dict], float]  # 交差点 1 つ分の時系列 → 要約値
+    short: str = None                                 # 凡例などに使う短い名前（なければ label）
+
+    @property
+    def shortLabel(self) -> str:
+        return self.short or self.label
+
+    @property
+    def axisLabel(self) -> str:
+        """軸の名前（単位付き）。"""
+        return f"{self.label} [{self.unit}]" if self.unit else self.label
 
 
 METRICS = {
     metric.name: metric
     for metric in [
-        Metric('queue_avg', 'Average Queue Length', 'm', 'lower', _mean('queue_avg')),
-        Metric('queue_max', 'Maximum Queue Length', 'm', 'lower', _mean('queue_max')),
-        Metric('delay_avg', 'Average Delay', 's', 'lower', _delayAvg),
-        Metric('delay_max', 'Maximum Delay', 's', 'lower', _mean('delay_max')),
-        Metric('speed_avg', 'Average Speed', 'km/h', 'higher', _mean('speed_avg')),
-        Metric('phase_changes', 'Number of Phase Changes', '', 'lower', _phaseChanges),
-        Metric('reward', 'Cumulative Reward', '', 'higher', _reward),
-        Metric('spillback_events', 'Spillback Duration', 's', 'lower', _spillbackEvents),
+        Metric('queue_avg', 'Average Queue Length', 'm', 'lower', _mean('queue_avg'), 'Queue Length'),
+        Metric('queue_max', 'Maximum Queue Length', 'm', 'lower', _mean('queue_max'), 'Max. Queue Length'),
+        Metric('delay_avg', 'Average Delay', 's', 'lower', _delayAvg, 'Delay'),
+        Metric('delay_max', 'Maximum Delay', 's', 'lower', _mean('delay_max'), 'Max. Delay'),
+        Metric('speed_avg', 'Average Speed', 'km/h', 'higher', _mean('speed_avg'), 'Speed'),
+        Metric('phase_changes', 'Number of Phase Changes', '', 'lower', _phaseChanges, 'Phase Changes'),
+        Metric('reward', 'Cumulative Reward', '', 'higher', _reward, 'Reward'),
+        Metric('spillback_events', 'Spillback Duration', 's', 'lower', _spillbackEvents, 'Spillback'),
     ]
 }
 

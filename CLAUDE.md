@@ -75,7 +75,7 @@ uv run pytest --update-snapshots          # 特性テストの期待値（tests/
 | `objects/neural_networks/` | DRL のネットワーク定義（`apex/`） |
 | `layout/<グループ>/<name>/` | 道路網ごと。Vissim のファイルは `vissim/`，その上に CSV（`roads.csv` など）。構成と一覧は [layout/README.md](layout/README.md) |
 | `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
-| `analysis/` | 結果の集計・可視化の新しい仕組み（作成中。設計と移行の段階は [docs/analysis-plan.md](docs/analysis-plan.md)）。手法の定義は `config/analysis/methods.yaml` |
+| `analysis/` | 結果の集計・可視化の新しい仕組み（作成中。設計と移行の段階は [docs/analysis-plan.md](docs/analysis-plan.md)）。手法の定義は `config/analysis/methods.yaml`，図・表の組み合わせはレポート `config/analysis/reports/*.yaml`。`uv run python -m analysis run <レポート>` で作り，`data/analysis/reports/<レポート>/` に出す |
 | `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト。`analysis/` への移行が終わるまで残す） |
 | `results/plots/` | 出力図 |
 | `tests/` | pytest のテスト（`unit/`, `integration/`, `vissim/`，スタブは `fakes/`，小さな入力データは `fixtures/`） |

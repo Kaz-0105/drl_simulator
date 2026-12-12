@@ -177,3 +177,39 @@ def test_multiple_intersection_network_values_match(catalog, data_dir):
 
     assert not old.empty
     assertFramesClose(old, network, ['method', 'layout', 'inflow'], ['count'] + metric_names)
+
+
+# --- 段階 2: レポート（config/analysis/reports/）が今の図と同じ結果を選ぶか ---
+
+NUM_BEST_DIR = ROOT_DIR / 'misc' / 'analysis' / 'num_best_plots'
+
+
+def loadLegacyNumBest(kind: str, data_dir: Path):
+    path = NUM_BEST_DIR / kind / 'plot.py'
+    spec = importlib.util.spec_from_file_location(f"legacy_num_best_{kind}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.root_dir_path = data_dir.parent
+    with open(NUM_BEST_DIR / kind / 'config.yaml', 'r', encoding='utf-8') as f:
+        config = yaml.safe_load(f)
+    return module, config
+
+
+@pytest.mark.parametrize('kind, report_name', [('single', 'single_7-4-1'), ('multiple', 'multiple_9-4-1')])
+def test_report_num_best_matches_legacy_plot(catalog, data_dir, kind, report_name):
+    """num_best_plots の 1 位の回数と，レポートの a_num_best の値が同じになる（手法の選び方まで含めて確かめる）。"""
+    from analysis.registry import getPlot
+    from analysis.report import loadReport
+    from analysis.runner import loadInputs
+
+    module, config = loadLegacyNumBest(kind, data_dir)
+    legacy = module.getPerformanceMetricStatDf(module.getPerformanceMetricDf(config), config)
+    legacy = legacy.rename(columns={'performance_metric': 'metric'})
+
+    spec = next(item for item in loadReport(report_name).items if item.type == 'a_num_best')
+    inputs, _ = loadInputs(catalog, [spec], log=lambda *args: None)
+    new = getPlot('a_num_best').prepare(inputs[spec.id], spec)
+    new['method'] = new['method'].astype(str).map(spec.methodLabel)
+
+    assert not legacy.empty
+    assertFramesClose(legacy, new, ['metric', 'method'], ['num_best'])
