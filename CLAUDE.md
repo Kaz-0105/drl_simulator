@@ -17,7 +17,7 @@ PTV Vissim（COM API 経由）を用いた信号機制御シミュレーター�
 
 - OS: Windows（Vissim と `win32com` が必須。Linux/Mac では動かない）
 - Python: 3.11（`.python-version`）。パッケージ管理は uv（`pyproject.toml` / `uv.lock`，仮想環境は `.venv/`）
-- Vissim のバージョン: <!-- TODO -->
+- Vissim のバージョン: PTV Vissim 2021（2021.00-13）。COM の ProgID は `VISSIM.Vissim-64.2100`
 - GPU: あれば CUDA を使用（`torch.cuda.is_available()` で自動判定）。torch は CUDA 11.8 版を PyTorch の index から取得
 
 ```bash
@@ -58,7 +58,20 @@ uv run main.py
 
 ### レイアウト名の命名規則
 
-<!-- TODO: `9-4-1-c-3-sb` などの各要素の意味（交差点数-道路数-?-...，`sb`/`nb` の意味）を記載 -->
+```
+<交差点数>-<1 交差点あたりの道路数>-<道路 type>[-c-<右左折率 ID>][-sb | -nb]
+```
+
+| 部分 | 意味 |
+| --- | --- |
+| 交差点数 | 道路網に含まれる交差点の数 |
+| 道路数 | 3: 三差路，4: 十字路，5: 五差路 |
+| 道路 type | `roads.csv` の `type`。1: 分岐前 1 車線・分岐後 2 車線，2: 分岐前 2 車線・分岐後 3 車線，3: 分岐なし |
+| `c-<ID>` | 全交差点で使う右左折率テンプレートの ID（`config/meta/turn_ratio/turn_ratio_<道路数>.csv` の `id`） |
+| `-sb` | short branch。右折分岐を短くした版（30 m。通常は 50 m） |
+| `-nb` | no branch。右折分岐がない版 |
+
+例: `9-4-1-c-3-sb` は，9 交差点・十字路・type 1 の道路で，右左折率テンプレート 3（直進が多い），右折分岐が短い版。
 
 ## コード規約
 
