@@ -331,6 +331,9 @@ class SignalGroup(Object):
         self.record_list = []
         self.record_df = None
 
+        # the last signal color requested by the controller (before inserting a red step)
+        self.last_requested_signal_color = None
+
         # set future_signal_colors
         simulatior_info = self.config.get('simulator_info')
         if simulatior_info['control_method'] in ['drl', 'bc']:
@@ -386,15 +389,15 @@ class SignalGroup(Object):
         # get previous signal color
         if self.future_signal_colors:
             previous_signal_color = self.future_signal_colors[-1]
-        elif len(self.record_list) > 0:
-            if self.record_list[-1]['value'] == 'R':
-                previous_signal_color = SignalGroup.RED
-            elif self.record_list[-1]['value'] == 'G':
-                previous_signal_color = SignalGroup.GREEN
-            else:
-                raise NotImplementedError(f"Not supported signal color string: {self.record_list[-1]['value']}")
         else:
-            previous_signal_color = None
+            # use the requested color, not the color set to Vissim:
+            # if the red step inserted before green were used, green would be replaced with red again and again
+            # (e.g. SCOOT requests one step at a time)
+            previous_signal_color = self.last_requested_signal_color
+
+        # remember the last requested color (sig_color_list is changed below)
+        if len(sig_color_list) > 0:
+            self.last_requested_signal_color = sig_color_list[-1]
 
         for step, signal_color in enumerate(copy.deepcopy(sig_color_list)):
             # if no records, no need to change signal color
