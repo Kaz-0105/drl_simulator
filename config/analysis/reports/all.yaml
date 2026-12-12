@@ -1,0 +1,8 @@
+# 登録されているすべての図・表を既定の設定で作る（新しい結果が入ったときの確認用）
+#   uv run python -m analysis run all --dry-run   # まず使う結果を確かめる
+name: all
+defaults:
+  metrics: [queue_avg, delay_avg, speed_avg]
+  formats: [png]
+figures: all
+tables: all
