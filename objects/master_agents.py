@@ -365,8 +365,13 @@ class MasterAgent(Object):
         return
     
     def _connectObjects(self):
-        # set intersections
+        # set intersections (the intersections with the same numbers of lanes as this master agent)
         self.intersections = Intersections(self)
+        num_lanes_tuple = tuple(self.num_lanes_map[road_id] for road_id in range(1, self.num_roads + 1))
+        for intersection in self.network.intersections.getAll():
+            if intersection.get('num_lanes_tuple') == num_lanes_tuple:
+                self.intersections.add(intersection)
+                intersection.master_agent = self
 
         # set local_agents (LocalAgents._connectObjects())
         self.local_agents = LocalAgents(self)

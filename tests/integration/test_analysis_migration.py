@@ -56,16 +56,8 @@ def loadLegacyModule(kind: str, data_dir: Path):
 
 
 def loadLegacyConfig(kind: str) -> dict:
-    """今のスクリプトの config.yaml を読む。
-
-    保存された DRL の設定には，あとから reward.waiting_vehicles.bonus.spillback（0.0）が増えている。
-    今のスクリプトは設定の完全一致で判定するので，このキーがない config.yaml のままでは DRL の結果を
-    1 件も読めない。比べるために，このキーを足してから使う。
-    """
     with open(STATS_DIR / kind / 'config.yaml', 'r', encoding='utf-8') as f:
-        config = yaml.safe_load(f)
-    config['drl']['reward']['waiting_vehicles']['bonus'].setdefault('spillback', 0.0)
-    return config
+        return yaml.safe_load(f)
 
 
 def translateConfig(config: dict):

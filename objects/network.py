@@ -1,15 +1,5 @@
 from libs.common import Common
-from objects.roads import Roads
-from objects.intersections import Intersections
-from objects.links import Links
-from objects.vehicle_inputs import VehicleInputs
-from objects.vehicle_routing_decisions import VehicleRoutingDecisions
-from objects.signal_heads import SignalHeads
-from objects.signal_controllers import SignalControllers
-from objects.queue_counters import QueueCounters
-from objects.travel_time_measurements import TravelTimeMeasurements
-from objects.delay_measurements import DelayMeasurements
-from objects.data_collections import DataCollectionPoints, DataCollectionMeasurements
+from objects.network_builder import NetworkBuilder
 from objects.master_agents import MasterAgents
 from objects.local_agents import LocalAgents
 from objects.mpc_controllers import MpcControllers
@@ -69,20 +59,14 @@ class Network(Common):
 
         return
     
+    def buildTopology(self):
+        # make road network objects and connect them (network.roads, network.links, ...)
+        NetworkBuilder(self).build()
+        return
+
     def _initVissimObjects(self):
         # make and set vissim objects
-        self.roads = Roads(self)
-        self.intersections = Intersections(self)
-        self.links = Links(self)
-        self.vehicle_inputs = VehicleInputs(self)
-        self.vehicle_routing_decisions = VehicleRoutingDecisions(self)
-        self.signal_heads = SignalHeads(self)
-        self.signal_controllers = SignalControllers(self)
-        self.queue_counters = QueueCounters(self)
-        self.travel_time_measurements = TravelTimeMeasurements(self)
-        self.delay_measurements = DelayMeasurements(self)
-        self.data_collection_points = DataCollectionPoints(self)
-        self.data_collection_measurements = DataCollectionMeasurements(self)
+        self.buildTopology()
 
         if self.control_method == 'drl':
             # set master_agents and local_agents objects

@@ -2,45 +2,14 @@ from libs.container import Container
 from libs.object import Object
 
 class SignalHeads(Container):
+    """信号ヘッドの集まり。Network の台帳（network.signal_heads）と，信号群に属する信号ヘッドの集まりに使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。
+    """
     def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self.com = self.network.com.SignalHeads
-            
-            self._initElements(upper_object)
-
-        elif upper_object.__class__.__name__ == 'VehicleRoute':
-            self.vehicle_route = upper_object
-        
-        elif upper_object.__class__.__name__ == 'SignalGroup':
-            self.signal_group = upper_object
-            self.network = self.signal_group.network
-
-            self.com = self.signal_group.com.SigHeads
-
-            self._initElements(upper_object)
-        
-        else:
-            raise NotImplementedError(f"Not supported upper_object class: {upper_object.__class__.__name__}")
-        
-        return
-    
-    def _initElements(self, upper_object):
-        if upper_object.__class__.__name__ == 'Network':
-            for signal_head_com in self.com.GetAll():
-                self.add(SignalHead(signal_head_com, self))
-        
-        elif upper_object.__class__.__name__ == 'SignalGroup':
-            for signal_head_com in self.com.GetAll():
-                self.add(self.network.signal_heads[int(signal_head_com.AttValue('No'))])
-        
-        else:
-            raise NotImplementedError(f"Not supported upper_object class for element initialization: {upper_object.__class__.__name__}")
-
         return
 
 class SignalHead(Object):
@@ -53,7 +22,7 @@ class SignalHead(Object):
         self.com = com
 
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
     
     def _initProps(self):
@@ -61,17 +30,9 @@ class SignalHead(Object):
         self.route_id = None
         return
     
-    def _connectObjects(self):
-        # set connector
-        self.connector = self.network.links[int(self.com.Lane.Link.AttValue('No'))]
-        self.connector.signal_head = self
-
-        # set lane
-        self.lane = self.connector.lanes[int(self.com.Lane.AttValue('Index'))]
-        self.lane.signal_head = self
-
-        # set vehicle_route
-        self.vehicle_route = self.connector.vehicle_route
-        self.vehicle_route.signal_head = self
-        self.route_id = self.vehicle_route.get('route_id')
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder._connectSignalHeads() が埋める）
+        self.connector = None
+        self.lane = None
+        self.vehicle_route = None
         return

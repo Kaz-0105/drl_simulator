@@ -177,7 +177,7 @@ def make_pair(counts_1=None, counts_2=None):
     intersection_1 = make_intersection(1, counts_1)
     intersection_2 = make_intersection(2, counts_2)
 
-    # Links._connectObjects（objects/road_connections.py の connect_roads）が記録するつながり
+    # NetworkBuilder._connectLinks（objects/road_connections.py の connect_roads）が記録するつながり
     intersection_2.input_roads[4].upstream_road = StubObject(id=50, input_intersection=intersection_1)
     return intersection_1, intersection_2
 

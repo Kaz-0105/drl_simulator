@@ -12,25 +12,15 @@ from objects.travel_time_measurements import TravelTimeMeasurements
 
 
 class Roads(Container): 
-    def __init__(self, upper_object, type=None):
+    """道路の集まり。Network の台帳（network.roads）と，交差点の流入・流出道路（intersection.input_roads など）に使う。
+
+    要素の作成と紐づけは NetworkBuilder が行う。
+    """
+    def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self._initElements(upper_object)
-
-        elif upper_object.__class__.__name__ == 'Intersection':
-            self.intersection = upper_object
-            self.network = self.intersection.network
-            self.type = type
-            self._initElements(upper_object)
-        
-        else:
-            raise NotImplementedError(f"Not supported upper_object: {upper_object.__class__.__name__}")
-        
         return
     
     @property
@@ -41,58 +31,6 @@ class Roads(Container):
                 max_length = road.get('length')
         
         return max_length
-    
-    def _initElements(self, upper_object):
-        if upper_object.__class__.__name__ == 'Network':
-            roads_df = self.config.get('roads_df')
-            for _, road_row in roads_df.iterrows():
-                self.add(Road(road_row, self))
-
-        elif upper_object.__class__.__name__ == 'Intersection':
-            # get intersection_road_tags_df
-            tags_df = self.config.get('intersection_road_tags_df')
-            target_tags_df = tags_df[
-                (tags_df['intersection_id'] == self.intersection.get('id')) & 
-                (tags_df['type'] == self.type)
-            ]
-
-            # connect intersection and roads
-            roads = self.intersection.network.roads
-            for _, tag_row in target_tags_df.iterrows():
-                road = roads[tag_row['road_id']]
-                self.add(road, tag_row['order_id'])
-
-                if self.type == 'input':
-                    road.output_intersection = self.intersection
-                elif self.type == 'output':
-                    road.input_intersection = self.intersection
-                else:
-                    raise NotImplementedError(f"Not supported road type: {self.type}")
-
-            # validation of the number of roads
-            if self.count() != self.intersection.get('num_roads'):
-                raise Exception(f"Intersection {self.intersection.get('id')} has {self.intersection.get('num_roads')} roads, but roads object has {self.count()} {self.type} roads.")
-            
-            # when type is output, return here
-            if self.type == 'output':
-                return
-            
-            # set turn_ratios for each road
-            tags_df = self.config.get('intersection_turn_ratio_tags_df')
-            target_tags_df = tags_df[tags_df['intersection_id'] == self.intersection.get('id')]
-            turn_ratio_df = self.config.get('turn_ratio_df_map')[self.count()]
-    
-            for _, tag_row in target_tags_df.iterrows():
-                road_order_id = tag_row['road_order_id']
-                turn_ratio_template_id = tag_row['turn_ratio_template_id']
-                turn_ratio_record = turn_ratio_df[turn_ratio_df['id'] == turn_ratio_template_id]
-                turn_ratios = {}
-                for order_id in range(1, self.count()):
-                    turn_ratios[order_id] = turn_ratio_record[f"ratio{order_id}"].to_numpy()[0]
-                
-                road = self[road_order_id]
-                road.turn_ratios = turn_ratios
-            return 
         
     def update(self):
         for road in self.getAll():
@@ -118,7 +56,7 @@ class Road(Object):
         self.network = roads.network
 
         self._initProps(road_row)
-        self._connectObjects()
+        self._initRelations()
         return
     
     @property
@@ -181,10 +119,10 @@ class Road(Object):
         self.max_speed = int(road_row['max_speed'])
         self.type = road_row['type']
 
-        # set turn_ratios (Roads._initElements())
+        # set turn_ratios (NetworkBuilder._connectIntersectionsAndRoads())
         self.turn_ratios = None
 
-        # set inflow_volume and length (Links._connectObjects())
+        # set inflow_volume and length (NetworkBuilder._connectLinks())
         self.inflow_volume = None
         self.length = None
     
@@ -198,8 +136,9 @@ class Road(Object):
         self.num_vehs_record_df = None
         return
     
-    def _connectObjects(self):
-        # set link (Link._connectObjects)
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder が埋める）
+        # set links (NetworkBuilder._connectLinks())
         self.links = Links(self)
         self.main_link = None
         self.right_link = None
@@ -207,30 +146,30 @@ class Road(Object):
         self.right_connector = None
         self.left_connector = None
 
-        # set intersection (Intersection._connectObjects)
+        # set intersection (NetworkBuilder._connectIntersectionsAndRoads())
         self.input_intersection = None
         self.output_intersection = None
 
-        # set upstream_road and downstream_road (Links._connectObjects(), objects/road_connections.py)
+        # set upstream_road and downstream_road (NetworkBuilder._connectLinks(), objects/road_connections.py)
         self.upstream_road = None
         self.downstream_road = None
         
-        # set queue_counters (QueueCounters._connectObjects)
+        # set queue_counters (NetworkBuilder._connectQueueCounters())
         self.queue_counters = QueueCounters(self)
 
-        # set delay_measurements (DelayMeasurements._connectObjects)
+        # set delay_measurements (NetworkBuilder._connectDelayMeasurements())
         self.delay_measurements = DelayMeasurements(self)
 
-        # set signal_groups (SignalGroups._connectObjects)
+        # set signal_groups (NetworkBuilder._connectSignalControllers())
         self.signal_groups = SignalGroups(self)
 
-        # set data_collection_points (DataCollectionPoints._connectObjects)
+        # set data_collection_points (NetworkBuilder._connectDataCollectionPoints())
         self.data_collection_points = DataCollectionPoints(self)
 
-        # set vehicle_routing_decision (VehicleRoutingDecision._connectObjects)
+        # set vehicle_routing_decision (NetworkBuilder._connectVehicleRoutingDecisions())
         self.vehicle_routing_decision = None
 
-        # set travel_time_measurements (TravelTimeMeasurement._connectObjects)
+        # set travel_time_measurements (NetworkBuilder._connectTravelTimeMeasurements())
         self.travel_time_measurements = TravelTimeMeasurements(self)
         return
 

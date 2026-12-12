@@ -2,17 +2,11 @@ from libs.container import Container
 from libs.object import Object
 
 class VehicleInputs(Container):
-    def __init__(self, network):
+    """車両の流入の台帳（network.vehicle_inputs）。要素の作成と紐づけは NetworkBuilder が行う。"""
+    def __init__(self, upper_object):
         super().__init__()
-        self.config = network.config
-        self.network = network
-        self.com = self.network.com.VehicleInputs
-
-        self._initElements()
-
-    def _initElements(self):
-        for vehicle_input_com in self.com.GetAll():
-            self.add(VehicleInput(vehicle_input_com, self))
+        self.config = upper_object.config
+        return
 
 
 class VehicleInput(Object):
@@ -24,12 +18,6 @@ class VehicleInput(Object):
 
         self.id = self.com.AttValue('No')
 
-        self.connectLink()
-    
-    def connectLink(self):
-        network = self.vehicle_inputs.network
-        links = network.links
-
-        link = links[int(self.com.AttValue('Link'))]
-        self.link = link
-        link.set('vehicle_input', self)
+        # set link (NetworkBuilder._connectVehicleInputs())
+        self.link = None
+        return

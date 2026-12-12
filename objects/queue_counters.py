@@ -3,27 +3,15 @@ from libs.object import Object
 import pandas as pd
 
 class QueueCounters(Container):
+    """キューカウンタの集まり。Network の台帳（network.queue_counters）と，道路に属するキューカウンタの集まりに使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。update は台帳（com を持つ）でだけ使う。
+    """
     def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self.com = self.network.com.QueueCounters
-            self._initElements()
-
-        elif upper_object.__class__.__name__ == 'Road':
-            self.road = upper_object
-        else:
-            raise NotImplementedError(f"Not supported upper_object class for QueueCounters: {upper_object.__class__.__name__}")
-        
-        return
-
-    def _initElements(self):
-        for queue_counter_com in self.com.GetAll():
-            self.add(QueueCounter(queue_counter_com, self))
         return
     
     def update(self):
@@ -62,7 +50,7 @@ class QueueCounter(Object):
 
         # set properties
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
 
     def _initProps(self):
@@ -74,14 +62,10 @@ class QueueCounter(Object):
         self.record_df = None
         return 
     
-    def _connectObjects(self):
-        # set link
-        self.link = self.network.links[self.com.Link.AttValue('No')]
-        self.link.queue_counter = self
-
-        # set road
-        self.road = self.link.road
-        self.road.queue_counters.add(self)
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder._connectQueueCounters() が埋める）
+        self.link = None
+        self.road = None
         return
 
     def update(self, value):

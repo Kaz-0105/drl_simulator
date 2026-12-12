@@ -319,7 +319,7 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 - `methods.py`: 絞り込みで正しい行が選ばれること，複数当てはまるときに警告が出ること。
 - `summaries.py`: 要約値・改善率・1 位の回数が手で計算した値と一致すること。
 - 移行のとき: 今のスクリプト（`performance_metric_stats/{single,multiple}`）の関数をその場で呼び，新しい集計と値が一致することを確かめる（[tests/integration/test_analysis_migration.py](../tests/integration/test_analysis_migration.py)）。実データを使うので `@pytest.mark.slow` にし，移行が終わったら消す。worktree からは `ANALYSIS_DATA_DIR` で本体の `data/` を指す。
-  - わかったこと: 保存された DRL の設定にはすべて後から `reward.waiting_vehicles.bonus.spillback: 0.0` が増えていて，分析用の `config.yaml` にはこのキーがないため，**今のスクリプトは DRL の結果を 1 件も読めていない**（完全一致で判定しているため）。テストではこのキーを足してから比べている。
+  - わかったこと: 保存された DRL の設定にはすべて後から `reward.waiting_vehicles.bonus.spillback: 0.0` が増えていて，分析用の `config.yaml` にはこのキーがないため，**今のスクリプトは DRL の結果を 1 件も読めていない**（完全一致で判定しているため）。→ 2026-12-12 に `misc/analysis/` の分析用 `config.yaml`（14 ファイル）へこのキーを足して直した。
   - 意図した違い: 今のスクリプトは値のない組（報酬のない SCOOT の `reward`）にも欠損だけの行を出すが，新しい集計は出さない。
 
 ## 進め方

@@ -4,39 +4,15 @@ from objects.links import Links
 from objects.roads import Roads
 
 class Intersections(Container):
+    """交差点の集まり。Network の台帳（network.intersections）と，MasterAgent が受け持つ交差点に使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。
+    """
     def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self._initElements(upper_object)
-        elif upper_object.__class__.__name__ == 'MasterAgent':
-            self.master_agent = upper_object
-            self.network = upper_object.network
-            self._initElements(upper_object)
-        else:
-            raise NotImplementedError(f"Not supported upper_object: {upper_object.__class__.__name__}")
-        
-        return
-
-    def _initElements(self, upper_object):
-        if upper_object.__class__.__name__ == 'Network':
-            intersections_df = self.config.get('intersections_df')
-            for _, intersection_row in intersections_df.iterrows():
-                self.add(Intersection(intersection_row, self))
-                
-        elif upper_object.__class__.__name__ == 'MasterAgent':
-            num_lanes_tuple = tuple((upper_object.get('num_lanes_map')[road_id] for road_id in range(1, upper_object.get('num_roads') + 1)))
-            for intersection in self.network.intersections.getAll():
-                if intersection.get('num_lanes_tuple') == num_lanes_tuple:
-                    self.add(intersection)
-                    intersection.master_agent = self.master_agent
-
-        else:
-            raise NotImplementedError(f"Not supported upper_object: {upper_object.__class__.__name__}")
         return
     
 class Intersection(Object):
@@ -49,7 +25,7 @@ class Intersection(Object):
         self.network = intersections.network
         
         self._initProps(intersection_row)
-        self._connectObjects()
+        self._initRelations()
         return
     
     def _initProps(self, intersection_row):
@@ -57,15 +33,16 @@ class Intersection(Object):
         self.num_roads = int(intersection_row['num_roads'])
         return
     
-    def _connectObjects(self):
-        # set roads
-        self.input_roads = Roads(self, 'input')
-        self.output_roads = Roads(self, 'output')
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder が埋める）
+        # set roads (NetworkBuilder._connectIntersectionsAndRoads())
+        self.input_roads = Roads(self)
+        self.output_roads = Roads(self)
 
-        # set connectors (Links._connectObjects())
+        # set connectors (NetworkBuilder._connectLinks())
         self.connectors = Links(self)
 
-        # set signal_controller (SignalController._connectObjects())
+        # set signal_controller (NetworkBuilder._connectSignalControllers())
         self.signal_controller = None
 
         # set controller

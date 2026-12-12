@@ -1,0 +1,3784 @@
+{
+  "elements": [
+    [
+      "Intersection 1",
+      {
+        "connectors": {
+          "Links": [
+            "10004: Link 10004",
+            "10005: Link 10005",
+            "10006: Link 10006",
+            "10007: Link 10007",
+            "10008: Link 10008",
+            "10009: Link 10009",
+            "10010: Link 10010",
+            "10011: Link 10011",
+            "10012: Link 10012",
+            "10013: Link 10013",
+            "10014: Link 10014",
+            "10015: Link 10015"
+          ]
+        },
+        "id": 1,
+        "input_roads": {
+          "Roads": [
+            "4: Road 1",
+            "2: Road 4",
+            "1: Road 5",
+            "3: Road 8"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 2",
+            "4: Road 3",
+            "3: Road 6",
+            "1: Road 7"
+          ]
+        },
+        "signal_controller": "SignalController 1"
+      }
+    ],
+    [
+      "Intersection 2",
+      {
+        "connectors": {
+          "Links": [
+            "10020: Link 10020",
+            "10021: Link 10021",
+            "10022: Link 10022",
+            "10023: Link 10023",
+            "10024: Link 10024",
+            "10025: Link 10025",
+            "10026: Link 10026",
+            "10027: Link 10027",
+            "10028: Link 10028",
+            "10029: Link 10029",
+            "10030: Link 10030",
+            "10031: Link 10031"
+          ]
+        },
+        "id": 2,
+        "input_roads": {
+          "Roads": [
+            "4: Road 9",
+            "2: Road 12",
+            "1: Road 13",
+            "3: Road 16"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 10",
+            "4: Road 11",
+            "3: Road 14",
+            "1: Road 15"
+          ]
+        },
+        "signal_controller": "SignalController 2"
+      }
+    ],
+    [
+      "Intersection 3",
+      {
+        "connectors": {
+          "Links": [
+            "10036: Link 10036",
+            "10037: Link 10037",
+            "10038: Link 10038",
+            "10039: Link 10039",
+            "10040: Link 10040",
+            "10041: Link 10041",
+            "10042: Link 10042",
+            "10043: Link 10043",
+            "10044: Link 10044",
+            "10045: Link 10045",
+            "10046: Link 10046",
+            "10047: Link 10047"
+          ]
+        },
+        "id": 3,
+        "input_roads": {
+          "Roads": [
+            "4: Road 17",
+            "2: Road 20",
+            "1: Road 21",
+            "3: Road 24"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 18",
+            "4: Road 19",
+            "3: Road 22",
+            "1: Road 23"
+          ]
+        },
+        "signal_controller": "SignalController 3"
+      }
+    ],
+    [
+      "Intersection 4",
+      {
+        "connectors": {
+          "Links": [
+            "10052: Link 10052",
+            "10053: Link 10053",
+            "10054: Link 10054",
+            "10055: Link 10055",
+            "10056: Link 10056",
+            "10057: Link 10057",
+            "10058: Link 10058",
+            "10059: Link 10059",
+            "10060: Link 10060",
+            "10061: Link 10061",
+            "10062: Link 10062",
+            "10063: Link 10063"
+          ]
+        },
+        "id": 4,
+        "input_roads": {
+          "Roads": [
+            "4: Road 25",
+            "2: Road 28",
+            "1: Road 29",
+            "3: Road 32"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 26",
+            "4: Road 27",
+            "3: Road 30",
+            "1: Road 31"
+          ]
+        },
+        "signal_controller": "SignalController 4"
+      }
+    ],
+    [
+      "Intersection 5",
+      {
+        "connectors": {
+          "Links": [
+            "10068: Link 10068",
+            "10069: Link 10069",
+            "10070: Link 10070",
+            "10071: Link 10071",
+            "10072: Link 10072",
+            "10073: Link 10073",
+            "10074: Link 10074",
+            "10075: Link 10075",
+            "10076: Link 10076",
+            "10077: Link 10077",
+            "10078: Link 10078",
+            "10079: Link 10079"
+          ]
+        },
+        "id": 5,
+        "input_roads": {
+          "Roads": [
+            "4: Road 33",
+            "2: Road 36",
+            "1: Road 37",
+            "3: Road 40"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 34",
+            "4: Road 35",
+            "3: Road 38",
+            "1: Road 39"
+          ]
+        },
+        "signal_controller": "SignalController 5"
+      }
+    ],
+    [
+      "Intersection 6",
+      {
+        "connectors": {
+          "Links": [
+            "10084: Link 10084",
+            "10085: Link 10085",
+            "10086: Link 10086",
+            "10087: Link 10087",
+            "10088: Link 10088",
+            "10089: Link 10089",
+            "10090: Link 10090",
+            "10091: Link 10091",
+            "10092: Link 10092",
+            "10093: Link 10093",
+            "10094: Link 10094",
+            "10095: Link 10095"
+          ]
+        },
+        "id": 6,
+        "input_roads": {
+          "Roads": [
+            "4: Road 41",
+            "2: Road 44",
+            "1: Road 45",
+            "3: Road 48"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 42",
+            "4: Road 43",
+            "3: Road 46",
+            "1: Road 47"
+          ]
+        },
+        "signal_controller": "SignalController 6"
+      }
+    ],
+    [
+      "Intersection 7",
+      {
+        "connectors": {
+          "Links": [
+            "10100: Link 10100",
+            "10101: Link 10101",
+            "10102: Link 10102",
+            "10103: Link 10103",
+            "10104: Link 10104",
+            "10105: Link 10105",
+            "10106: Link 10106",
+            "10107: Link 10107",
+            "10108: Link 10108",
+            "10109: Link 10109",
+            "10110: Link 10110",
+            "10111: Link 10111"
+          ]
+        },
+        "id": 7,
+        "input_roads": {
+          "Roads": [
+            "4: Road 49",
+            "2: Road 52",
+            "1: Road 53",
+            "3: Road 56"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 50",
+            "4: Road 51",
+            "3: Road 54",
+            "1: Road 55"
+          ]
+        },
+        "signal_controller": "SignalController 7"
+      }
+    ],
+    [
+      "SignalController 1",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "intersection": "Intersection 1",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalController 2",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "intersection": "Intersection 2",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalController 3",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "intersection": "Intersection 3",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalController 4",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "intersection": "Intersection 4",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalController 5",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "intersection": "Intersection 5",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalController 6",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "intersection": "Intersection 6",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalController 7",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "intersection": "Intersection 7",
+        "max_pressure_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "1: SignalHead 1"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "2: SignalHead 2"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "3: SignalHead 3"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "4: SignalHead 4"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "5: SignalHead 5"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "6: SignalHead 6"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "7: SignalHead 7"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "8: SignalHead 8"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "9: SignalHead 9"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "10: SignalHead 10"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "11: SignalHead 11"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "12: SignalHead 12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 13",
+        "route_id": 1,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "13: SignalHead 13"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 13",
+        "route_id": 2,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "14: SignalHead 14"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 13",
+        "route_id": 3,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "15: SignalHead 15"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 12",
+        "route_id": 1,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "16: SignalHead 16"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 12",
+        "route_id": 2,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "17: SignalHead 17"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 12",
+        "route_id": 3,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "18: SignalHead 18"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 16",
+        "route_id": 1,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "19: SignalHead 19"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 16",
+        "route_id": 2,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "20: SignalHead 20"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 16",
+        "route_id": 3,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "21: SignalHead 21"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 9",
+        "route_id": 1,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "22: SignalHead 22"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 9",
+        "route_id": 2,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "23: SignalHead 23"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 2-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 9",
+        "route_id": 3,
+        "signal_controller": "SignalController 2",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 2-1",
+            "2: SignalGroup 2-2",
+            "3: SignalGroup 2-3",
+            "4: SignalGroup 2-4",
+            "5: SignalGroup 2-5",
+            "6: SignalGroup 2-6",
+            "7: SignalGroup 2-7",
+            "8: SignalGroup 2-8",
+            "9: SignalGroup 2-9",
+            "10: SignalGroup 2-10",
+            "11: SignalGroup 2-11",
+            "12: SignalGroup 2-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "24: SignalHead 24"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 21",
+        "route_id": 1,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "25: SignalHead 25"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 21",
+        "route_id": 2,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "26: SignalHead 26"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 21",
+        "route_id": 3,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "27: SignalHead 27"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 20",
+        "route_id": 1,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "28: SignalHead 28"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 20",
+        "route_id": 2,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "29: SignalHead 29"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 20",
+        "route_id": 3,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "30: SignalHead 30"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 24",
+        "route_id": 1,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "31: SignalHead 31"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 24",
+        "route_id": 2,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "32: SignalHead 32"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 24",
+        "route_id": 3,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "33: SignalHead 33"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 17",
+        "route_id": 1,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "34: SignalHead 34"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 17",
+        "route_id": 2,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "35: SignalHead 35"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 3-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 17",
+        "route_id": 3,
+        "signal_controller": "SignalController 3",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 3-1",
+            "2: SignalGroup 3-2",
+            "3: SignalGroup 3-3",
+            "4: SignalGroup 3-4",
+            "5: SignalGroup 3-5",
+            "6: SignalGroup 3-6",
+            "7: SignalGroup 3-7",
+            "8: SignalGroup 3-8",
+            "9: SignalGroup 3-9",
+            "10: SignalGroup 3-10",
+            "11: SignalGroup 3-11",
+            "12: SignalGroup 3-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "36: SignalHead 36"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 29",
+        "route_id": 1,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "37: SignalHead 37"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 29",
+        "route_id": 2,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "38: SignalHead 38"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 29",
+        "route_id": 3,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "39: SignalHead 39"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 28",
+        "route_id": 1,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "40: SignalHead 40"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 28",
+        "route_id": 2,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "41: SignalHead 41"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 28",
+        "route_id": 3,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "42: SignalHead 42"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 32",
+        "route_id": 1,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "43: SignalHead 43"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 32",
+        "route_id": 2,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "44: SignalHead 44"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 32",
+        "route_id": 3,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "45: SignalHead 45"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 25",
+        "route_id": 1,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "46: SignalHead 46"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 25",
+        "route_id": 2,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "47: SignalHead 47"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 4-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 25",
+        "route_id": 3,
+        "signal_controller": "SignalController 4",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 4-1",
+            "2: SignalGroup 4-2",
+            "3: SignalGroup 4-3",
+            "4: SignalGroup 4-4",
+            "5: SignalGroup 4-5",
+            "6: SignalGroup 4-6",
+            "7: SignalGroup 4-7",
+            "8: SignalGroup 4-8",
+            "9: SignalGroup 4-9",
+            "10: SignalGroup 4-10",
+            "11: SignalGroup 4-11",
+            "12: SignalGroup 4-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "48: SignalHead 48"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 37",
+        "route_id": 1,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "49: SignalHead 49"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 37",
+        "route_id": 2,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "50: SignalHead 50"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 37",
+        "route_id": 3,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "51: SignalHead 51"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 36",
+        "route_id": 1,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "52: SignalHead 52"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 36",
+        "route_id": 2,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "53: SignalHead 53"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 36",
+        "route_id": 3,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "54: SignalHead 54"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 40",
+        "route_id": 1,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "55: SignalHead 55"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 40",
+        "route_id": 2,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "56: SignalHead 56"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 40",
+        "route_id": 3,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "57: SignalHead 57"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 33",
+        "route_id": 1,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "58: SignalHead 58"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 33",
+        "route_id": 2,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "59: SignalHead 59"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 5-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 33",
+        "route_id": 3,
+        "signal_controller": "SignalController 5",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 5-1",
+            "2: SignalGroup 5-2",
+            "3: SignalGroup 5-3",
+            "4: SignalGroup 5-4",
+            "5: SignalGroup 5-5",
+            "6: SignalGroup 5-6",
+            "7: SignalGroup 5-7",
+            "8: SignalGroup 5-8",
+            "9: SignalGroup 5-9",
+            "10: SignalGroup 5-10",
+            "11: SignalGroup 5-11",
+            "12: SignalGroup 5-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "60: SignalHead 60"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 45",
+        "route_id": 1,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "61: SignalHead 61"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 45",
+        "route_id": 2,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "62: SignalHead 62"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 45",
+        "route_id": 3,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "63: SignalHead 63"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 44",
+        "route_id": 1,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "64: SignalHead 64"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 44",
+        "route_id": 2,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "65: SignalHead 65"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 44",
+        "route_id": 3,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "66: SignalHead 66"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 48",
+        "route_id": 1,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "67: SignalHead 67"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 48",
+        "route_id": 2,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "68: SignalHead 68"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 48",
+        "route_id": 3,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "69: SignalHead 69"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 41",
+        "route_id": 1,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "70: SignalHead 70"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 41",
+        "route_id": 2,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "71: SignalHead 71"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 6-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 41",
+        "route_id": 3,
+        "signal_controller": "SignalController 6",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 6-1",
+            "2: SignalGroup 6-2",
+            "3: SignalGroup 6-3",
+            "4: SignalGroup 6-4",
+            "5: SignalGroup 6-5",
+            "6: SignalGroup 6-6",
+            "7: SignalGroup 6-7",
+            "8: SignalGroup 6-8",
+            "9: SignalGroup 6-9",
+            "10: SignalGroup 6-10",
+            "11: SignalGroup 6-11",
+            "12: SignalGroup 6-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "72: SignalHead 72"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 53",
+        "route_id": 1,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "73: SignalHead 73"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 53",
+        "route_id": 2,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "74: SignalHead 74"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 53",
+        "route_id": 3,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "75: SignalHead 75"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 52",
+        "route_id": 1,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "76: SignalHead 76"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 52",
+        "route_id": 2,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "77: SignalHead 77"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 52",
+        "route_id": 3,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "78: SignalHead 78"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 56",
+        "route_id": 1,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "79: SignalHead 79"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 56",
+        "route_id": 2,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "80: SignalHead 80"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 56",
+        "route_id": 3,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "81: SignalHead 81"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 49",
+        "route_id": 1,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "82: SignalHead 82"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 49",
+        "route_id": 2,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "83: SignalHead 83"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 7-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 5
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 49",
+        "route_id": 3,
+        "signal_controller": "SignalController 7",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 7-1",
+            "2: SignalGroup 7-2",
+            "3: SignalGroup 7-3",
+            "4: SignalGroup 7-4",
+            "5: SignalGroup 7-5",
+            "6: SignalGroup 7-6",
+            "7: SignalGroup 7-7",
+            "8: SignalGroup 7-8",
+            "9: SignalGroup 7-9",
+            "10: SignalGroup 7-10",
+            "11: SignalGroup 7-11",
+            "12: SignalGroup 7-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "84: SignalHead 84"
+          ]
+        }
+      }
+    ]
+  ]
+}

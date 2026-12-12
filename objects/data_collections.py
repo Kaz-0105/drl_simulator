@@ -5,43 +5,16 @@ import numpy as np
 import pandas as pd
 
 class DataCollectionPoints(Container):
+    """データ収集点の集まり。Network の台帳（network.data_collection_points）と，
+    リンク・道路・データ収集の計測に属するデータ収集点の集まりに使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。
+    """
     def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self.com = self.network.com.DataCollectionPoints
-
-            self._initElements(upper_object)
-        
-        elif upper_object.__class__.__name__ == 'Link':
-            self.link = upper_object
-        
-        elif upper_object.__class__.__name__ == 'DataCollectionMeasurement':
-            self.data_collection_measurement = upper_object
-            self.network = self.data_collection_measurement.network
-
-            self._initElements(upper_object)
-        
-        return
-    
-    def _initElements(self, upper_object):
-        if upper_object.__class__.__name__ == 'Network':
-            for data_collection_point_com in self.com.GetAll():
-                self.add(DataCollectionPoint(data_collection_point_com, self))
-
-        elif upper_object.__class__.__name__ == 'DataCollectionMeasurement':
-            for data_collection_point_com in self.data_collection_measurement.com.DataCollectionPoints.GetAll():
-                data_collection_point = self.network.data_collection_points[data_collection_point_com.AttValue('No')]
-                self.add(data_collection_point)
-                data_collection_point.data_collection_measurements.add(self.data_collection_measurement)
-
-        else:
-            raise NotImplementedError(f"Not supported upper_object class: {upper_object.__class__.__name__}")
-        
         return
 
 class DataCollectionPoint(Object):
@@ -56,7 +29,7 @@ class DataCollectionPoint(Object):
         self.com = com
 
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
     
     @property
@@ -86,53 +59,24 @@ class DataCollectionPoint(Object):
         # set position on the link [m]
         self.position = float(self.com.AttValue('Pos'))
 
-        # set type (DataCollectionPoint._connectObjects())
+        # set type (NetworkBuilder._connectDataCollectionPoints())
         self.type = None 
 
-        # set route_id (DataCollectionPoint._connectObjects())
+        # set route_id (NetworkBuilder._connectDataCollectionPoints())
         self.route_id = None
         return
     
-    def _connectObjects(self):
-        # set link and lane
-        self.link = self.network.links[self.com.Lane.Link.AttValue('No')]
-        self.link.data_collection_points.add(self)
-        self.lane = self.link.lanes[self.com.Lane.AttValue('Index')]
-        self.lane.data_collection_point = self
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder が埋める）
+        # set link, lane and road (NetworkBuilder._connectDataCollectionPoints())
+        # vehicle_route と signal_head は，交差点（type が 'intersection'）のデータ収集点にだけ作る
+        self.link = None
+        self.lane = None
+        self.road = None
 
-        # set data_collection_measurements (DataCollectionMeasurement._connectObjects())
+        # set data_collection_measurements (NetworkBuilder._connectDataCollectionMeasurements())
         self.data_collection_measurements = DataCollectionMeasurements(self)
         self.data_collection_measurement = None
-
-        # set type (intersection, input, output)
-        if self.link.get('type') == 'connector':
-            if self.link.intersection is not None:
-                self.type = 'intersection'
-            else:
-                raise NotImplementedError(f"Unsupported connector link for DataCollectionPoint {self.id} on Link {self.link.get('id')}: intersection is None")
-        else:
-            if self.link.road.input_intersection is not None:
-                self.type = 'output'
-            elif self.link.road.output_intersection is not None:
-                self.type = 'input'
-            else:
-                raise NotImplementedError(f"Unsupported road connection for DataCollectionPoint {self.id} on Link {self.link.get('id')}: input_intersection is None and output_intersection is None")
-        
-        # set vehicle_route, signal_head and route_id
-        if self.type == 'intersection':
-            self.vehicle_route = self.link.vehicle_route
-            self.signal_head = self.link.signal_head
-            self.route_id = self.vehicle_route.get('route_id')
-
-        # set road
-        if self.type == 'intersection':
-            self.road = self.link.from_link.road
-            self.road.data_collection_points.add(self)
-        elif self.type in ['input', 'output']:
-            self.road = self.link.road
-            self.road.data_collection_points.add(self)
-        else:
-            raise NotImplementedError(f"Not supported data collection point type: {self.type}")
         return
 
     def getFlowRate(self, duration_step=None):
@@ -142,29 +86,17 @@ class DataCollectionPoint(Object):
         return self.data_collection_measurement.getFlowRate(duration_step=duration_step)
     
 class DataCollectionMeasurements(Container):
+    """データ収集の計測の集まり。Network の台帳（network.data_collection_measurements）と，
+    データ収集点に属する計測の集まりに使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。update は台帳（com を持つ）でだけ使う。
+    """
     def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self.com = self.network.com.DataCollectionMeasurements
-
-            self._initElements()
-        
-        elif upper_object.__class__.__name__ == 'DataCollectionPoint':
-            self.data_collection_point = upper_object
-        
-        else: 
-            raise NotImplementedError(f"Not supported upper_object class: {upper_object.__class__.__name__}")
-        
         return
-
-    def _initElements(self):
-        for data_collection_measurement_com in self.com.GetAll():
-            self.add(DataCollectionMeasurement(data_collection_measurement_com, self))
     
     def update(self):
         # get id and the number of vehicles of all measurements in one COM call
@@ -185,7 +117,7 @@ class DataCollectionMeasurement(Object):
         self.com = com
 
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
         
     @property
@@ -240,13 +172,10 @@ class DataCollectionMeasurement(Object):
         self.num_vehs_record_df = None   # cache of num_vehs_record
         return
     
-    def _connectObjects(self):
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder._connectDataCollectionMeasurements() が埋める）
+        # data_collection_point は，データ収集点が 1 つ（type が 'single'）のときにだけ作る
         self.data_collection_points = DataCollectionPoints(self)
-        self.type = 'single' if self.data_collection_points.count() == 1 else 'multiple'
-
-        if self.type == 'single':
-            self.data_collection_point = self.data_collection_points.getAll()[0]
-            self.data_collection_point.data_collection_measurement = self
         return
     
     def update(self, num_vehs):
