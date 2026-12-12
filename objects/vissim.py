@@ -5,6 +5,7 @@ from libs.executor import Executor
 from libs.shared_resource import SharedResources
 from objects.network import Network
 from objects.simulation import Simulation
+from objects.simulator_port import VissimComAdapter
 
 import win32com.client
 from watchdog.observers import Observer
@@ -78,6 +79,9 @@ class Vissim(Common):
         # load network and layout
         self.com.LoadNet(self.layout_file_path_map['inpx'])
         self.com.LoadLayout(self.layout_file_path_map['layx'])
+
+        # Keep the simulation loop dependent on the port rather than COM details.
+        self.simulator_port = VissimComAdapter(self.com)
 
         # quick mode
         self.com.Graphics.SetAttValue('QuickMode', True)

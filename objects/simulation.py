@@ -57,7 +57,7 @@ class Simulation(Common):
         self.id = simulation_id
 
         # set current_time
-        self.current_time = self.com.AttValue('SimSec')
+        self.current_time = self.vissim.simulator_port.get_simulation_time()
 
         # set seed
         simulator_info = self.config.get('simulator_info')
@@ -79,8 +79,8 @@ class Simulation(Common):
         
     def _setParametersToVissim(self):
         # Vissimにパラメータを設定
-        self.com.SetAttValue('RandSeed', self.seed)
-        self.com.SetAttValue('SimPeriod', self.simulation_time + 2)
+        self.vissim.simulator_port.configure('RandSeed', self.seed)
+        self.vissim.simulator_port.configure('SimPeriod', self.simulation_time + 2)
 
         # シミュレーションの速度について
         self.com.SetAttValue('UseAllCores', True)
@@ -260,8 +260,7 @@ class Simulation(Common):
         self.network.signal_controllers.setNextPhaseToVissim()
 
         # タイムステップ分進める
-        self.com.SetAttValue('SimBreakAt', self.current_time + self.time_step)
-        self.com.RunContinuous()
+        self.vissim.simulator_port.run_until(self.current_time + self.time_step)
 
         # 現在時刻を更新
         self.current_time += self.time_step
@@ -269,8 +268,7 @@ class Simulation(Common):
 
     def _runForDebug(self):
         # 30秒進める
-        self.com.SetAttValue('SimBreakAt', self.current_time + 30)
-        self.com.RunContinuous()
+        self.vissim.simulator_port.run_until(self.current_time + 30)
 
         # 現在時刻を更新
         self.current_time += 30
@@ -278,8 +276,7 @@ class Simulation(Common):
     
     def _getSignalControlAuth(self):
         # 1秒進める
-        self.com.SetAttValue('SimBreakAt', self.current_time + 1)
-        self.com.RunContinuous()
+        self.vissim.simulator_port.run_until(self.current_time + 1)
 
         # 現在時刻を更新
         self.current_time += 1
