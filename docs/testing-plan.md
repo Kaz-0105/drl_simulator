@@ -166,12 +166,12 @@ class StubBuffer(Common):
 | MPC | [test_new_mpc_matrices.py](../tests/unit/controllers/test_new_mpc_matrices.py) | 道路パラメータ，交通流モデル（A〜E，pos_vehs），変数の並び，最適化問題（P, q, Peq, qeq, f, 上下限，整数性） |
 | SCOOT | [test_scoot.py](../tests/unit/controllers/test_scoot.py) | 待ち行列・閉塞の判定，飽和度，サイクル長の調整 3 通り，スプリットの調整 3 通り，100 ステップの推移 |
 
-#### 特性テストで見つかった今の挙動（直すかどうかは未定）
+#### 特性テストで見つかった今の挙動（3〜5 は直すかどうか未定）
 
 テストには今の挙動をそのまま書いてある。直すときは先にテストを「正しい挙動」に書き換えてから直す（TDD）。
 
-1. **`NewMpcController._updateD1` が別の車両の信号 ID を使う**（[new_mpc_controllers.py](../objects/new_mpc_controllers.py) の単一車線の分岐）。ループが `for idx in range(...)` で `vehicle_row` を更新しないため，直前に処理した組み合わせの最後の車両の信号 ID が入る。`test_d1_of_single_lane_combination_uses_previous_vehicle_signal`
-2. **右折分岐のない道路で `NewMpcController` が落ちる**。上と同じ原因で，最初に車両がいる組み合わせが単一車線だと `UnboundLocalError`。`-nb` のレイアウトでは必ず起きる。`test_single_lane_road_without_preceding_branch_vehicles_raises`
+1. ~~**`NewMpcController._updateD1` が別の車両の信号 ID を使う**~~ → 修正済み。単一車線の分岐のループが `for idx in range(...)` で `vehicle_row` を更新せず，直前に処理した組み合わせ（別の道路のこともある）の最後の車両の信号 ID が入っていた。4c5413ea6 で変数名を変えたときに `iterrows()` が消えたもので，`iterrows()` に戻した。`test_d1_of_single_lane_combination_uses_each_vehicle_signal`
+2. ~~**右折分岐のない道路で `NewMpcController` が落ちる**~~ → 1 と同じ原因で，1 の修正で直った。`test_traffic_flow_model_of_road_without_branch`
 3. **speedy_vehicles 報酬が各計測点の最後の計測器しか数えない**。`num_vehs_record` を読む行が計測器のループの外にあり，`'multiple'` の計測器も除外されない。`test_speedy_vehicles_reward_counts_only_last_measurement_of_each_point`
 4. **回転後の state の `intersection` の形が違う**。元は `(1, 17)`，`_rotateState` の後は `(17,)`（`unsqueeze` していない）。`test_rotated_intersection_is_not_unsqueezed`
 5. **space 報酬は使われていない**。`road_max_queue_map` を設定する場所がなく，`_initProps` も `reward_type: space` を受け付けない。
