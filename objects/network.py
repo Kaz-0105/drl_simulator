@@ -69,8 +69,8 @@ class Network(Common):
 
         return
     
-    def _initVissimObjects(self):
-        # make and set vissim objects
+    def buildTopology(self):
+        # make road network objects and connect them
         self.roads = Roads(self)
         self.intersections = Intersections(self)
         self.links = Links(self)
@@ -83,6 +83,11 @@ class Network(Common):
         self.delay_measurements = DelayMeasurements(self)
         self.data_collection_points = DataCollectionPoints(self)
         self.data_collection_measurements = DataCollectionMeasurements(self)
+        return
+
+    def _initVissimObjects(self):
+        # make and set vissim objects
+        self.buildTopology()
 
         if self.control_method == 'drl':
             # set master_agents and local_agents objects
