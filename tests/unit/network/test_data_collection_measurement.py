@@ -10,6 +10,7 @@ from objects.data_collections import DataCollectionMeasurement
 from tests.fakes.stubs import StubObject
 from tests.fakes.vissim_com import FakeCom
 from tests.helpers.frames import frame_to_snapshot
+from objects.simulator_port import FakeAdapter
 
 TIME_STEP = 2
 # Vissim の 'Vehs(Current, Last, All)'。計測がまだないときは None が返る
@@ -20,7 +21,10 @@ def make_measurement(start_time=1.0):
     measurement = DataCollectionMeasurement.__new__(DataCollectionMeasurement)
     Object.__init__(measurement)
     measurement.com = FakeCom({'No': 8})
-    measurement.network = StubObject(simulation=StubObject(current_time=start_time, time_step=TIME_STEP))
+    measurement.network = StubObject(
+        simulation=StubObject(current_time=start_time, time_step=TIME_STEP),
+        vissim=StubObject(simulator_port=FakeAdapter()),
+    )
     measurement._initProps()
     measurement.type = 'single'
     return measurement
