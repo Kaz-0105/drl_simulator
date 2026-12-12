@@ -61,7 +61,7 @@
 - `DataCollectionMeasurement`: 記録は list に足し，`num_vehs_record` を読んだときに DataFrame を作る（次の更新まで使い回す）。`np.array(rows)` で作り，今と同じ dtype（float64）と index（`Index`）にしている。
 - `Road.summarizeData`: `concat` を最後に 1 回だけにし，経路ごとの台数は `value_counts` で数える。
 - **未実施**: `Net.Vehicles` から全車両を一括で取ってリンクごとに振り分ける案。`sort_values` が安定ソートでないため，取得順が変わると同じ位置の車両の並びが変わるおそれがある。取得順が同じかを実機で確かめてから行う。
-- 確認: 7-4-1 / balanced_800 / seed 1 / 200 秒で，mpc・scoot の CSV（各 35 ファイル）が変更前と完全一致した。実行時間（Vissim の起動を含む，1 回ずつ）は mpc 812 → 654 秒，scoot 314 → 180 秒。drl（test）は学習済みモデル（`data/drl`）が worktree にないため未確認。
+- 確認: 7-4-1 / balanced_800 / seed 1 / 200 秒で，mpc・scoot・drl（test）の CSV（各 35 ファイル）が変更前と完全一致した。実行時間（Vissim の起動を含む，1 回ずつ）は mpc 812 → 654 秒，scoot 314 → 180 秒，drl 477 → 196 秒。drl は `data/drl` を worktree にコピーして実行した。
 
 ---
 
@@ -133,7 +133,7 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 - `simulation_count`: `simulation_id` を返すように修正した。
 - `_deactivate`: `ConfigChangeHandler.stop()` を毎エピソード呼ぶのをやめ，全エピソードの後（`Vissim.run` の最後）に 1 回だけ呼ぶ。
 - 監視先を `root_dir_path / 'layout'` にした。2 つの watchdog を 1 つにまとめるのは未実施。
-- `control_method: bc` の分岐は未対応。`bc` をサポートし続けるか（Config で受け付けるように直すか，各所の分岐と `bc_agent.py` を消すか）を決めてから対応する。
+- `control_method: bc`（MPC のデータから DNN を学習する行動クローン）: **復旧も削除もせず，コードを残す**（2026-12-12 決定）。Config で受け付けるようには直さないが，各所の分岐と `bc_agent.py` / `bc_buffers.py` は消さない。B-4 などで分岐をまとめるときも `bc` の分岐は移して残す。
 - いずれも先に再現テストを書いた（[test_vissim_lifecycle.py](../tests/unit/network/test_vissim_lifecycle.py)）。
 
 ---
