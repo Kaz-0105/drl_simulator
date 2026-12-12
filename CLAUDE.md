@@ -55,6 +55,7 @@ uv run main.py
 | `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
 | `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト） |
 | `results/plots/` | 出力図 |
+| `.claude/agents/` | Claude Code のサブエージェント定義（`experiment-runner`: 実験の実行と分析を裏で行う） |
 
 ### レイアウト名の命名規則
 
