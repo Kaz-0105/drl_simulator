@@ -5,6 +5,7 @@
 - 作成日: 2026-12-12
 - 対象: `develop`（cee165cea）時点のコード
 - 関連: [refactoring-plan.md](refactoring-plan.md)（特に「C. ヘキサゴナルアーキテクチャの適用」と「進め方」）
+- 進捗: Phase 0（土台づくり）と Phase 1（依存の少ない部分の単体テスト）を実施済み。次は Phase 2（既存ロジックの特性テスト）
 
 ## 目的
 

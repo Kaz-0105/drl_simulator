@@ -40,7 +40,24 @@ uv run main.py
 - `simulator.max_workers`: 並列実行数
 - `drl.simulation_type`: `train` / `test`
 
-<!-- TODO: テストの実行方法があれば追記（現状なし？） -->
+## テスト
+
+テストは pytest で書く（`tests/`）。導入の計画と今後の段階は [docs/testing-plan.md](docs/testing-plan.md) を参照。
+
+```bash
+uv run pytest                 # 普段のテスト（Vissim 不要，数秒で終わる）
+uv run pytest -m vissim       # Vissim が必要なテスト（手動で実行）
+uv run pytest -m "vissim or not vissim"   # すべて
+```
+
+- コミット前に `uv run pytest` を通す。
+- バグを直すときは，先にそのバグを再現するテストを書く。
+- 新しい報酬・状態量・制御ロジックは，計算部分を関数にしてテストから書く（TDD）。
+- 既存コードの「今の挙動」を記録するテスト（特性テスト）は，正しいかどうかわからない挙動もそのまま期待値にする。挙動を直すときにテストも書き換える。
+- 上位オブジェクト（`config`, `master_agent` など）が必要なクラスは，[tests/fakes/stubs.py](tests/fakes/stubs.py) のスタブに必要な属性だけを持たせて渡す。
+- テストは CPU で動かし，乱数は [tests/conftest.py](tests/conftest.py) で毎回固定する。ファイルを書き出すクラスは pytest の `tmp_path` に出す。`data/` の実験結果は使わない。
+- Vissim が必要なテストには `@pytest.mark.vissim`，数分以上かかるテストには `@pytest.mark.slow` を付ける（普段は実行されない）。
+- 期待値（スナップショット）を作り直すコミットは，コードの変更と分け，理由を本文に書く。
 
 ## ディレクトリ構成
 
@@ -55,6 +72,7 @@ uv run main.py
 | `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
 | `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト） |
 | `results/plots/` | 出力図 |
+| `tests/` | pytest のテスト（`unit/`, `integration/`, `vissim/`，スタブは `fakes/`，小さな入力データは `fixtures/`） |
 | `.claude/agents/` | Claude Code のサブエージェント定義（`experiment-runner`: 実験の実行と分析を裏で行う） |
 
 ### レイアウト名の命名規則
@@ -168,6 +186,7 @@ git push origin main
 | `config` | `config/` 以下の設定変更 |
 | `exp` | 実験結果・学習経過の保存（`data/`, `results/`） |
 | `analysis` | `misc/analysis/` の集計・可視化スクリプト |
+| `test` | `tests/` のテストの追加・修正 |
 | `layout` | `layout/` 以下の道路網の追加・変更 |
 | `docs` | README・CLAUDE.md などのドキュメント |
 | `chore` | 依存関係・`.gitignore` などその他 |
@@ -178,6 +197,7 @@ git push origin main
 feat(#143): 報酬にthroughputタイプを追加
 fix(#144): 車両がいないときにMPCの最適化が失敗する問題を修正
 exp(#135): balanced_800で40エピソード学習した結果を保存
+test(#150): SumTreeのテストを追加
 config(#135): 学習率を1e-5に変更
 docs: CLAUDE.mdを追加
 ```
