@@ -1,0 +1,30 @@
+{
+  "columns": [
+    "id",
+    "position",
+    "length",
+    "in_queue",
+    "speed",
+    "lane_id",
+    "link_id",
+    "next_link_id",
+    "road_id",
+    "route_id"
+  ],
+  "dtypes": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "index_type": "RangeIndex",
+  "index": [],
+  "values": [],
+  "value_types": []
+}

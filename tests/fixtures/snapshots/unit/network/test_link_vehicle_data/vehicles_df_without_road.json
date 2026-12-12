@@ -1,0 +1,83 @@
+{
+  "columns": [
+    "id",
+    "position",
+    "length",
+    "in_queue",
+    "speed",
+    "lane_id",
+    "next_link_id",
+    "link_id",
+    "road_id",
+    "route_id"
+  ],
+  "dtypes": [
+    "int64",
+    "float64",
+    "float64",
+    "bool",
+    "float64",
+    "int64",
+    "float64",
+    "int64",
+    "object",
+    "int64"
+  ],
+  "index_type": "RangeIndex",
+  "index": [
+    0,
+    1
+  ],
+  "values": [
+    [
+      7,
+      120.5,
+      4.5,
+      true,
+      0.0,
+      1,
+      20.0,
+      12,
+      null,
+      2
+    ],
+    [
+      3,
+      80.25,
+      10.0,
+      false,
+      50.0,
+      2,
+      null,
+      12,
+      null,
+      2
+    ]
+  ],
+  "value_types": [
+    [
+      "int",
+      "float",
+      "float",
+      "bool",
+      "float",
+      "int",
+      "float",
+      "int",
+      "NoneType",
+      "int"
+    ],
+    [
+      "int",
+      "float",
+      "float",
+      "bool",
+      "float",
+      "int",
+      "float",
+      "int",
+      "NoneType",
+      "int"
+    ]
+  ]
+}

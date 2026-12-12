@@ -91,8 +91,6 @@ class Vissim(Common):
 
     def _deactivate(self):
         self.com.Exit()
-        if self.config_change_flg:
-            self.config_change_handler.stop()
         return
     
     def _showInfo(self, type, value=None):
@@ -113,6 +111,9 @@ class Vissim(Common):
 
             self.simulation_id += 1
         
+        # stop watching config files after all episodes
+        if self.config_change_flg:
+            self.config_change_handler.stop()
         self.config.stopObserver()
         self.executor.shutdown()
         return
@@ -136,7 +137,8 @@ class ConfigChangeHandler(FileSystemEventHandler):
     
     def _initObserver(self):
         self.observer = Observer()
-        self.observer.schedule(self, path='layout', recursive=True)
+        layout_dir_path = self.vissim.get('root_dir_path') / 'layout'
+        self.observer.schedule(self, path=str(layout_dir_path), recursive=True)
         self.observer.start()
         return
 

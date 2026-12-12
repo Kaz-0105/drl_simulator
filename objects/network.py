@@ -44,7 +44,7 @@ class Network(Common):
     
     @property
     def simulation_count(self):
-        return self.vissim.get('simulation_count')
+        return self.vissim.get('simulation_id')
 
     def _initProps(self):
         self.root_dir_path = self.vissim.get('root_dir_path')
