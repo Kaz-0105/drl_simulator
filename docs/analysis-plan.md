@@ -3,7 +3,7 @@
 `misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
 
 - 作成日: 2026-12-12
-- 状態: ドラフト（未決事項は末尾の「決めること」にまとめた）
+- 状態: 段階 1 まで実装済み（2026-12-12）。未決事項は末尾の「決めること」
 - 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
 - 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
 
@@ -149,8 +149,9 @@ data/drl/.../session/...      ─┼─▶ catalog（一覧表） ─▶ methods
 | `path` | 結果のディレクトリ | — |
 | `sim.<キー>`，`cfg.<キー>` | `sim.time_step`，`cfg.reward.type` | `simulator_*/config.yaml` と `config_*/config.yaml` をそれぞれ平らにしたもの |
 
-- 走査は数千ディレクトリになるので，結果を `data/analysis/.cache/catalog.parquet` に保存し，ディレクトリの更新時刻が変わったときだけ作り直す。
-- 時系列の CSV もキャッシュの対象にするかは，速度を測ってから決める。
+- 走査は数千ディレクトリになるので，結果を `data/analysis/.cache/catalog.pkl` に保存し，ディレクトリと `config.yaml` の更新時刻が変わったときだけ作り直す（parquet は依存が増えるので pickle にした）。
+- 時系列の CSV はキャッシュしない。実データ（2026-12-12，6,202 交差点分）で，一覧表の作成は 5.1 秒（キャッシュがあれば 0.5 秒），3,210 交差点分の CSV の読み込みと要約は 6.4 秒だった。
+- 今は `data/performance_metrics` だけを走査する（`source: metrics`）。学習の記録（`drl_session`）は F の図を移す段階 3 で足す。
 
 ### 手法の定義（`config/analysis/methods.yaml`）
 
@@ -172,6 +173,7 @@ methods:
     label: SCOOT
     where:
       control_method: scoot
+      cfg.stages: {exists: true}
   mpc_4:
     label: MPC (4-phase)
     where:
@@ -209,6 +211,8 @@ methods:
 
 - `cfg.` の後は，その手法の `config_*/config.yaml` の中のキー。`simulator_*/config.yaml` のキーは `sim.` を付けて区別する（上の一覧表の `cfg.<キー>` もこれに合わせる）。
 - 学習率や報酬などの共通の設定は，レポートの `defaults` に `where` として書き，全手法に掛ける（今の分析用 `config.yaml` に `drl` の設定を丸ごと書いている部分の代わり）。
+- 値の書き方は 3 通り: `キー: 値`（等しい。リストはそのまま比べる），`キー: {in: [...]}`（どれかに等しい），`キー: {exists: true | false}`（キーがある／ない）。一覧表にないキーを書くと警告を出す。
+- 新しい `scoot` は `cfg.stages: {exists: true}` で区別する。今の `scoot/` の結果はすべて前の実装のものなので，[scoot-rerun-plan.md](scoot-rerun-plan.md) の移動が終わるまで `scoot` も `scoot_legacy` も 0 件になる。
 - 条件だけで区別できないときは，`config_id` を直接指定してもよい。
 - 1 つの手法に複数の `config_id` が当てはまるときは警告を出し，どれを使ったかを出力の記録（後述）に残す。
 - 色と並び順も `methods.yaml` で決め，どの図でも同じ手法は同じ色にする。
@@ -310,18 +314,20 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 
 ## テスト
 
-- `tests/fixtures/analysis/` に，小さな偽の `data/` ディレクトリ（2 レイアウト × 2 流入 × 3 手法 × 2 交差点，時系列は数十行）を置く。
+- 小さな偽の `data/` ディレクトリ（2 レイアウト × 2 流入 × 4 手法 × 2 交差点，時系列は 10 行）を [tests/helpers/analysis_data.py](../tests/helpers/analysis_data.py) で `tmp_path` に作る（ファイルを置くより，値の決め方をコードで読めるようにするため）。
 - `catalog.py`: 偽の `data/` から正しい一覧表ができること，`config.yaml` の入れ子が平らになること。
 - `methods.py`: 絞り込みで正しい行が選ばれること，複数当てはまるときに警告が出ること。
 - `summaries.py`: 要約値・改善率・1 位の回数が手で計算した値と一致すること。
-- 移行のとき: 今のスクリプトが `data/analysis/` に出している CSV（`performance_metric_df.csv`，`performance_metric_stat.csv`）と，新しい集計の値が一致することを確かめる（このテストは実データを使うので `@pytest.mark.slow` にし，移行が終わったら消す）。
+- 移行のとき: 今のスクリプト（`performance_metric_stats/{single,multiple}`）の関数をその場で呼び，新しい集計と値が一致することを確かめる（[tests/integration/test_analysis_migration.py](../tests/integration/test_analysis_migration.py)）。実データを使うので `@pytest.mark.slow` にし，移行が終わったら消す。worktree からは `ANALYSIS_DATA_DIR` で本体の `data/` を指す。
+  - わかったこと: 保存された DRL の設定にはすべて後から `reward.waiting_vehicles.bonus.spillback: 0.0` が増えていて，分析用の `config.yaml` にはこのキーがないため，**今のスクリプトは DRL の結果を 1 件も読めていない**（完全一致で判定しているため）。テストではこのキーを足してから比べている。
+  - 意図した違い: 今のスクリプトは値のない組（報酬のない SCOOT の `reward`）にも欠損だけの行を出すが，新しい集計は出さない。
 
 ## 進め方
 
 | 段階 | 内容 | 終わりの条件 |
 | --- | --- | --- |
 | 0 | この文書を決める | 「決めること」に答えが出る |
-| 1 | `catalog`・`methods`・`metrics`・`loaders`・`summaries` を作る（TDD） | 今の `performance_metric_df.csv` と同じ値が出る |
+| 1 | `catalog`・`methods`・`metrics`・`loaders`・`summaries` を作る（TDD） | 今の `performance_metric_df.csv` と同じ値が出る（済: 2026-12-12） |
 | 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る |
 | 3 | C・E・F・G の今ある図を移す。時系列を 1 つにまとめる | 今のスクリプトの図をすべて新しい仕組みで作れる |
 | 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
@@ -332,10 +338,10 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 
 ## 決めること
 
-1. **置き場所**: トップレベルの `analysis/` でよいか（`misc/analysis/` の中に作り直す案もある）。
-2. **コード規約**: 分析のコードは `Common` / `Container` を継承せず，関数と小さなクラスで書いてよいか（シミュレーションのオブジェクトとは独立しているため）。camelCase の名前は守る。
-3. **出力先**: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする，という分け方でよいか。
+1. ~~**置き場所**~~ → 決定（2026-12-12）: トップレベルの `analysis/`。
+2. ~~**コード規約**~~ → 決定（2026-12-12）: `Common` / `Container` を継承せず，関数と小さなクラス（dataclass）で書く。関数名は camelCase。
+3. ~~**出力先**~~ → 決定（2026-12-12）: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする。
 4. ~~**手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。~~ → 決定（2026-12-12）: 状態（マクロのみ／ミクロも含む）とフェーズ数で区別する。「手法の定義」の表を参照。
 5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
 6. **古い結果**: `scoot` を作り直す前の結果の扱いは [scoot-rerun-plan.md](scoot-rerun-plan.md) に分けて起票した。新旧は保存された `config.yaml` のキー（新しい `scoot` には `stages` がある）で区別できる。
-7. **計算時間の保存**: G のために SCOOT・Max-Pressure の計算時間も保存するよう，シミュレーション側（[objects/network.py](../objects/network.py)）を変えてよいか。
+7. ~~**計算時間の保存**~~ → 決定（2026-12-12）: 変えてよい。段階 5 で G の図を作るときに，別のブランチで [objects/network.py](../objects/network.py) を変える。
