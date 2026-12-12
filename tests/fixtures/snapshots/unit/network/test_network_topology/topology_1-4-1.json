@@ -1,0 +1,5612 @@
+{
+  "ledgers": {
+    "roads": {
+      "container": "Roads",
+      "attributes": [
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: Road 1",
+        "2: Road 2",
+        "3: Road 3",
+        "4: Road 4",
+        "5: Road 5",
+        "6: Road 6",
+        "7: Road 7",
+        "8: Road 8"
+      ]
+    },
+    "intersections": {
+      "container": "Intersections",
+      "attributes": [
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: Intersection 1"
+      ]
+    },
+    "links": {
+      "container": "Links",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: Link 1",
+        "2: Link 2",
+        "3: Link 3",
+        "4: Link 4",
+        "5: Link 5",
+        "6: Link 6",
+        "7: Link 7",
+        "8: Link 8",
+        "9: Link 9",
+        "10: Link 10",
+        "11: Link 11",
+        "12: Link 12",
+        "10000: Link 10000",
+        "10001: Link 10001",
+        "10002: Link 10002",
+        "10003: Link 10003",
+        "10004: Link 10004",
+        "10005: Link 10005",
+        "10006: Link 10006",
+        "10007: Link 10007",
+        "10008: Link 10008",
+        "10009: Link 10009",
+        "10010: Link 10010",
+        "10011: Link 10011",
+        "10012: Link 10012",
+        "10013: Link 10013",
+        "10014: Link 10014",
+        "10015: Link 10015"
+      ]
+    },
+    "vehicle_inputs": {
+      "container": "VehicleInputs",
+      "attributes": [
+        "com",
+        "config",
+        "network"
+      ],
+      "items": [
+        "1: VehicleInput 1",
+        "2: VehicleInput 2",
+        "3: VehicleInput 3",
+        "4: VehicleInput 4"
+      ]
+    },
+    "vehicle_routing_decisions": {
+      "container": "VehicleRoutingDecisions",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: VehicleRoutingDecision 1",
+        "2: VehicleRoutingDecision 2",
+        "3: VehicleRoutingDecision 3",
+        "4: VehicleRoutingDecision 4"
+      ]
+    },
+    "signal_heads": {
+      "container": "SignalHeads",
+      "attributes": [
+        "com",
+        "config",
+        "network"
+      ],
+      "items": [
+        "1: SignalHead 1",
+        "2: SignalHead 2",
+        "3: SignalHead 3",
+        "4: SignalHead 4",
+        "5: SignalHead 5",
+        "6: SignalHead 6",
+        "7: SignalHead 7",
+        "8: SignalHead 8",
+        "9: SignalHead 9",
+        "10: SignalHead 10",
+        "11: SignalHead 11",
+        "12: SignalHead 12"
+      ]
+    },
+    "signal_controllers": {
+      "container": "SignalControllers",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: SignalController 1"
+      ]
+    },
+    "queue_counters": {
+      "container": "QueueCounters",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: QueueCounter 1",
+        "2: QueueCounter 2",
+        "3: QueueCounter 3",
+        "4: QueueCounter 4",
+        "5: QueueCounter 5",
+        "6: QueueCounter 6",
+        "7: QueueCounter 7",
+        "8: QueueCounter 8",
+        "9: QueueCounter 9",
+        "10: QueueCounter 10",
+        "11: QueueCounter 11",
+        "12: QueueCounter 12"
+      ]
+    },
+    "travel_time_measurements": {
+      "container": "TravelTimeMeasurements",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: TravelTimeMeasurement 1",
+        "2: TravelTimeMeasurement 2",
+        "3: TravelTimeMeasurement 3",
+        "4: TravelTimeMeasurement 4",
+        "5: TravelTimeMeasurement 5",
+        "6: TravelTimeMeasurement 6",
+        "7: TravelTimeMeasurement 7",
+        "8: TravelTimeMeasurement 8",
+        "9: TravelTimeMeasurement 9",
+        "10: TravelTimeMeasurement 10",
+        "11: TravelTimeMeasurement 11",
+        "12: TravelTimeMeasurement 12"
+      ]
+    },
+    "delay_measurements": {
+      "container": "DelayMeasurements",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: DelayMeasurement 1",
+        "2: DelayMeasurement 2",
+        "3: DelayMeasurement 3",
+        "4: DelayMeasurement 4",
+        "5: DelayMeasurement 5",
+        "6: DelayMeasurement 6",
+        "7: DelayMeasurement 7",
+        "8: DelayMeasurement 8",
+        "9: DelayMeasurement 9",
+        "10: DelayMeasurement 10",
+        "11: DelayMeasurement 11",
+        "12: DelayMeasurement 12"
+      ]
+    },
+    "data_collection_points": {
+      "container": "DataCollectionPoints",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: DataCollectionPoint 1",
+        "2: DataCollectionPoint 2",
+        "3: DataCollectionPoint 3",
+        "4: DataCollectionPoint 4",
+        "5: DataCollectionPoint 5",
+        "6: DataCollectionPoint 6",
+        "7: DataCollectionPoint 7",
+        "8: DataCollectionPoint 8",
+        "9: DataCollectionPoint 9",
+        "10: DataCollectionPoint 10",
+        "11: DataCollectionPoint 11",
+        "12: DataCollectionPoint 12",
+        "13: DataCollectionPoint 13",
+        "14: DataCollectionPoint 14",
+        "15: DataCollectionPoint 15",
+        "16: DataCollectionPoint 16",
+        "17: DataCollectionPoint 17",
+        "18: DataCollectionPoint 18",
+        "19: DataCollectionPoint 19",
+        "20: DataCollectionPoint 20"
+      ]
+    },
+    "data_collection_measurements": {
+      "container": "DataCollectionMeasurements",
+      "attributes": [
+        "com",
+        "config",
+        "executor",
+        "network"
+      ],
+      "items": [
+        "1: DataCollectionMeasurement 1",
+        "2: DataCollectionMeasurement 2",
+        "3: DataCollectionMeasurement 3",
+        "4: DataCollectionMeasurement 4",
+        "5: DataCollectionMeasurement 5",
+        "6: DataCollectionMeasurement 6",
+        "7: DataCollectionMeasurement 7",
+        "8: DataCollectionMeasurement 8",
+        "9: DataCollectionMeasurement 9",
+        "10: DataCollectionMeasurement 10",
+        "11: DataCollectionMeasurement 11",
+        "12: DataCollectionMeasurement 12",
+        "13: DataCollectionMeasurement 13",
+        "14: DataCollectionMeasurement 14",
+        "15: DataCollectionMeasurement 15",
+        "16: DataCollectionMeasurement 16",
+        "17: DataCollectionMeasurement 17",
+        "18: DataCollectionMeasurement 18",
+        "19: DataCollectionMeasurement 19",
+        "20: DataCollectionMeasurement 20"
+      ]
+    }
+  },
+  "elements": [
+    [
+      "DataCollectionMeasurement 1",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 1",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "1: DataCollectionPoint 1"
+          ]
+        },
+        "duration_step": 60,
+        "id": 1,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 2",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 2",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "2: DataCollectionPoint 2"
+          ]
+        },
+        "duration_step": 60,
+        "id": 2,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 3",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 3",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "3: DataCollectionPoint 3"
+          ]
+        },
+        "duration_step": 60,
+        "id": 3,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 4",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 4",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "4: DataCollectionPoint 4"
+          ]
+        },
+        "duration_step": 60,
+        "id": 4,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 5",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 5",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "5: DataCollectionPoint 5"
+          ]
+        },
+        "duration_step": 60,
+        "id": 5,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 6",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 6",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "6: DataCollectionPoint 6"
+          ]
+        },
+        "duration_step": 60,
+        "id": 6,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 7",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 7",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "7: DataCollectionPoint 7"
+          ]
+        },
+        "duration_step": 60,
+        "id": 7,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 8",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 8",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "8: DataCollectionPoint 8"
+          ]
+        },
+        "duration_step": 60,
+        "id": 8,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 9",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 9",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "9: DataCollectionPoint 9"
+          ]
+        },
+        "duration_step": 60,
+        "id": 9,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 10",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 10",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "10: DataCollectionPoint 10"
+          ]
+        },
+        "duration_step": 60,
+        "id": 10,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 11",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 11",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "11: DataCollectionPoint 11"
+          ]
+        },
+        "duration_step": 60,
+        "id": 11,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 12",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 12",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "12: DataCollectionPoint 12"
+          ]
+        },
+        "duration_step": 60,
+        "id": 12,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 13",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 13",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "13: DataCollectionPoint 13"
+          ]
+        },
+        "duration_step": 60,
+        "id": 13,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 14",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 14",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "14: DataCollectionPoint 14"
+          ]
+        },
+        "duration_step": 60,
+        "id": 14,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 15",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 15",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "15: DataCollectionPoint 15"
+          ]
+        },
+        "duration_step": 60,
+        "id": 15,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 16",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 16",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "16: DataCollectionPoint 16"
+          ]
+        },
+        "duration_step": 60,
+        "id": 16,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 17",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 17",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "17: DataCollectionPoint 17"
+          ]
+        },
+        "duration_step": 60,
+        "id": 17,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 18",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 18",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "18: DataCollectionPoint 18"
+          ]
+        },
+        "duration_step": 60,
+        "id": 18,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 19",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 19",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "19: DataCollectionPoint 19"
+          ]
+        },
+        "duration_step": 60,
+        "id": 19,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionMeasurement 20",
+      {
+        "current_num_vehs": 0,
+        "data_collection_measurements": "<DataCollectionMeasurements ledger>",
+        "data_collection_point": "DataCollectionPoint 20",
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "20: DataCollectionPoint 20"
+          ]
+        },
+        "duration_step": 60,
+        "id": 20,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "type": "single"
+      }
+    ],
+    [
+      "DataCollectionPoint 1",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 1",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "1: DataCollectionMeasurement 1"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 1,
+        "lane": "Lane 1-1#2",
+        "link": "Link 1",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 1",
+        "route_id": null,
+        "type": "input"
+      }
+    ],
+    [
+      "DataCollectionPoint 2",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 2",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "2: DataCollectionMeasurement 2"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 2,
+        "lane": "Lane 2-1#2",
+        "link": "Link 2",
+        "network": "<Network>",
+        "position": 199.9,
+        "road": "Road 2",
+        "route_id": null,
+        "type": "output"
+      }
+    ],
+    [
+      "DataCollectionPoint 3",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 3",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "3: DataCollectionMeasurement 3"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 3,
+        "lane": "Lane 3-1#2",
+        "link": "Link 3",
+        "network": "<Network>",
+        "position": 199.9,
+        "road": "Road 3",
+        "route_id": null,
+        "type": "output"
+      }
+    ],
+    [
+      "DataCollectionPoint 4",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 4",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "4: DataCollectionMeasurement 4"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 4,
+        "lane": "Lane 4-1#2",
+        "link": "Link 4",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 4",
+        "route_id": null,
+        "type": "input"
+      }
+    ],
+    [
+      "DataCollectionPoint 5",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 5",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "5: DataCollectionMeasurement 5"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 5,
+        "lane": "Lane 5-1#2",
+        "link": "Link 5",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 5",
+        "route_id": null,
+        "type": "input"
+      }
+    ],
+    [
+      "DataCollectionPoint 6",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 6",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "6: DataCollectionMeasurement 6"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 6,
+        "lane": "Lane 6-1#2",
+        "link": "Link 6",
+        "network": "<Network>",
+        "position": 199.9,
+        "road": "Road 6",
+        "route_id": null,
+        "type": "output"
+      }
+    ],
+    [
+      "DataCollectionPoint 7",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 7",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "7: DataCollectionMeasurement 7"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 7,
+        "lane": "Lane 7-1#2",
+        "link": "Link 7",
+        "network": "<Network>",
+        "position": 199.9,
+        "road": "Road 7",
+        "route_id": null,
+        "type": "output"
+      }
+    ],
+    [
+      "DataCollectionPoint 8",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 8",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "8: DataCollectionMeasurement 8"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 8,
+        "lane": "Lane 8-1#2",
+        "link": "Link 8",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 8",
+        "route_id": null,
+        "type": "input"
+      }
+    ],
+    [
+      "DataCollectionPoint 9",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 9",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "9: DataCollectionMeasurement 9"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 9,
+        "lane": "Lane 10005-1",
+        "link": "Link 10005",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 5",
+        "route_id": 1,
+        "signal_head": "SignalHead 1",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 1-1"
+      }
+    ],
+    [
+      "DataCollectionPoint 10",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 10",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "10: DataCollectionMeasurement 10"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 10,
+        "lane": "Lane 10004-1",
+        "link": "Link 10004",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 5",
+        "route_id": 2,
+        "signal_head": "SignalHead 2",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 1-2"
+      }
+    ],
+    [
+      "DataCollectionPoint 11",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 11",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "11: DataCollectionMeasurement 11"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 11,
+        "lane": "Lane 10006-1",
+        "link": "Link 10006",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 5",
+        "route_id": 3,
+        "signal_head": "SignalHead 3",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 1-3"
+      }
+    ],
+    [
+      "DataCollectionPoint 12",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 12",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "12: DataCollectionMeasurement 12"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 12,
+        "lane": "Lane 10008-1",
+        "link": "Link 10008",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 4",
+        "route_id": 1,
+        "signal_head": "SignalHead 4",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 2-1"
+      }
+    ],
+    [
+      "DataCollectionPoint 13",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 13",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "13: DataCollectionMeasurement 13"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 13,
+        "lane": "Lane 10007-1",
+        "link": "Link 10007",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 4",
+        "route_id": 2,
+        "signal_head": "SignalHead 5",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 2-2"
+      }
+    ],
+    [
+      "DataCollectionPoint 14",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 14",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "14: DataCollectionMeasurement 14"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 14,
+        "lane": "Lane 10009-1",
+        "link": "Link 10009",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 4",
+        "route_id": 3,
+        "signal_head": "SignalHead 6",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 2-3"
+      }
+    ],
+    [
+      "DataCollectionPoint 15",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 15",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "15: DataCollectionMeasurement 15"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 15,
+        "lane": "Lane 10011-1",
+        "link": "Link 10011",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 8",
+        "route_id": 1,
+        "signal_head": "SignalHead 7",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 3-1"
+      }
+    ],
+    [
+      "DataCollectionPoint 16",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 16",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "16: DataCollectionMeasurement 16"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 16,
+        "lane": "Lane 10010-1",
+        "link": "Link 10010",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 8",
+        "route_id": 2,
+        "signal_head": "SignalHead 8",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 3-2"
+      }
+    ],
+    [
+      "DataCollectionPoint 17",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 17",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "17: DataCollectionMeasurement 17"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 17,
+        "lane": "Lane 10012-1",
+        "link": "Link 10012",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 8",
+        "route_id": 3,
+        "signal_head": "SignalHead 9",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 3-3"
+      }
+    ],
+    [
+      "DataCollectionPoint 18",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 18",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "18: DataCollectionMeasurement 18"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 18,
+        "lane": "Lane 10014-1",
+        "link": "Link 10014",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 1",
+        "route_id": 1,
+        "signal_head": "SignalHead 10",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 4-1"
+      }
+    ],
+    [
+      "DataCollectionPoint 19",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 19",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "19: DataCollectionMeasurement 19"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 19,
+        "lane": "Lane 10013-1",
+        "link": "Link 10013",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 1",
+        "route_id": 2,
+        "signal_head": "SignalHead 11",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 4-2"
+      }
+    ],
+    [
+      "DataCollectionPoint 20",
+      {
+        "data_collection_measurement": "DataCollectionMeasurement 20",
+        "data_collection_measurements": {
+          "DataCollectionMeasurements": [
+            "20: DataCollectionMeasurement 20"
+          ]
+        },
+        "data_collection_points": "<DataCollectionPoints ledger>",
+        "id": 20,
+        "lane": "Lane 10015-1",
+        "link": "Link 10015",
+        "network": "<Network>",
+        "position": 0.1,
+        "road": "Road 1",
+        "route_id": 3,
+        "signal_head": "SignalHead 12",
+        "type": "intersection",
+        "vehicle_route": "VehicleRoute 4-3"
+      }
+    ],
+    [
+      "DelayMeasurement 1",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 1,
+        "links": {
+          "Links": [
+            "5: Link 5",
+            "10005: Link 10005"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 1",
+        "type_link_map": [
+          "'start': 5",
+          "'end': 10005"
+        ],
+        "vehicle_route": "VehicleRoute 1-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "DelayMeasurement 2",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 2,
+        "links": {
+          "Links": [
+            "5: Link 5",
+            "10004: Link 10004"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 2",
+        "type_link_map": [
+          "'start': 5",
+          "'end': 10004"
+        ],
+        "vehicle_route": "VehicleRoute 1-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "DelayMeasurement 3",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 3,
+        "links": {
+          "Links": [
+            "5: Link 5",
+            "10006: Link 10006"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 3",
+        "type_link_map": [
+          "'start': 5",
+          "'end': 10006"
+        ],
+        "vehicle_route": "VehicleRoute 1-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "DelayMeasurement 4",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 4,
+        "links": {
+          "Links": [
+            "4: Link 4",
+            "10008: Link 10008"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 4",
+        "type_link_map": [
+          "'start': 4",
+          "'end': 10008"
+        ],
+        "vehicle_route": "VehicleRoute 2-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "DelayMeasurement 5",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 5,
+        "links": {
+          "Links": [
+            "4: Link 4",
+            "10007: Link 10007"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 5",
+        "type_link_map": [
+          "'start': 4",
+          "'end': 10007"
+        ],
+        "vehicle_route": "VehicleRoute 2-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "DelayMeasurement 6",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 6,
+        "links": {
+          "Links": [
+            "4: Link 4",
+            "10009: Link 10009"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 6",
+        "type_link_map": [
+          "'start': 4",
+          "'end': 10009"
+        ],
+        "vehicle_route": "VehicleRoute 2-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "DelayMeasurement 7",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 7,
+        "links": {
+          "Links": [
+            "8: Link 8",
+            "10011: Link 10011"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 7",
+        "type_link_map": [
+          "'start': 8",
+          "'end': 10011"
+        ],
+        "vehicle_route": "VehicleRoute 3-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "DelayMeasurement 8",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 8,
+        "links": {
+          "Links": [
+            "8: Link 8",
+            "10010: Link 10010"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 8",
+        "type_link_map": [
+          "'start': 8",
+          "'end': 10010"
+        ],
+        "vehicle_route": "VehicleRoute 3-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "DelayMeasurement 9",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 9,
+        "links": {
+          "Links": [
+            "8: Link 8",
+            "10012: Link 10012"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 9",
+        "type_link_map": [
+          "'start': 8",
+          "'end': 10012"
+        ],
+        "vehicle_route": "VehicleRoute 3-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "DelayMeasurement 10",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 10,
+        "links": {
+          "Links": [
+            "1: Link 1",
+            "10014: Link 10014"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 10",
+        "type_link_map": [
+          "'start': 1",
+          "'end': 10014"
+        ],
+        "vehicle_route": "VehicleRoute 4-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "DelayMeasurement 11",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 11,
+        "links": {
+          "Links": [
+            "1: Link 1",
+            "10013: Link 10013"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 11",
+        "type_link_map": [
+          "'start': 1",
+          "'end': 10013"
+        ],
+        "vehicle_route": "VehicleRoute 4-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "DelayMeasurement 12",
+      {
+        "delay_measurements": "<DelayMeasurements ledger>",
+        "id": 12,
+        "links": {
+          "Links": [
+            "1: Link 1",
+            "10015: Link 10015"
+          ]
+        },
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "time_step": 1,
+        "travel_time_measurement": "TravelTimeMeasurement 12",
+        "type_link_map": [
+          "'start': 1",
+          "'end': 10015"
+        ],
+        "vehicle_route": "VehicleRoute 4-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "Intersection 1",
+      {
+        "connectors": {
+          "Links": [
+            "10004: Link 10004",
+            "10005: Link 10005",
+            "10006: Link 10006",
+            "10007: Link 10007",
+            "10008: Link 10008",
+            "10009: Link 10009",
+            "10010: Link 10010",
+            "10011: Link 10011",
+            "10012: Link 10012",
+            "10013: Link 10013",
+            "10014: Link 10014",
+            "10015: Link 10015"
+          ]
+        },
+        "id": 1,
+        "input_roads": {
+          "Roads": [
+            "4: Road 1",
+            "2: Road 4",
+            "1: Road 5",
+            "3: Road 8"
+          ]
+        },
+        "intersections": "<Intersections ledger>",
+        "mpc_controller": null,
+        "network": "<Network>",
+        "num_roads": 4,
+        "output_roads": {
+          "Roads": [
+            "2: Road 2",
+            "4: Road 3",
+            "3: Road 6",
+            "1: Road 7"
+          ]
+        },
+        "signal_controller": "SignalController 1"
+      }
+    ],
+    [
+      "Lane 1-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 1-1"
+          ]
+        },
+        "link": "Link 1",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 1-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 1",
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 1-1#2"
+          ]
+        },
+        "link": "Link 1",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10000: Link 10000",
+            "10013: Link 10013",
+            "10014: Link 10014"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 1-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 1-1#3"
+          ]
+        },
+        "link": "Link 1",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 2-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 2-1"
+          ]
+        },
+        "link": "Link 2",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 2-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 2",
+        "from_connectors": {
+          "Links": [
+            "10005: Link 10005",
+            "10012: Link 10012",
+            "10013: Link 10013"
+          ]
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 2-1#2"
+          ]
+        },
+        "link": "Link 2",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 2-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 2-1#3"
+          ]
+        },
+        "link": "Link 2",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 3-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 3-1"
+          ]
+        },
+        "link": "Link 3",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 3-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 3",
+        "from_connectors": {
+          "Links": [
+            "10006: Link 10006",
+            "10007: Link 10007",
+            "10011: Link 10011"
+          ]
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 3-1#2"
+          ]
+        },
+        "link": "Link 3",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 3-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 3-1#3"
+          ]
+        },
+        "link": "Link 3",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 4-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 4-1"
+          ]
+        },
+        "link": "Link 4",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 4-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 4",
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 4-1#2"
+          ]
+        },
+        "link": "Link 4",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10001: Link 10001",
+            "10007: Link 10007",
+            "10008: Link 10008"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 4-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 4-1#3"
+          ]
+        },
+        "link": "Link 4",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 5-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 5-1"
+          ]
+        },
+        "link": "Link 5",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 5-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 5",
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 5-1#2"
+          ]
+        },
+        "link": "Link 5",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10002: Link 10002",
+            "10004: Link 10004",
+            "10005: Link 10005"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 5-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 5-1#3"
+          ]
+        },
+        "link": "Link 5",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 6-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 6-1"
+          ]
+        },
+        "link": "Link 6",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 6-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 6",
+        "from_connectors": {
+          "Links": [
+            "10004: Link 10004",
+            "10008: Link 10008",
+            "10015: Link 10015"
+          ]
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 6-1#2"
+          ]
+        },
+        "link": "Link 6",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 6-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 6-1#3"
+          ]
+        },
+        "link": "Link 6",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 7-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 7-1"
+          ]
+        },
+        "link": "Link 7",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 7-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 7",
+        "from_connectors": {
+          "Links": [
+            "10009: Link 10009",
+            "10010: Link 10010",
+            "10014: Link 10014"
+          ]
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 7-1#2"
+          ]
+        },
+        "link": "Link 7",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 7-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 7-1#3"
+          ]
+        },
+        "link": "Link 7",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 8-1",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 8-1"
+          ]
+        },
+        "link": "Link 8",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 8-1#2",
+      {
+        "data_collection_point": "DataCollectionPoint 8",
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 8-1#2"
+          ]
+        },
+        "link": "Link 8",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10003: Link 10003",
+            "10010: Link 10010",
+            "10011: Link 10011"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 8-1#3",
+      {
+        "data_collection_point": null,
+        "from_connectors": {
+          "Links": []
+        },
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 8-1#3"
+          ]
+        },
+        "link": "Link 8",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 9-1",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 9-1"
+          ]
+        },
+        "link": "Link 9",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 9-1#2",
+      {
+        "from_connector": "Link 10000",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 9-1#2"
+          ]
+        },
+        "link": "Link 9",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10015: Link 10015"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 9-1#3",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 9-1#3"
+          ]
+        },
+        "link": "Link 9",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 10-1",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10-1"
+          ]
+        },
+        "link": "Link 10",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 10-1#2",
+      {
+        "from_connector": "Link 10001",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10-1#2"
+          ]
+        },
+        "link": "Link 10",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10009: Link 10009"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 10-1#3",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10-1#3"
+          ]
+        },
+        "link": "Link 10",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 11-1",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 11-1"
+          ]
+        },
+        "link": "Link 11",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 11-1#2",
+      {
+        "from_connector": "Link 10002",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 11-1#2"
+          ]
+        },
+        "link": "Link 11",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10006: Link 10006"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 11-1#3",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 11-1#3"
+          ]
+        },
+        "link": "Link 11",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 12-1",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 12-1"
+          ]
+        },
+        "link": "Link 12",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 12-1#2",
+      {
+        "from_connector": "Link 10003",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 12-1#2"
+          ]
+        },
+        "link": "Link 12",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": [
+            "10012: Link 10012"
+          ]
+        }
+      }
+    ],
+    [
+      "Lane 12-1#3",
+      {
+        "from_connector": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 12-1#3"
+          ]
+        },
+        "link": "Link 12",
+        "network": "<Network>",
+        "to_connectors": {
+          "Links": []
+        }
+      }
+    ],
+    [
+      "Lane 10000-1",
+      {
+        "data_collection_point": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10000-1"
+          ]
+        },
+        "link": "Link 10000",
+        "network": "<Network>",
+        "signal_head": null,
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Lane 10001-1",
+      {
+        "data_collection_point": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10001-1"
+          ]
+        },
+        "link": "Link 10001",
+        "network": "<Network>",
+        "signal_head": null,
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Lane 10002-1",
+      {
+        "data_collection_point": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10002-1"
+          ]
+        },
+        "link": "Link 10002",
+        "network": "<Network>",
+        "signal_head": null,
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Lane 10003-1",
+      {
+        "data_collection_point": null,
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10003-1"
+          ]
+        },
+        "link": "Link 10003",
+        "network": "<Network>",
+        "signal_head": null,
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Lane 10004-1",
+      {
+        "data_collection_point": "DataCollectionPoint 10",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10004-1"
+          ]
+        },
+        "link": "Link 10004",
+        "network": "<Network>",
+        "signal_head": "SignalHead 2",
+        "vehicle_route": "VehicleRoute 1-2"
+      }
+    ],
+    [
+      "Lane 10005-1",
+      {
+        "data_collection_point": "DataCollectionPoint 9",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10005-1"
+          ]
+        },
+        "link": "Link 10005",
+        "network": "<Network>",
+        "signal_head": "SignalHead 1",
+        "vehicle_route": "VehicleRoute 1-1"
+      }
+    ],
+    [
+      "Lane 10006-1",
+      {
+        "data_collection_point": "DataCollectionPoint 11",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10006-1"
+          ]
+        },
+        "link": "Link 10006",
+        "network": "<Network>",
+        "signal_head": "SignalHead 3",
+        "vehicle_route": "VehicleRoute 1-3"
+      }
+    ],
+    [
+      "Lane 10007-1",
+      {
+        "data_collection_point": "DataCollectionPoint 13",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10007-1"
+          ]
+        },
+        "link": "Link 10007",
+        "network": "<Network>",
+        "signal_head": "SignalHead 5",
+        "vehicle_route": "VehicleRoute 2-2"
+      }
+    ],
+    [
+      "Lane 10008-1",
+      {
+        "data_collection_point": "DataCollectionPoint 12",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10008-1"
+          ]
+        },
+        "link": "Link 10008",
+        "network": "<Network>",
+        "signal_head": "SignalHead 4",
+        "vehicle_route": "VehicleRoute 2-1"
+      }
+    ],
+    [
+      "Lane 10009-1",
+      {
+        "data_collection_point": "DataCollectionPoint 14",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10009-1"
+          ]
+        },
+        "link": "Link 10009",
+        "network": "<Network>",
+        "signal_head": "SignalHead 6",
+        "vehicle_route": "VehicleRoute 2-3"
+      }
+    ],
+    [
+      "Lane 10010-1",
+      {
+        "data_collection_point": "DataCollectionPoint 16",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10010-1"
+          ]
+        },
+        "link": "Link 10010",
+        "network": "<Network>",
+        "signal_head": "SignalHead 8",
+        "vehicle_route": "VehicleRoute 3-2"
+      }
+    ],
+    [
+      "Lane 10011-1",
+      {
+        "data_collection_point": "DataCollectionPoint 15",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10011-1"
+          ]
+        },
+        "link": "Link 10011",
+        "network": "<Network>",
+        "signal_head": "SignalHead 7",
+        "vehicle_route": "VehicleRoute 3-1"
+      }
+    ],
+    [
+      "Lane 10012-1",
+      {
+        "data_collection_point": "DataCollectionPoint 17",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10012-1"
+          ]
+        },
+        "link": "Link 10012",
+        "network": "<Network>",
+        "signal_head": "SignalHead 9",
+        "vehicle_route": "VehicleRoute 3-3"
+      }
+    ],
+    [
+      "Lane 10013-1",
+      {
+        "data_collection_point": "DataCollectionPoint 19",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10013-1"
+          ]
+        },
+        "link": "Link 10013",
+        "network": "<Network>",
+        "signal_head": "SignalHead 11",
+        "vehicle_route": "VehicleRoute 4-2"
+      }
+    ],
+    [
+      "Lane 10014-1",
+      {
+        "data_collection_point": "DataCollectionPoint 18",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10014-1"
+          ]
+        },
+        "link": "Link 10014",
+        "network": "<Network>",
+        "signal_head": "SignalHead 10",
+        "vehicle_route": "VehicleRoute 4-1"
+      }
+    ],
+    [
+      "Lane 10015-1",
+      {
+        "data_collection_point": "DataCollectionPoint 20",
+        "id": 1,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10015-1"
+          ]
+        },
+        "link": "Link 10015",
+        "network": "<Network>",
+        "signal_head": "SignalHead 12",
+        "vehicle_route": "VehicleRoute 4-3"
+      }
+    ],
+    [
+      "Link 1",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "1: DataCollectionPoint 1"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "10: DelayMeasurement 10",
+            "11: DelayMeasurement 11",
+            "12: DelayMeasurement 12"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 1-1"
+          ]
+        },
+        "from_links": {
+          "Links": []
+        },
+        "id": 1,
+        "input_volume": 500,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 1-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.4588044263128"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 1",
+        "road": "Road 1",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 1-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10000: Link 10000",
+            "10013: Link 10013",
+            "10014: Link 10014"
+          ]
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "10: TravelTimeMeasurement 10",
+            "11: TravelTimeMeasurement 11",
+            "12: TravelTimeMeasurement 12"
+          ]
+        },
+        "type": "main",
+        "vehicle_input": "VehicleInput 4",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "Link 2",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "2: DataCollectionPoint 2"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 2-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10005: Link 10005",
+            "10012: Link 10012",
+            "10013: Link 10013"
+          ]
+        },
+        "id": 2,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 2-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.45880442631284"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 2",
+        "road": "Road 2",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 2-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": []
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "type": "main",
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Link 3",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "3: DataCollectionPoint 3"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 3-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10006: Link 10006",
+            "10007: Link 10007",
+            "10011: Link 10011"
+          ]
+        },
+        "id": 3,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 3-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.4588044263128"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 3",
+        "road": "Road 3",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 3-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": []
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "type": "main",
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Link 4",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "4: DataCollectionPoint 4"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "4: DelayMeasurement 4",
+            "5: DelayMeasurement 5",
+            "6: DelayMeasurement 6"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 4-1"
+          ]
+        },
+        "from_links": {
+          "Links": []
+        },
+        "id": 4,
+        "input_volume": 500,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 4-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.45880442631284"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 4",
+        "road": "Road 4",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 4-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10001: Link 10001",
+            "10007: Link 10007",
+            "10008: Link 10008"
+          ]
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "4: TravelTimeMeasurement 4",
+            "5: TravelTimeMeasurement 5",
+            "6: TravelTimeMeasurement 6"
+          ]
+        },
+        "type": "main",
+        "vehicle_input": "VehicleInput 2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "Link 5",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "5: DataCollectionPoint 5"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "1: DelayMeasurement 1",
+            "2: DelayMeasurement 2",
+            "3: DelayMeasurement 3"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 5-1"
+          ]
+        },
+        "from_links": {
+          "Links": []
+        },
+        "id": 5,
+        "input_volume": 500,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 5-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.0986111573703"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 5",
+        "road": "Road 5",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 5-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10002: Link 10002",
+            "10004: Link 10004",
+            "10005: Link 10005"
+          ]
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "1: TravelTimeMeasurement 1",
+            "2: TravelTimeMeasurement 2",
+            "3: TravelTimeMeasurement 3"
+          ]
+        },
+        "type": "main",
+        "vehicle_input": "VehicleInput 1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "Link 6",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "6: DataCollectionPoint 6"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 6-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10004: Link 10004",
+            "10008: Link 10008",
+            "10015: Link 10015"
+          ]
+        },
+        "id": 6,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 6-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.05889148244586"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 6",
+        "road": "Road 6",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 6-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": []
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "type": "main",
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Link 7",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "7: DataCollectionPoint 7"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 7-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10009: Link 10009",
+            "10010: Link 10010",
+            "10014: Link 10014"
+          ]
+        },
+        "id": 7,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 7-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 200.01917807015846"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 7",
+        "road": "Road 7",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 7-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": []
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "type": "main",
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Link 8",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "8: DataCollectionPoint 8"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "7: DelayMeasurement 7",
+            "8: DelayMeasurement 8",
+            "9: DelayMeasurement 9"
+          ]
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 8-1"
+          ]
+        },
+        "from_links": {
+          "Links": []
+        },
+        "id": 8,
+        "input_volume": 500,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 8-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 199.99533902903406"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 8",
+        "road": "Road 8",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 8-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10003: Link 10003",
+            "10010: Link 10010",
+            "10011: Link 10011"
+          ]
+        },
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "7: TravelTimeMeasurement 7",
+            "8: TravelTimeMeasurement 8",
+            "9: TravelTimeMeasurement 9"
+          ]
+        },
+        "type": "main",
+        "vehicle_input": "VehicleInput 3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "Link 9",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 9-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10000: Link 10000"
+          ]
+        },
+        "id": 9,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 9-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 50.287475417286274"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 9",
+        "road": "Road 1",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 9-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10015: Link 10015"
+          ]
+        },
+        "type": "right"
+      }
+    ],
+    [
+      "Link 10",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 10-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10001: Link 10001"
+          ]
+        },
+        "id": 10,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 50.287475417286245"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 10",
+        "road": "Road 4",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 10-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10009: Link 10009"
+          ]
+        },
+        "type": "right"
+      }
+    ],
+    [
+      "Link 11",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 11-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10002: Link 10002"
+          ]
+        },
+        "id": 11,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 11-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 50.0604763752148"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 11",
+        "road": "Road 5",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 11-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10006: Link 10006"
+          ]
+        },
+        "type": "right"
+      }
+    ],
+    [
+      "Link 12",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lanes": {
+          "Lanes": [
+            "1: Lane 12-1"
+          ]
+        },
+        "from_links": {
+          "Links": [
+            "10003: Link 10003"
+          ]
+        },
+        "id": 12,
+        "input_volume": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 12-1#2"
+          ]
+        },
+        "length_info": [
+          "'length': 50.02075225800249"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "queue_counter": "QueueCounter 12",
+        "road": "Road 8",
+        "to_lanes": {
+          "Lanes": [
+            "1: Lane 12-1#3"
+          ]
+        },
+        "to_links": {
+          "Links": [
+            "10012: Link 10012"
+          ]
+        },
+        "type": "right"
+      }
+    ],
+    [
+      "Link 10000",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lane": "Lane 1-1#2",
+        "from_link": "Link 1",
+        "id": 10000,
+        "input_volume": null,
+        "intersection": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10000-1"
+          ]
+        },
+        "length_info": [
+          "'length': 8.387938509022222",
+          "'to_pos': 0.014642721567431558",
+          "'from_pos': 142.75823580168407"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": "Road 1",
+        "signal_head": null,
+        "to_lane": "Lane 9-1#2",
+        "to_link": "Link 9",
+        "travel_time_measurements": null,
+        "type": "connector",
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Link 10001",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lane": "Lane 4-1#2",
+        "from_link": "Link 4",
+        "id": 10001,
+        "input_volume": null,
+        "intersection": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10001-1"
+          ]
+        },
+        "length_info": [
+          "'length': 7.368797635007022",
+          "'to_pos': 0.04490738278659945",
+          "'from_pos': 143.97551990763577"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": "Road 4",
+        "signal_head": null,
+        "to_lane": "Lane 10-1#2",
+        "to_link": "Link 10",
+        "travel_time_measurements": null,
+        "type": "connector",
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Link 10002",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lane": "Lane 5-1#2",
+        "from_link": "Link 5",
+        "id": 10002,
+        "input_volume": null,
+        "intersection": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10002-1"
+          ]
+        },
+        "length_info": [
+          "'length': 6.989491618607745",
+          "'to_pos': 0.24414795415995325",
+          "'from_pos': 144.48336524053983"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": "Road 5",
+        "signal_head": null,
+        "to_lane": "Lane 11-1#2",
+        "to_link": "Link 11",
+        "travel_time_measurements": null,
+        "type": "connector",
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Link 10003",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": []
+        },
+        "from_lane": "Lane 8-1#2",
+        "from_link": "Link 8",
+        "id": 10003,
+        "input_volume": null,
+        "intersection": null,
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10003-1"
+          ]
+        },
+        "length_info": [
+          "'length': 6.719533938802769",
+          "'to_pos': 0.0542098818803122",
+          "'from_pos': 144.50893835870582"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": "Road 8",
+        "signal_head": null,
+        "to_lane": "Lane 12-1#2",
+        "to_link": "Link 12",
+        "travel_time_measurements": null,
+        "type": "connector",
+        "vehicle_route": null
+      }
+    ],
+    [
+      "Link 10004",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "10: DataCollectionPoint 10"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "2: DelayMeasurement 2"
+          ]
+        },
+        "from_lane": "Lane 5-1#2",
+        "from_link": "Link 5",
+        "id": 10004,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10004-1"
+          ]
+        },
+        "length_info": [
+          "'length': 28.6650240174004",
+          "'to_pos': 0.11686464140158694",
+          "'from_pos': 199.99238664732442"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 2",
+        "to_lane": "Lane 6-1#2",
+        "to_link": "Link 6",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "2: TravelTimeMeasurement 2"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 1-2"
+      }
+    ],
+    [
+      "Link 10005",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "9: DataCollectionPoint 9"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "1: DelayMeasurement 1"
+          ]
+        },
+        "from_lane": "Lane 5-1#2",
+        "from_link": "Link 5",
+        "id": 10005,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10005-1"
+          ]
+        },
+        "length_info": [
+          "'length': 16.464076064349285",
+          "'to_pos': 0.05783645125618569",
+          "'from_pos': 199.8358942181986"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 1",
+        "to_lane": "Lane 2-1#2",
+        "to_link": "Link 2",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "1: TravelTimeMeasurement 1"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 1-1"
+      }
+    ],
+    [
+      "Link 10006",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "11: DataCollectionPoint 11"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "3: DelayMeasurement 3"
+          ]
+        },
+        "from_lane": "Lane 11-1#2",
+        "from_link": "Link 11",
+        "id": 10006,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10006-1"
+          ]
+        },
+        "length_info": [
+          "'length': 23.734276568245292",
+          "'to_pos': 0.06225438950736629",
+          "'from_pos': 49.96810738850748"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 3",
+        "to_lane": "Lane 3-1#2",
+        "to_link": "Link 3",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "3: TravelTimeMeasurement 3"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 1-3"
+      }
+    ],
+    [
+      "Link 10007",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "13: DataCollectionPoint 13"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "5: DelayMeasurement 5"
+          ]
+        },
+        "from_lane": "Lane 4-1#2",
+        "from_link": "Link 4",
+        "id": 10007,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10007-1"
+          ]
+        },
+        "length_info": [
+          "'length': 27.98209591731446",
+          "'to_pos': 0.0003598231428426616",
+          "'from_pos': 200.32460633566967"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 5",
+        "to_lane": "Lane 3-1#2",
+        "to_link": "Link 3",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "5: TravelTimeMeasurement 5"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 2-2"
+      }
+    ],
+    [
+      "Link 10008",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "12: DataCollectionPoint 12"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "4: DelayMeasurement 4"
+          ]
+        },
+        "from_lane": "Lane 4-1#2",
+        "from_link": "Link 4",
+        "id": 10008,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10008-1"
+          ]
+        },
+        "length_info": [
+          "'length': 17.41137638783163",
+          "'to_pos': 0.1290794470487077",
+          "'from_pos': 200.2002312188804"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 4",
+        "to_lane": "Lane 6-1#2",
+        "to_link": "Link 6",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "4: TravelTimeMeasurement 4"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 2-1"
+      }
+    ],
+    [
+      "Link 10009",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "14: DataCollectionPoint 14"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "6: DelayMeasurement 6"
+          ]
+        },
+        "from_lane": "Lane 10-1#2",
+        "from_link": "Link 10",
+        "id": 10009,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10009-1"
+          ]
+        },
+        "length_info": [
+          "'length': 24.667095530200136",
+          "'to_pos': 0.04905504958659894",
+          "'from_pos': 50.244418691252"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 6",
+        "to_lane": "Lane 7-1#2",
+        "to_link": "Link 7",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "6: TravelTimeMeasurement 6"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 2-3"
+      }
+    ],
+    [
+      "Link 10010",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "16: DataCollectionPoint 16"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "8: DelayMeasurement 8"
+          ]
+        },
+        "from_lane": "Lane 8-1#2",
+        "from_link": "Link 8",
+        "id": 10010,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10010-1"
+          ]
+        },
+        "length_info": [
+          "'length': 28.602565215237234",
+          "'to_pos': 0.048824710288581326",
+          "'from_pos': 199.90630924906353"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 8",
+        "to_lane": "Lane 7-1#2",
+        "to_link": "Link 7",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "8: TravelTimeMeasurement 8"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 3-2"
+      }
+    ],
+    [
+      "Link 10011",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "15: DataCollectionPoint 15"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "7: DelayMeasurement 7"
+          ]
+        },
+        "from_lane": "Lane 8-1#2",
+        "from_link": "Link 8",
+        "id": 10011,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10011-1"
+          ]
+        },
+        "length_info": [
+          "'length': 16.307134327681794",
+          "'to_pos': 0.0613754134169876",
+          "'from_pos': 199.8442680142877"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 7",
+        "to_lane": "Lane 3-1#2",
+        "to_link": "Link 3",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "7: TravelTimeMeasurement 7"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 3-1"
+      }
+    ],
+    [
+      "Link 10012",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "17: DataCollectionPoint 17"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "9: DelayMeasurement 9"
+          ]
+        },
+        "from_lane": "Lane 12-1#2",
+        "from_link": "Link 12",
+        "id": 10012,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10012-1"
+          ]
+        },
+        "length_info": [
+          "'length': 25.60667423183531",
+          "'to_pos': 0.11603345820044147",
+          "'from_pos': 49.86778178630961"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 9",
+        "to_lane": "Lane 2-1#2",
+        "to_link": "Link 2",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "9: TravelTimeMeasurement 9"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 3-3"
+      }
+    ],
+    [
+      "Link 10013",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "19: DataCollectionPoint 19"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "11: DelayMeasurement 11"
+          ]
+        },
+        "from_lane": "Lane 1-1#2",
+        "from_link": "Link 1",
+        "id": 10013,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10013-1"
+          ]
+        },
+        "length_info": [
+          "'length': 27.976702056124196",
+          "'to_pos': 0.1155939701552663",
+          "'from_pos': 200.42788375803212"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 11",
+        "to_lane": "Lane 2-1#2",
+        "to_link": "Link 2",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "11: TravelTimeMeasurement 11"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 4-2"
+      }
+    ],
+    [
+      "Link 10014",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "18: DataCollectionPoint 18"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "10: DelayMeasurement 10"
+          ]
+        },
+        "from_lane": "Lane 1-1#2",
+        "from_link": "Link 1",
+        "id": 10014,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10014-1"
+          ]
+        },
+        "length_info": [
+          "'length': 15.27134470132849",
+          "'to_pos': 0.04861996424590079",
+          "'from_pos': 200.45364819715377"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 10",
+        "to_lane": "Lane 7-1#2",
+        "to_link": "Link 7",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "10: TravelTimeMeasurement 10"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 4-1"
+      }
+    ],
+    [
+      "Link 10015",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "20: DataCollectionPoint 20"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "12: DelayMeasurement 12"
+          ]
+        },
+        "from_lane": "Lane 9-1#2",
+        "from_link": "Link 9",
+        "id": 10015,
+        "input_volume": null,
+        "intersection": "Intersection 1",
+        "lanes": {
+          "Lanes": [
+            "1: Lane 10015-1"
+          ]
+        },
+        "length_info": [
+          "'length': 24.35017773773537",
+          "'to_pos': 0.06722070966548005",
+          "'from_pos': 50.234311906262235"
+        ],
+        "links": "<Links ledger>",
+        "network": "<Network>",
+        "road": null,
+        "signal_head": "SignalHead 12",
+        "to_lane": "Lane 6-1#2",
+        "to_link": "Link 6",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "12: TravelTimeMeasurement 12"
+          ]
+        },
+        "type": "connector",
+        "vehicle_route": "VehicleRoute 4-3"
+      }
+    ],
+    [
+      "QueueCounter 1",
+      {
+        "id": 1,
+        "link": "Link 1",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1"
+      }
+    ],
+    [
+      "QueueCounter 2",
+      {
+        "id": 2,
+        "link": "Link 2",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 2"
+      }
+    ],
+    [
+      "QueueCounter 3",
+      {
+        "id": 3,
+        "link": "Link 3",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 3"
+      }
+    ],
+    [
+      "QueueCounter 4",
+      {
+        "id": 4,
+        "link": "Link 4",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4"
+      }
+    ],
+    [
+      "QueueCounter 5",
+      {
+        "id": 5,
+        "link": "Link 5",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5"
+      }
+    ],
+    [
+      "QueueCounter 6",
+      {
+        "id": 6,
+        "link": "Link 6",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 6"
+      }
+    ],
+    [
+      "QueueCounter 7",
+      {
+        "id": 7,
+        "link": "Link 7",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 7"
+      }
+    ],
+    [
+      "QueueCounter 8",
+      {
+        "id": 8,
+        "link": "Link 8",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8"
+      }
+    ],
+    [
+      "QueueCounter 9",
+      {
+        "id": 9,
+        "link": "Link 9",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1"
+      }
+    ],
+    [
+      "QueueCounter 10",
+      {
+        "id": 10,
+        "link": "Link 10",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4"
+      }
+    ],
+    [
+      "QueueCounter 11",
+      {
+        "id": 11,
+        "link": "Link 11",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5"
+      }
+    ],
+    [
+      "QueueCounter 12",
+      {
+        "id": 12,
+        "link": "Link 12",
+        "network": "<Network>",
+        "queue_counters": "<QueueCounters ledger>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8"
+      }
+    ],
+    [
+      "Road 1",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "1: DataCollectionPoint 1",
+            "18: DataCollectionPoint 18",
+            "19: DataCollectionPoint 19",
+            "20: DataCollectionPoint 20"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "10: DelayMeasurement 10",
+            "11: DelayMeasurement 11",
+            "12: DelayMeasurement 12"
+          ]
+        },
+        "downstream_road": null,
+        "id": 1,
+        "inflow_volume": null,
+        "input_intersection": null,
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.4588044263128,
+        "links": {
+          "Links": [
+            "1: Link 1",
+            "9: Link 9",
+            "10000: Link 10000"
+          ]
+        },
+        "main_link": "Link 1",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": "Intersection 1",
+        "queue_counters": {
+          "QueueCounters": [
+            "1: QueueCounter 1",
+            "9: QueueCounter 9"
+          ]
+        },
+        "right_connector": "Link 10000",
+        "right_link": "Link 9",
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [
+          "1: 10",
+          "2: 11",
+          "3: 12"
+        ],
+        "signal_groups": {
+          "SignalGroups": [
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "10: TravelTimeMeasurement 10",
+            "11: TravelTimeMeasurement 11",
+            "12: TravelTimeMeasurement 12"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "Road 2",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "2: DataCollectionPoint 2"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": []
+        },
+        "downstream_road": null,
+        "id": 2,
+        "inflow_volume": null,
+        "input_intersection": "Intersection 1",
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.45880442631284,
+        "links": {
+          "Links": [
+            "2: Link 2"
+          ]
+        },
+        "main_link": "Link 2",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": null,
+        "queue_counters": {
+          "QueueCounters": [
+            "2: QueueCounter 2"
+          ]
+        },
+        "right_connector": null,
+        "right_link": null,
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [],
+        "signal_groups": {
+          "SignalGroups": []
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "turn_ratios": null,
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Road 3",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "3: DataCollectionPoint 3"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": []
+        },
+        "downstream_road": null,
+        "id": 3,
+        "inflow_volume": null,
+        "input_intersection": "Intersection 1",
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.4588044263128,
+        "links": {
+          "Links": [
+            "3: Link 3"
+          ]
+        },
+        "main_link": "Link 3",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": null,
+        "queue_counters": {
+          "QueueCounters": [
+            "3: QueueCounter 3"
+          ]
+        },
+        "right_connector": null,
+        "right_link": null,
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [],
+        "signal_groups": {
+          "SignalGroups": []
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "turn_ratios": null,
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Road 4",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "4: DataCollectionPoint 4",
+            "12: DataCollectionPoint 12",
+            "13: DataCollectionPoint 13",
+            "14: DataCollectionPoint 14"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "4: DelayMeasurement 4",
+            "5: DelayMeasurement 5",
+            "6: DelayMeasurement 6"
+          ]
+        },
+        "downstream_road": null,
+        "id": 4,
+        "inflow_volume": null,
+        "input_intersection": null,
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.45880442631284,
+        "links": {
+          "Links": [
+            "4: Link 4",
+            "10: Link 10",
+            "10001: Link 10001"
+          ]
+        },
+        "main_link": "Link 4",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": "Intersection 1",
+        "queue_counters": {
+          "QueueCounters": [
+            "4: QueueCounter 4",
+            "10: QueueCounter 10"
+          ]
+        },
+        "right_connector": "Link 10001",
+        "right_link": "Link 10",
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [
+          "1: 4",
+          "2: 5",
+          "3: 6"
+        ],
+        "signal_groups": {
+          "SignalGroups": [
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6"
+          ]
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "4: TravelTimeMeasurement 4",
+            "5: TravelTimeMeasurement 5",
+            "6: TravelTimeMeasurement 6"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "Road 5",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "5: DataCollectionPoint 5",
+            "9: DataCollectionPoint 9",
+            "10: DataCollectionPoint 10",
+            "11: DataCollectionPoint 11"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "1: DelayMeasurement 1",
+            "2: DelayMeasurement 2",
+            "3: DelayMeasurement 3"
+          ]
+        },
+        "downstream_road": null,
+        "id": 5,
+        "inflow_volume": null,
+        "input_intersection": null,
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.0986111573703,
+        "links": {
+          "Links": [
+            "5: Link 5",
+            "11: Link 11",
+            "10002: Link 10002"
+          ]
+        },
+        "main_link": "Link 5",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": "Intersection 1",
+        "queue_counters": {
+          "QueueCounters": [
+            "5: QueueCounter 5",
+            "11: QueueCounter 11"
+          ]
+        },
+        "right_connector": "Link 10002",
+        "right_link": "Link 11",
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [
+          "1: 1",
+          "2: 2",
+          "3: 3"
+        ],
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3"
+          ]
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "1: TravelTimeMeasurement 1",
+            "2: TravelTimeMeasurement 2",
+            "3: TravelTimeMeasurement 3"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "Road 6",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "6: DataCollectionPoint 6"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": []
+        },
+        "downstream_road": null,
+        "id": 6,
+        "inflow_volume": null,
+        "input_intersection": "Intersection 1",
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.05889148244586,
+        "links": {
+          "Links": [
+            "6: Link 6"
+          ]
+        },
+        "main_link": "Link 6",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": null,
+        "queue_counters": {
+          "QueueCounters": [
+            "6: QueueCounter 6"
+          ]
+        },
+        "right_connector": null,
+        "right_link": null,
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [],
+        "signal_groups": {
+          "SignalGroups": []
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "turn_ratios": null,
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Road 7",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "7: DataCollectionPoint 7"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": []
+        },
+        "downstream_road": null,
+        "id": 7,
+        "inflow_volume": null,
+        "input_intersection": "Intersection 1",
+        "left_connector": null,
+        "left_link": null,
+        "length": 200.01917807015846,
+        "links": {
+          "Links": [
+            "7: Link 7"
+          ]
+        },
+        "main_link": "Link 7",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": null,
+        "queue_counters": {
+          "QueueCounters": [
+            "7: QueueCounter 7"
+          ]
+        },
+        "right_connector": null,
+        "right_link": null,
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [],
+        "signal_groups": {
+          "SignalGroups": []
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": []
+        },
+        "turn_ratios": null,
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": null
+      }
+    ],
+    [
+      "Road 8",
+      {
+        "data_collection_points": {
+          "DataCollectionPoints": [
+            "8: DataCollectionPoint 8",
+            "15: DataCollectionPoint 15",
+            "16: DataCollectionPoint 16",
+            "17: DataCollectionPoint 17"
+          ]
+        },
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "7: DelayMeasurement 7",
+            "8: DelayMeasurement 8",
+            "9: DelayMeasurement 9"
+          ]
+        },
+        "downstream_road": null,
+        "id": 8,
+        "inflow_volume": null,
+        "input_intersection": null,
+        "left_connector": null,
+        "left_link": null,
+        "length": 199.99533902903406,
+        "links": {
+          "Links": [
+            "8: Link 8",
+            "12: Link 12",
+            "10003: Link 10003"
+          ]
+        },
+        "main_link": "Link 8",
+        "max_speed": 60,
+        "network": "<Network>",
+        "num_vehs_record_df": null,
+        "num_vehs_record_list": [],
+        "output_intersection": "Intersection 1",
+        "queue_counters": {
+          "QueueCounters": [
+            "8: QueueCounter 8",
+            "12: QueueCounter 12"
+          ]
+        },
+        "right_connector": "Link 10003",
+        "right_link": "Link 12",
+        "roads": "<Roads ledger>",
+        "route_signal_group_map": [
+          "1: 7",
+          "2: 8",
+          "3: 9"
+        ],
+        "signal_groups": {
+          "SignalGroups": [
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9"
+          ]
+        },
+        "speed_record_df": null,
+        "speed_record_list": [],
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "7: TravelTimeMeasurement 7",
+            "8: TravelTimeMeasurement 8",
+            "9: TravelTimeMeasurement 9"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "type": 1,
+        "upstream_road": null,
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "SignalController 1",
+      {
+        "future_phase_ids": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 1,
+        "intersection": "Intersection 1",
+        "mpc_controller": null,
+        "network": "<Network>",
+        "num_phases": 17,
+        "num_red_steps": 2,
+        "phase_map": [
+          "1: [1, 2, 7, 8]",
+          "2: [4, 5, 10, 11]",
+          "3: [3, 4, 9, 10]",
+          "4: [1, 6, 7, 12]",
+          "5: [1, 2, 3, 10]",
+          "6: [1, 4, 5, 6]",
+          "7: [4, 7, 8, 9]",
+          "8: [7, 10, 11, 12]",
+          "9: [1, 2, 7, 10]",
+          "10: [1, 4, 5, 10]",
+          "11: [1, 4, 7, 8]",
+          "12: [4, 7, 10, 11]",
+          "13: [1, 3, 4, 10]",
+          "14: [1, 4, 6, 7]",
+          "15: [4, 7, 9, 10]",
+          "16: [1, 7, 10, 12]",
+          "17: [1, 4, 7, 10]"
+        ],
+        "record_df": null,
+        "record_list": [],
+        "signal_controllers": "<SignalControllers ledger>",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-1",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 1,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "1: SignalHead 1"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-2",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 2,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "2: SignalHead 2"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-3",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 3,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 5",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "3: SignalHead 3"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-4",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 4,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "4: SignalHead 4"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-5",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 5,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "5: SignalHead 5"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-6",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 6,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 4",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "6: SignalHead 6"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-7",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 7,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "7: SignalHead 7"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-8",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 8,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "8: SignalHead 8"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-9",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 9,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 8",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "9: SignalHead 9"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-10",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 10,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "route_id": 1,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "10: SignalHead 10"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-11",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 11,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "route_id": 2,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "11: SignalHead 11"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalGroup 1-12",
+      {
+        "future_signal_colors": {
+          "deque": [],
+          "maxlen": 8
+        },
+        "id": 12,
+        "network": "<Network>",
+        "record_df": null,
+        "record_list": [],
+        "road": "Road 1",
+        "route_id": 3,
+        "signal_controller": "SignalController 1",
+        "signal_groups": {
+          "SignalGroups": [
+            "1: SignalGroup 1-1",
+            "2: SignalGroup 1-2",
+            "3: SignalGroup 1-3",
+            "4: SignalGroup 1-4",
+            "5: SignalGroup 1-5",
+            "6: SignalGroup 1-6",
+            "7: SignalGroup 1-7",
+            "8: SignalGroup 1-8",
+            "9: SignalGroup 1-9",
+            "10: SignalGroup 1-10",
+            "11: SignalGroup 1-11",
+            "12: SignalGroup 1-12"
+          ]
+        },
+        "signal_heads": {
+          "SignalHeads": [
+            "12: SignalHead 12"
+          ]
+        }
+      }
+    ],
+    [
+      "SignalHead 1",
+      {
+        "connector": "Link 10005",
+        "id": 1,
+        "lane": "Lane 10005-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 1-1"
+      }
+    ],
+    [
+      "SignalHead 2",
+      {
+        "connector": "Link 10004",
+        "id": 2,
+        "lane": "Lane 10004-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 1-2"
+      }
+    ],
+    [
+      "SignalHead 3",
+      {
+        "connector": "Link 10006",
+        "id": 3,
+        "lane": "Lane 10006-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 1-3"
+      }
+    ],
+    [
+      "SignalHead 4",
+      {
+        "connector": "Link 10008",
+        "id": 4,
+        "lane": "Lane 10008-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 2-1"
+      }
+    ],
+    [
+      "SignalHead 5",
+      {
+        "connector": "Link 10007",
+        "id": 5,
+        "lane": "Lane 10007-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 2-2"
+      }
+    ],
+    [
+      "SignalHead 6",
+      {
+        "connector": "Link 10009",
+        "id": 6,
+        "lane": "Lane 10009-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 2-3"
+      }
+    ],
+    [
+      "SignalHead 7",
+      {
+        "connector": "Link 10011",
+        "id": 7,
+        "lane": "Lane 10011-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 3-1"
+      }
+    ],
+    [
+      "SignalHead 8",
+      {
+        "connector": "Link 10010",
+        "id": 8,
+        "lane": "Lane 10010-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 3-2"
+      }
+    ],
+    [
+      "SignalHead 9",
+      {
+        "connector": "Link 10012",
+        "id": 9,
+        "lane": "Lane 10012-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 3-3"
+      }
+    ],
+    [
+      "SignalHead 10",
+      {
+        "connector": "Link 10014",
+        "id": 10,
+        "lane": "Lane 10014-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 4-1"
+      }
+    ],
+    [
+      "SignalHead 11",
+      {
+        "connector": "Link 10013",
+        "id": 11,
+        "lane": "Lane 10013-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 4-2"
+      }
+    ],
+    [
+      "SignalHead 12",
+      {
+        "connector": "Link 10015",
+        "id": 12,
+        "lane": "Lane 10015-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_heads": "<SignalHeads ledger>",
+        "vehicle_route": "VehicleRoute 4-3"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 1",
+      {
+        "delay_measurement": "DelayMeasurement 1",
+        "end_link": "Link 10005",
+        "id": 1,
+        "network": "<Network>",
+        "road": "Road 5",
+        "route_id": 1,
+        "start_link": "Link 5",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 1-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 2",
+      {
+        "delay_measurement": "DelayMeasurement 2",
+        "end_link": "Link 10004",
+        "id": 2,
+        "network": "<Network>",
+        "road": "Road 5",
+        "route_id": 2,
+        "start_link": "Link 5",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 1-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 3",
+      {
+        "delay_measurement": "DelayMeasurement 3",
+        "end_link": "Link 10006",
+        "id": 3,
+        "network": "<Network>",
+        "road": "Road 5",
+        "route_id": 3,
+        "start_link": "Link 5",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 1-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 4",
+      {
+        "delay_measurement": "DelayMeasurement 4",
+        "end_link": "Link 10008",
+        "id": 4,
+        "network": "<Network>",
+        "road": "Road 4",
+        "route_id": 1,
+        "start_link": "Link 4",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 2-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 5",
+      {
+        "delay_measurement": "DelayMeasurement 5",
+        "end_link": "Link 10007",
+        "id": 5,
+        "network": "<Network>",
+        "road": "Road 4",
+        "route_id": 2,
+        "start_link": "Link 4",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 2-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 6",
+      {
+        "delay_measurement": "DelayMeasurement 6",
+        "end_link": "Link 10009",
+        "id": 6,
+        "network": "<Network>",
+        "road": "Road 4",
+        "route_id": 3,
+        "start_link": "Link 4",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 2-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 7",
+      {
+        "delay_measurement": "DelayMeasurement 7",
+        "end_link": "Link 10011",
+        "id": 7,
+        "network": "<Network>",
+        "road": "Road 8",
+        "route_id": 1,
+        "start_link": "Link 8",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 3-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 8",
+      {
+        "delay_measurement": "DelayMeasurement 8",
+        "end_link": "Link 10010",
+        "id": 8,
+        "network": "<Network>",
+        "road": "Road 8",
+        "route_id": 2,
+        "start_link": "Link 8",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 3-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 9",
+      {
+        "delay_measurement": "DelayMeasurement 9",
+        "end_link": "Link 10012",
+        "id": 9,
+        "network": "<Network>",
+        "road": "Road 8",
+        "route_id": 3,
+        "start_link": "Link 8",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 3-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 10",
+      {
+        "delay_measurement": "DelayMeasurement 10",
+        "end_link": "Link 10014",
+        "id": 10,
+        "network": "<Network>",
+        "road": "Road 1",
+        "route_id": 1,
+        "start_link": "Link 1",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 4-1",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 11",
+      {
+        "delay_measurement": "DelayMeasurement 11",
+        "end_link": "Link 10013",
+        "id": 11,
+        "network": "<Network>",
+        "road": "Road 1",
+        "route_id": 2,
+        "start_link": "Link 1",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 4-2",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "TravelTimeMeasurement 12",
+      {
+        "delay_measurement": "DelayMeasurement 12",
+        "end_link": "Link 10015",
+        "id": 12,
+        "network": "<Network>",
+        "road": "Road 1",
+        "route_id": 3,
+        "start_link": "Link 1",
+        "travel_time_measurements": "<TravelTimeMeasurements ledger>",
+        "vehicle_route": "VehicleRoute 4-3",
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "VehicleInput 1",
+      {
+        "id": 1,
+        "link": "Link 5",
+        "vehicle_inputs": "<VehicleInputs ledger>"
+      }
+    ],
+    [
+      "VehicleInput 2",
+      {
+        "id": 2,
+        "link": "Link 4",
+        "vehicle_inputs": "<VehicleInputs ledger>"
+      }
+    ],
+    [
+      "VehicleInput 3",
+      {
+        "id": 3,
+        "link": "Link 8",
+        "vehicle_inputs": "<VehicleInputs ledger>"
+      }
+    ],
+    [
+      "VehicleInput 4",
+      {
+        "id": 4,
+        "link": "Link 1",
+        "vehicle_inputs": "<VehicleInputs ledger>"
+      }
+    ],
+    [
+      "VehicleRoute 1-1",
+      {
+        "connector": "Link 10005",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 1",
+        "id": 1,
+        "lane": "Lane 10005-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_head": "SignalHead 1",
+        "travel_time_measurement": "TravelTimeMeasurement 1",
+        "turn_ratio": 3.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 1-1",
+            "2: VehicleRoute 1-2",
+            "3: VehicleRoute 1-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "VehicleRoute 1-2",
+      {
+        "connector": "Link 10004",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 2",
+        "id": 2,
+        "lane": "Lane 10004-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_head": "SignalHead 2",
+        "travel_time_measurement": "TravelTimeMeasurement 2",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 1-1",
+            "2: VehicleRoute 1-2",
+            "3: VehicleRoute 1-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "VehicleRoute 1-3",
+      {
+        "connector": "Link 10006",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 3",
+        "id": 3,
+        "lane": "Lane 10006-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_head": "SignalHead 3",
+        "travel_time_measurement": "TravelTimeMeasurement 3",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 1-1",
+            "2: VehicleRoute 1-2",
+            "3: VehicleRoute 1-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 1"
+      }
+    ],
+    [
+      "VehicleRoute 2-1",
+      {
+        "connector": "Link 10008",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 4",
+        "id": 1,
+        "lane": "Lane 10008-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_head": "SignalHead 4",
+        "travel_time_measurement": "TravelTimeMeasurement 4",
+        "turn_ratio": 3.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 2-1",
+            "2: VehicleRoute 2-2",
+            "3: VehicleRoute 2-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "VehicleRoute 2-2",
+      {
+        "connector": "Link 10007",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 5",
+        "id": 2,
+        "lane": "Lane 10007-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_head": "SignalHead 5",
+        "travel_time_measurement": "TravelTimeMeasurement 5",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 2-1",
+            "2: VehicleRoute 2-2",
+            "3: VehicleRoute 2-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "VehicleRoute 2-3",
+      {
+        "connector": "Link 10009",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 6",
+        "id": 3,
+        "lane": "Lane 10009-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_head": "SignalHead 6",
+        "travel_time_measurement": "TravelTimeMeasurement 6",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 2-1",
+            "2: VehicleRoute 2-2",
+            "3: VehicleRoute 2-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 2"
+      }
+    ],
+    [
+      "VehicleRoute 3-1",
+      {
+        "connector": "Link 10011",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 7",
+        "id": 1,
+        "lane": "Lane 10011-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_head": "SignalHead 7",
+        "travel_time_measurement": "TravelTimeMeasurement 7",
+        "turn_ratio": 3.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 3-1",
+            "2: VehicleRoute 3-2",
+            "3: VehicleRoute 3-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "VehicleRoute 3-2",
+      {
+        "connector": "Link 10010",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 8",
+        "id": 2,
+        "lane": "Lane 10010-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_head": "SignalHead 8",
+        "travel_time_measurement": "TravelTimeMeasurement 8",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 3-1",
+            "2: VehicleRoute 3-2",
+            "3: VehicleRoute 3-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "VehicleRoute 3-3",
+      {
+        "connector": "Link 10012",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 9",
+        "id": 3,
+        "lane": "Lane 10012-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_head": "SignalHead 9",
+        "travel_time_measurement": "TravelTimeMeasurement 9",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 3-1",
+            "2: VehicleRoute 3-2",
+            "3: VehicleRoute 3-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 3"
+      }
+    ],
+    [
+      "VehicleRoute 4-1",
+      {
+        "connector": "Link 10014",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 10",
+        "id": 1,
+        "lane": "Lane 10014-1",
+        "network": "<Network>",
+        "route_id": 1,
+        "signal_head": "SignalHead 10",
+        "travel_time_measurement": "TravelTimeMeasurement 10",
+        "turn_ratio": 3.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 4-1",
+            "2: VehicleRoute 4-2",
+            "3: VehicleRoute 4-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "VehicleRoute 4-2",
+      {
+        "connector": "Link 10013",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 11",
+        "id": 2,
+        "lane": "Lane 10013-1",
+        "network": "<Network>",
+        "route_id": 2,
+        "signal_head": "SignalHead 11",
+        "travel_time_measurement": "TravelTimeMeasurement 11",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 4-1",
+            "2: VehicleRoute 4-2",
+            "3: VehicleRoute 4-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "VehicleRoute 4-3",
+      {
+        "connector": "Link 10015",
+        "data_collection_point": null,
+        "delay_measurement": "DelayMeasurement 12",
+        "id": 3,
+        "lane": "Lane 10015-1",
+        "network": "<Network>",
+        "route_id": 3,
+        "signal_head": "SignalHead 12",
+        "travel_time_measurement": "TravelTimeMeasurement 12",
+        "turn_ratio": 1.0,
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 4-1",
+            "2: VehicleRoute 4-2",
+            "3: VehicleRoute 4-3"
+          ]
+        },
+        "vehicle_routing_decision": "VehicleRoutingDecision 4"
+      }
+    ],
+    [
+      "VehicleRoutingDecision 1",
+      {
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "1: DelayMeasurement 1",
+            "2: DelayMeasurement 2",
+            "3: DelayMeasurement 3"
+          ]
+        },
+        "id": 1,
+        "link": "Link 5",
+        "network": "<Network>",
+        "num_routes_map": [
+          "0: 0",
+          "1: 1",
+          "2: 1",
+          "3: 1"
+        ],
+        "road": "Road 5",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "1: TravelTimeMeasurement 1",
+            "2: TravelTimeMeasurement 2",
+            "3: TravelTimeMeasurement 3"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 1-1",
+            "2: VehicleRoute 1-2",
+            "3: VehicleRoute 1-3"
+          ]
+        },
+        "vehicle_routing_decisions": "<VehicleRoutingDecisions ledger>"
+      }
+    ],
+    [
+      "VehicleRoutingDecision 2",
+      {
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "4: DelayMeasurement 4",
+            "5: DelayMeasurement 5",
+            "6: DelayMeasurement 6"
+          ]
+        },
+        "id": 2,
+        "link": "Link 4",
+        "network": "<Network>",
+        "num_routes_map": [
+          "0: 0",
+          "1: 1",
+          "2: 1",
+          "3: 1"
+        ],
+        "road": "Road 4",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "4: TravelTimeMeasurement 4",
+            "5: TravelTimeMeasurement 5",
+            "6: TravelTimeMeasurement 6"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 2-1",
+            "2: VehicleRoute 2-2",
+            "3: VehicleRoute 2-3"
+          ]
+        },
+        "vehicle_routing_decisions": "<VehicleRoutingDecisions ledger>"
+      }
+    ],
+    [
+      "VehicleRoutingDecision 3",
+      {
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "7: DelayMeasurement 7",
+            "8: DelayMeasurement 8",
+            "9: DelayMeasurement 9"
+          ]
+        },
+        "id": 3,
+        "link": "Link 8",
+        "network": "<Network>",
+        "num_routes_map": [
+          "0: 0",
+          "1: 1",
+          "2: 1",
+          "3: 1"
+        ],
+        "road": "Road 8",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "7: TravelTimeMeasurement 7",
+            "8: TravelTimeMeasurement 8",
+            "9: TravelTimeMeasurement 9"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 3-1",
+            "2: VehicleRoute 3-2",
+            "3: VehicleRoute 3-3"
+          ]
+        },
+        "vehicle_routing_decisions": "<VehicleRoutingDecisions ledger>"
+      }
+    ],
+    [
+      "VehicleRoutingDecision 4",
+      {
+        "delay_measurements": {
+          "DelayMeasurements": [
+            "10: DelayMeasurement 10",
+            "11: DelayMeasurement 11",
+            "12: DelayMeasurement 12"
+          ]
+        },
+        "id": 4,
+        "link": "Link 1",
+        "network": "<Network>",
+        "num_routes_map": [
+          "0: 0",
+          "1: 1",
+          "2: 1",
+          "3: 1"
+        ],
+        "road": "Road 1",
+        "travel_time_measurements": {
+          "TravelTimeMeasurements": [
+            "10: TravelTimeMeasurement 10",
+            "11: TravelTimeMeasurement 11",
+            "12: TravelTimeMeasurement 12"
+          ]
+        },
+        "turn_ratios": [
+          "1: 3",
+          "2: 1",
+          "3: 1"
+        ],
+        "vehicle_routes": {
+          "VehicleRoutes": [
+            "1: VehicleRoute 4-1",
+            "2: VehicleRoute 4-2",
+            "3: VehicleRoute 4-3"
+          ]
+        },
+        "vehicle_routing_decisions": "<VehicleRoutingDecisions ledger>"
+      }
+    ]
+  ]
+}
