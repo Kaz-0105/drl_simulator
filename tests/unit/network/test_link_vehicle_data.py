@@ -71,6 +71,15 @@ def test_vehicles_df_when_all_next_links_are_none(snapshot):
     snapshot.assert_match('vehicles_df_next_link_none', frame_to_snapshot(link.vehicles_df))
 
 
+def test_vehicle_data_is_fetched_in_one_com_call():
+    link = make_link(ROWS)
+    link.update()
+    assert link.com.Vehs.calls == [(
+        'GetMultipleAttributes',
+        ('No', 'Pos', 'Length', 'InQueue', 'Speed', 'Lane', 'VehRoutSta', 'NextLink'),
+    )]
+
+
 def test_vehicles_df_without_vehicles(snapshot):
     link = make_link([])
     link.update()

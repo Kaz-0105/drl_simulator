@@ -74,6 +74,30 @@ def test_record_is_readable_with_tail(snapshot):
     })
 
 
+def test_measurements_fetch_num_vehs_in_one_com_call():
+    from objects.data_collections import DataCollectionMeasurements
+    from libs.container import Container
+    from tests.fakes.vissim_com import FakeComCollection, InlineExecutor
+
+    measurements = DataCollectionMeasurements.__new__(DataCollectionMeasurements)
+    Container.__init__(measurements)
+    first, second = make_measurement(), make_measurement()
+    first.id, second.id = 8, 9
+    measurements.add(first)
+    measurements.add(second)
+    measurements.executor = InlineExecutor()
+    measurements.com = FakeComCollection([
+        {'No': 9, 'Vehs(Current, Last, All)': 2},
+        {'No': 8, 'Vehs(Current, Last, All)': None},
+    ])
+
+    measurements.update()
+
+    assert measurements.com.calls == [('GetMultipleAttributes', ('No', 'Vehs(Current, Last, All)'))]
+    assert first.get('current_num_vehs') == 0
+    assert second.get('current_num_vehs') == 2
+
+
 def test_data_collection_point_reads_through_measurement():
     from objects.data_collections import DataCollectionPoint
 

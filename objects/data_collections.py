@@ -1,6 +1,7 @@
 from libs.container import Container
 from libs.object import Object
 
+import numpy as np
 import pandas as pd
 
 class DataCollectionPoints(Container):
@@ -163,12 +164,10 @@ class DataCollectionMeasurements(Container):
             self.add(DataCollectionMeasurement(data_collection_measurement_com, self))
     
     def update(self):
-        measurement_ids = [tmp_data[1] for tmp_data in self.com.GetMultiAttValues('No')]
-        veh_nums = [tmp_data[1] for tmp_data in self.com.GetMultiAttValues('Vehs(Current, Last, All)')]
-
-        for index, measurement_id in enumerate(measurement_ids):
+        # get id and the number of vehicles of all measurements in one COM call
+        for measurement_id, num_vehs in self.com.GetMultipleAttributes(('No', 'Vehs(Current, Last, All)')):
             measurement = self[measurement_id]
-            self.executor.submit(measurement.update, veh_nums[index])
+            self.executor.submit(measurement.update, num_vehs)
     
 class DataCollectionMeasurement(Object):
     DURATION = 60 # seconds
@@ -196,6 +195,26 @@ class DataCollectionMeasurement(Object):
         return self.network.simulation.get('time_step')
     
     @property
+    def num_vehs_record(self):
+        # make DataFrame only when it is read, and reuse it until the next update
+        if self.num_vehs_record_df is None:
+            self.num_vehs_record_df = self._makeNumVehsRecordDf()
+        return self.num_vehs_record_df
+
+    def _makeNumVehsRecordDf(self):
+        columns = ['time', 'num_vehs']
+        if len(self.num_vehs_record_list) == 0:
+            return pd.DataFrame(columns=columns)
+
+        # same dtype and index as appending rows one by one with DataFrame.loc
+        # (each row [time, num_vehs] is converted to a common dtype, e.g. float64)
+        return pd.DataFrame(
+            np.array(self.num_vehs_record_list),
+            columns=columns,
+            index=pd.Index(np.arange(len(self.num_vehs_record_list))),
+        )
+
+    @property
     def flow_rate(self):
         if self.type != 'single':
             raise Exception(f"Flow rate is only available for single type data collection measurement, but the type of DataCollectionMeasurement {self.id} is {self.type}")
@@ -214,7 +233,8 @@ class DataCollectionMeasurement(Object):
         self.type = None 
 
         self.current_num_vehs = 0
-        self.num_vehs_record = pd.DataFrame(columns=['time', 'num_vehs'])
+        self.num_vehs_record_list = []   # [[time, num_vehs], ...]
+        self.num_vehs_record_df = None   # cache of num_vehs_record
         return
     
     def _connectObjects(self):
@@ -228,7 +248,8 @@ class DataCollectionMeasurement(Object):
     
     def update(self, num_vehs):
         self.current_num_vehs = 0 if num_vehs is None else num_vehs
-        self.num_vehs_record.loc[len(self.num_vehs_record)] = [self.current_time, self.current_num_vehs]
+        self.num_vehs_record_list.append([self.current_time, self.current_num_vehs])
+        self.num_vehs_record_df = None
         return
 
     def getFlowRate(self, duration_step=None):
