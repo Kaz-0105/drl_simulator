@@ -29,3 +29,17 @@ torch = { index = "pytorch-cu126" }
 name = "pytorch-cu126"
 url = "https://download.pytorch.org/whl/cu126"
 explicit = true
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "vissim: Vissim（COM）が必要なテスト",
+    "slow: 実行に数分以上かかるテスト",
+]
+addopts = "-m 'not vissim and not slow'"
