@@ -76,6 +76,9 @@ class Intersection(Object):
             else:
                 raise NotImplementedError(f"Not supported drl_framework: {self.network.get('drl_framework')}")
         
+        elif self.network.get('control_method') == 'scoot':
+            self.scoot_controller = None
+
         elif self.network.get('control_method') == 'scoot_legacy':
             self.scoot_legacy_controller = None
 

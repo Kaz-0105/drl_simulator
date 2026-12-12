@@ -70,6 +70,9 @@ class SignalController(Object):
         elif simulation_info['control_method'] == 'mpc':
             mpc_info = self.config.get('mpc_info')
             self.future_phase_ids = deque(maxlen=mpc_info['remained_steps'] + mpc_info['utilize_steps'])
+        elif simulation_info['control_method'] == 'scoot':
+            # ScootController gives the phase one step at a time
+            self.future_phase_ids = deque(maxlen=2)
         elif simulation_info['control_method'] == 'scoot_legacy':
             scoot_legacy_info = self.config.get('scoot_legacy_info')
             self.future_phase_ids = deque(maxlen=scoot_legacy_info['limits']['cycle']['max'] - 3 * scoot_legacy_info['limits']['split']['min'])
@@ -121,6 +124,9 @@ class SignalController(Object):
             else:
                 raise NotImplementedError(f"Not supported drl_framework: {self.network.get('drl_framework')}")
         
+        elif self.network.get('control_method') == 'scoot':
+            self.scoot_controller = None
+
         elif self.network.get('control_method') == 'scoot_legacy':
             self.scoot_legacy_controller = None
 
@@ -333,6 +339,8 @@ class SignalGroup(Object):
         elif simulatior_info['control_method'] == 'mpc':
             mpc_info = self.config.get('mpc_info')
             self.future_signal_colors = deque(maxlen=mpc_info['remained_steps'] + mpc_info['utilize_steps'])
+        elif simulatior_info['control_method'] == 'scoot':
+            self.future_signal_colors = deque(maxlen=2)
         elif simulatior_info['control_method'] == 'scoot_legacy':
             scoot_legacy_info = self.config.get('scoot_legacy_info')
             self.future_signal_colors = deque(maxlen=scoot_legacy_info['limits']['cycle']['max'] - 3 * scoot_legacy_info['limits']['split']['min'])
