@@ -337,5 +337,5 @@ uv run python -m analysis run all --dry-run          # 読み込む結果と出�
 3. **出力先**: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする，という分け方でよいか。
 4. ~~**手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。~~ → 決定（2026-12-12）: 状態（マクロのみ／ミクロも含む）とフェーズ数で区別する。「手法の定義」の表を参照。
 5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
-6. **古い結果**: `scoot` を作り直す前の結果（`data/` に残っているもの）は，`scoot_legacy` として扱ってよいか。区別する手がかり（保存された `config.yaml` のキーなど）はあるか。
+6. **古い結果**: `scoot` を作り直す前の結果の扱いは [scoot-rerun-plan.md](scoot-rerun-plan.md) に分けて起票した。新旧は保存された `config.yaml` のキー（新しい `scoot` には `stages` がある）で区別できる。
 7. **計算時間の保存**: G のために SCOOT・Max-Pressure の計算時間も保存するよう，シミュレーション側（[objects/network.py](../objects/network.py)）を変えてよいか。
