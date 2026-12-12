@@ -93,3 +93,13 @@ def test_phases_to_df_has_same_columns_as_phases_4_csv():
     assert list(df.columns) == expected_columns
     assert list(df['id']) == list(range(1, 18))
     assert (df['active_flg'] == 1).all()
+
+
+# --- config/meta/phases/phases_<道路数>.csv ---
+
+@pytest.mark.parametrize('num_roads', [3, 4, 5])
+def test_phases_csv_has_active_flg(num_roads):
+    # DRL（objects/master_agents.py）は active_flg が 1 のフェーズだけを使う
+    df = pd.read_csv(PHASES_DIR / f"phases_{num_roads}.csv", index_col=False)
+    assert 'active_flg' in df.columns
+    assert set(df['active_flg']) <= {0, 1}
