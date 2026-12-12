@@ -5,6 +5,7 @@
 
 - 作成日: 2026-12-12
 - 対象: `develop`（f0e996815）時点のコード
+- 進捗: 「進め方」の 1（安全網）と 2（A-3, B-6 の一部）を実施済み。次は 3（B-1 / B-2）
 
 ## 方針
 
@@ -51,6 +52,16 @@
 | [objects/links.py](../objects/links.py) `Link._makeFormattedVehicleData` | 車両1台ごとに正規表現と経路の検索をしている | 文字列分割と，事前に作った辞書で引く |
 
 > **注意**: `flow_rate` や `inflow_rate` などの値は制御器も読んでいる。中の持ち方だけを変え，返す値が完全に同じになるようにする。
+
+#### 実施内容（A-3）
+
+- 先に特性テストで今の出力を固定した（[tests/unit/network/](../tests/unit/network/)）。`vehicles_df` と `num_vehs_record` は，列・dtype・index の種類・同じ位置の車両の並び順まで比べる。
+- `Link`: 車両の属性 8 つを `Vehs.GetMultipleAttributes` の 1 回で取る（Vissim 2021 で使えることを実機で確認）。車線番号は文字列の分割で取り，`route_id` はリンクごとにキャッシュする。
+- `DataCollectionMeasurements.update`: `No` と台数を `GetMultipleAttributes` の 1 回で取る。
+- `DataCollectionMeasurement`: 記録は list に足し，`num_vehs_record` を読んだときに DataFrame を作る（次の更新まで使い回す）。`np.array(rows)` で作り，今と同じ dtype（float64）と index（`Index`）にしている。
+- `Road.summarizeData`: `concat` を最後に 1 回だけにし，経路ごとの台数は `value_counts` で数える。
+- **未実施**: `Net.Vehicles` から全車両を一括で取ってリンクごとに振り分ける案。`sort_values` が安定ソートでないため，取得順が変わると同じ位置の車両の並びが変わるおそれがある。取得順が同じかを実機で確かめてから行う。
+- 確認: 7-4-1 / balanced_800 / seed 1 / 200 秒で，mpc・scoot の CSV（各 35 ファイル）が変更前と完全一致した。実行時間（Vissim の起動を含む，1 回ずつ）は mpc 812 → 654 秒，scoot 314 → 180 秒。drl（test）は学習済みモデル（`data/drl`）が worktree にないため未確認。
 
 ---
 
@@ -117,6 +128,14 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 | `control_method: bc` | [config/config.py](../config/config.py) の時点で例外になるため，各所の `bc` 用の分岐は実行されない |
 | 設定ファイルの監視 | `Config`（`config/` を監視）と `ConfigChangeHandler`（`layout/` を監視）の2つの watchdog が別々にある。後者は相対パス `'layout'` を使っており，カレントディレクトリに依存する |
 
+#### 実施内容（B-6）
+
+- `simulation_count`: `simulation_id` を返すように修正した。
+- `_deactivate`: `ConfigChangeHandler.stop()` を毎エピソード呼ぶのをやめ，全エピソードの後（`Vissim.run` の最後）に 1 回だけ呼ぶ。
+- 監視先を `root_dir_path / 'layout'` にした。2 つの watchdog を 1 つにまとめるのは未実施。
+- `control_method: bc` の分岐は未対応。`bc` をサポートし続けるか（Config で受け付けるように直すか，各所の分岐と `bc_agent.py` を消すか）を決めてから対応する。
+- いずれも先に再現テストを書いた（[test_vissim_lifecycle.py](../tests/unit/network/test_vissim_lifecycle.py)）。
+
 ---
 
 ## C. ヘキサゴナルアーキテクチャの適用
@@ -150,6 +169,7 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 制御器を壊さない順に進める。
 
 1. **安全網を作る**: 現状のコードで1エピソードを固定シードで走らせ，`performance_metrics.csv` と各ステップの状態量を保存する。以降の変更は，結果が一致するかで確認する。
+   - 実施済み: [misc/baseline/run_baseline.sh](../misc/baseline/run_baseline.sh) で基準結果を取り，[misc/baseline/compare.py](../misc/baseline/compare.py) で比べる。各ステップの状態量は，Vissim を使わない特性テスト（`tests/unit/`）で固定している。
 2. **A-3 の高速化と B-6 のバグ修正**: 小さくて効果が大きい。
 3. **B-1 / B-2**: `NetworkBuilder` を導入し，`__class__.__name__` による分岐をなくす。
 4. **C**: `SimulatorPort` を入れ，COM 呼び出しをアダプタに集める（A-2 もここで対応）。
