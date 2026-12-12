@@ -29,7 +29,7 @@ class Simulation(Common):
             else:
                 raise NotImplementedError(f"Not supported DRL framework: {self.network.get('drl_framework')}")
 
-        elif self.control_method in ['mpc', 'scoot', 'max_pressure']:
+        elif self.control_method in ['mpc', 'scoot_legacy', 'max_pressure']:
             return self.current_time >= self.simulation_time
 
         else:
@@ -69,7 +69,7 @@ class Simulation(Common):
             else:
                 raise NotImplementedError(f"Not supported DRL simulation type: {self.drl_simulation_type}")
 
-        elif self.control_method in ['mpc', 'scoot', 'max_pressure']:
+        elif self.control_method in ['mpc', 'scoot_legacy', 'max_pressure']:
             self.seed = simulator_info['seed']
 
         else:
@@ -200,12 +200,12 @@ class Simulation(Common):
         self.network.save()
         return
     
-    def _runScoot(self):
-        scoot_controllers = self.network.scoot_controllers
+    def _runScootLegacy(self):
+        scoot_legacy_controllers = self.network.scoot_legacy_controllers
 
         while self.current_time < self.simulation_time:
             self.network.update()
-            scoot_controllers.update()
+            scoot_legacy_controllers.update()
             self._runSingleStep()
         
         self.network.update(type='final')
@@ -301,8 +301,8 @@ class Simulation(Common):
             self._runMpc()
         elif self.control_method == 'bc':
             self._runBc()
-        elif self.control_method == 'scoot':
-            self._runScoot()
+        elif self.control_method == 'scoot_legacy':
+            self._runScootLegacy()
         elif self.control_method == 'max_pressure':
             self._runMaxPressure()
         else:

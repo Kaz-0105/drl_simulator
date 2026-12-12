@@ -5,7 +5,7 @@ from collections import deque
 import copy
 import pandas as pd
 
-class ScootControllers(Container):
+class ScootLegacyControllers(Container):
     def __init__(self, network):
         super().__init__()
 
@@ -25,7 +25,7 @@ class ScootControllers(Container):
     def _initElements(self):
         # set each scoot_controller
         for intersection_id, intersection in self.network.intersections.items(sorted_flg=True):
-            scoot_controller = ScootController(
+            scoot_controller = ScootLegacyController(
                 scoot_controllers=self, 
                 intersection=intersection,
                 id=intersection_id
@@ -53,7 +53,7 @@ class ScootControllers(Container):
             scoot_controller.update()
         return
     
-class ScootController(Object):
+class ScootLegacyController(Object):
     PHASE_ORDER_LIST = [1, 3, 2, 4]
     STRAIGHT_PHASE_LIST = [1, 2]
     RIGHT_PHASE_LIST = [3, 4]
@@ -209,7 +209,7 @@ class ScootController(Object):
         self.num_phases = len(self.PHASE_ORDER_LIST)
 
         # set params, remain_steps_info, change_steps, and thresholds
-        scoot_info = self.config.get('scoot_info')
+        scoot_info = self.config.get('scoot_legacy_info')
         self.params = {}
         self.params['split'] = {phase_id: scoot_info['initial']['split'][phase_id - 1] for phase_id in range(1, self.num_phases + 1)}
         self.params['cycle'] = sum(self.params['split'].values())
@@ -324,7 +324,7 @@ class ScootController(Object):
     def _connectObjects(self, intersection):
         # set intersection
         self.intersection = intersection
-        self.intersection.scoot_controller = self
+        self.intersection.scoot_legacy_controller = self
 
         # set signal_controller and roads
         self.signal_controller = self.intersection.signal_controller

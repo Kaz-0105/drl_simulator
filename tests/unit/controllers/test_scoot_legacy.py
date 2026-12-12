@@ -1,13 +1,13 @@
-"""ScootController のスプリット・サイクル長の計算の特性テスト。
+"""ScootLegacyController（旧 SCOOT）のスプリット・サイクル長の計算の特性テスト。
 
-十字路 1 つ分（全道路が type 1: 本線 1 車線 + 右折車線）のスタブで ScootController を作り，
+十字路 1 つ分（全道路が type 1: 本線 1 車線 + 右折車線）のスタブで ScootLegacyController を作り，
 待ち行列・飽和度・スプリット・サイクル長の更新を今の出力と比べる。
 """
 import copy
 
 import pytest
 
-from objects.scoot_controllers import ScootController
+from objects.scoot_legacy_controllers import ScootLegacyController
 from tests.fakes.intersection import (
     load_phases_df,
     make_container,
@@ -110,15 +110,15 @@ def build_controller(road_settings=None):
 
     network = StubObject(simulation=StubObject(time_step=TIME_STEP), current_time=0)
     scoot_controllers = StubObject(
-        config=StubConfig(scoot_info=copy.deepcopy(SCOOT_INFO), phases_df_map={NUM_ROADS: load_phases_df(NUM_ROADS)}),
+        config=StubConfig(scoot_legacy_info=copy.deepcopy(SCOOT_INFO), phases_df_map={NUM_ROADS: load_phases_df(NUM_ROADS)}),
         executor=None,
         shared_resources=None,
         network=network,
     )
     intersection = StubObject(signal_controller=FakeSignalController(), input_roads=make_container(*roads))
-    controller = ScootController(scoot_controllers, intersection, id=1)
+    controller = ScootLegacyController(scoot_controllers, intersection, id=1)
 
-    # ScootControllers._initElements と同じく，全交差点で共有する max_outflow_rate_map を設定する
+    # ScootLegacyControllers._initElements と同じく，全交差点で共有する max_outflow_rate_map を設定する
     controller.max_outflow_rate_map = {
         (NUM_ROADS, 1, route_id, road.get('max_speed')): {}
         for road in roads for route_id in range(1, NUM_ROADS)

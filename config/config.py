@@ -48,8 +48,8 @@ class Config(Common):
                 self.drl_info = config_yaml['drl']
             elif self.simulator_info['control_method'] == 'mpc':
                 self.mpc_info = config_yaml['mpc']
-            elif self.simulator_info['control_method'] == 'scoot':
-                self.scoot_info = config_yaml['scoot']
+            elif self.simulator_info['control_method'] == 'scoot_legacy':
+                self.scoot_legacy_info = config_yaml['scoot_legacy']
             elif self.simulator_info['control_method'] == 'max_pressure':
                 self.max_pressure_info = config_yaml['max_pressure']
             else:
@@ -203,9 +203,9 @@ class Config(Common):
 
             self.save_dir_path_map['metrics'] = save_dir_path
 
-        elif self.simulator_info['control_method'] in ['scoot', 'max_pressure']:
-            if self.simulator_info['control_method'] == 'scoot':
-                method_info = copy.deepcopy(self.scoot_info)
+        elif self.simulator_info['control_method'] in ['scoot_legacy', 'max_pressure']:
+            if self.simulator_info['control_method'] == 'scoot_legacy':
+                method_info = copy.deepcopy(self.scoot_legacy_info)
             else:
                 # max_pressure: keep only the phase settings of the intersection types in this layout (the same as MPC)
                 method_info = copy.deepcopy(self.max_pressure_info)

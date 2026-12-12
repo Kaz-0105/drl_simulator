@@ -1,5 +1,5 @@
 simulator:
-  control_method : drl              # mpc, drl, scoot, max_pressure
+  control_method : drl              # mpc, drl, scoot_legacy, max_pressure
   seed: 1                           # random seed for vissim
   layout_name: 7-4-1                # layout name
   inflow_name: balanced_800         # inflow name
@@ -161,7 +161,7 @@ mpc:
       type: global                # global: use the signal-change binary for whole intersection, local: use the signal-change binary for each route
       weight: 12                  # weights for the term of signal change penalty
 
-scoot:
+scoot_legacy:                     # old SCOOT-like controller (objects/scoot_legacy_controllers.py)
   initial:
     split: [10, 5, 10, 5]        # initial split for each phase (step)
   limits:
