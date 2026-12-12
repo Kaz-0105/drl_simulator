@@ -79,6 +79,9 @@ class Intersection(Object):
         elif self.network.get('control_method') == 'scoot':
             self.scoot_controller = None
 
+        elif self.network.get('control_method') == 'max_pressure':
+            self.max_pressure_controller = None
+
         elif self.network.get('control_method') == 'mpc':
             self.mpc_controller = None
         

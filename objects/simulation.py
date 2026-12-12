@@ -29,7 +29,7 @@ class Simulation(Common):
             else:
                 raise NotImplementedError(f"Not supported DRL framework: {self.network.get('drl_framework')}")
 
-        elif self.control_method in ['mpc', 'scoot']:
+        elif self.control_method in ['mpc', 'scoot', 'max_pressure']:
             return self.current_time >= self.simulation_time
 
         else:
@@ -69,7 +69,7 @@ class Simulation(Common):
             else:
                 raise NotImplementedError(f"Not supported DRL simulation type: {self.drl_simulation_type}")
 
-        elif self.control_method in ['mpc', 'scoot']:
+        elif self.control_method in ['mpc', 'scoot', 'max_pressure']:
             self.seed = simulator_info['seed']
 
         else:
@@ -213,6 +213,18 @@ class Simulation(Common):
 
         return
     
+    def _runMaxPressure(self):
+        max_pressure_controllers = self.network.max_pressure_controllers
+
+        while self.current_time < self.simulation_time:
+            self.network.update()
+            max_pressure_controllers.update()
+            self._runSingleStep()
+
+        self.network.update(type='final')
+        self.network.save()
+        return
+    
     def _showInfo(self, type):
         print('==============================================')
 
@@ -291,6 +303,8 @@ class Simulation(Common):
             self._runBc()
         elif self.control_method == 'scoot':
             self._runScoot()
+        elif self.control_method == 'max_pressure':
+            self._runMaxPressure()
         else:
             raise NotImplementedError(f"Not supported control method: {self.control_method}")
 

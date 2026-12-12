@@ -16,6 +16,7 @@ from objects.mpc_controllers import MpcControllers
 from objects.bc_buffers import BcBuffers
 from objects.bc_agent import BcAgent
 from objects.scoot_controllers import ScootControllers
+from objects.max_pressure_controllers import MaxPressureControllers
 
 import numpy as np
 import torch
@@ -109,6 +110,10 @@ class Network(Common):
         elif self.control_method == 'scoot':
             # set scoot_controllers object
             self.scoot_controllers = ScootControllers(self)
+
+        elif self.control_method == 'max_pressure':
+            # set max_pressure_controllers object
+            self.max_pressure_controllers = MaxPressureControllers(self)
 
         else:
             raise NotImplementedError(f"Not supported control method: {self.control_method}")
@@ -473,7 +478,7 @@ class Network(Common):
         return
 
     def _makeCalcTimeRecordsMap(self):
-        if not self.save_flg_map['calc_time'] or self.control_method == 'scoot':
+        if not self.save_flg_map['calc_time'] or self.control_method in ['scoot', 'max_pressure']:
             return
 
         self.calc_time_records_map = {}
@@ -585,7 +590,7 @@ class Network(Common):
                 index=False
             )
 
-            if self.save_flg_map['calc_time'] and self.control_method != 'scoot':
+            if self.save_flg_map['calc_time'] and self.control_method not in ['scoot', 'max_pressure']:
                 tmp_record_df = self.calc_time_records_map[intersection.get('id')]
                 tmp_record_df.to_csv(
                     path_or_buf=save_dir_path / 'calc_time.csv', 

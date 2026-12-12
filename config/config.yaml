@@ -1,5 +1,5 @@
 simulator:
-  control_method : drl              # mpc, drl, scoot
+  control_method : drl              # mpc, drl, scoot, max_pressure
   seed: 1                           # random seed for vissim
   layout_name: 7-4-1                # layout name
   inflow_name: balanced_800         # inflow name
@@ -210,6 +210,13 @@ scoot:
   constants:
     spillback_length: 0.8 # distance considered as spillback at the branching point (relative to the after-branch lane length) 
     flow_rate: 0.2        # initial max flow rate for each movement [veh/s]
+
+max_pressure:
+  decision_steps: 5             # steps between phase decisions (= minimum green time including the red step)
+  count_type: all               # all: count all vehicles on the road, queue: count only vehicles in queue
+  phases:
+    3-road: 4                   # only 4
+    4-road: 4                   # 4, 8, or 17
 
 save:
   common:

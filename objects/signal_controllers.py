@@ -73,6 +73,9 @@ class SignalController(Object):
         elif simulation_info['control_method'] == 'scoot':
             scoot_info = self.config.get('scoot_info')
             self.future_phase_ids = deque(maxlen=scoot_info['limits']['cycle']['max'] - 3 * scoot_info['limits']['split']['min'])
+        elif simulation_info['control_method'] == 'max_pressure':
+            max_pressure_info = self.config.get('max_pressure_info')
+            self.future_phase_ids = deque(maxlen=max_pressure_info['decision_steps'] + 1)
         else:
             raise NotImplementedError(f"Not supported control method: {simulation_info['control_method']}")
 
@@ -120,6 +123,9 @@ class SignalController(Object):
         
         elif self.network.get('control_method') == 'scoot':
             self.scoot_controller = None
+
+        elif self.network.get('control_method') == 'max_pressure':
+            self.max_pressure_controller = None
 
         elif self.network.get('control_method') == 'mpc':
             self.mpc_controller = None
@@ -330,6 +336,9 @@ class SignalGroup(Object):
         elif simulatior_info['control_method'] == 'scoot':
             scoot_info = self.config.get('scoot_info')
             self.future_signal_colors = deque(maxlen=scoot_info['limits']['cycle']['max'] - 3 * scoot_info['limits']['split']['min'])
+        elif simulatior_info['control_method'] == 'max_pressure':
+            max_pressure_info = self.config.get('max_pressure_info')
+            self.future_signal_colors = deque(maxlen=max_pressure_info['decision_steps'] + 1)
         else:
             raise NotImplementedError(f"Not supported control method: {simulatior_info['control_method']}")
         

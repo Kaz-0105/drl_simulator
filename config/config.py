@@ -50,6 +50,8 @@ class Config(Common):
                 self.mpc_info = config_yaml['mpc']
             elif self.simulator_info['control_method'] == 'scoot':
                 self.scoot_info = config_yaml['scoot']
+            elif self.simulator_info['control_method'] == 'max_pressure':
+                self.max_pressure_info = config_yaml['max_pressure']
             else:
                 raise NotImplementedError(f"Not supported control method: {self.simulator_info['control_method']}")
 
@@ -201,8 +203,16 @@ class Config(Common):
 
             self.save_dir_path_map['metrics'] = save_dir_path
 
-        elif self.simulator_info['control_method'] == 'scoot':
-            scoot_info = copy.deepcopy(self.scoot_info)
+        elif self.simulator_info['control_method'] in ['scoot', 'max_pressure']:
+            if self.simulator_info['control_method'] == 'scoot':
+                method_info = copy.deepcopy(self.scoot_info)
+            else:
+                # max_pressure: keep only the phase settings of the intersection types in this layout (the same as MPC)
+                method_info = copy.deepcopy(self.max_pressure_info)
+                num_roads_set = set(int(num_roads) for num_roads in self.intersections_df['num_roads'])
+                for intersection_type in copy.deepcopy(method_info['phases']).keys():
+                    if int(re.match(r"(\d+)-road", intersection_type)[1]) not in num_roads_set:
+                        del method_info['phases'][intersection_type]
 
             save_dir_path = None
             for tmp_dir_path in control_method_dir_path.glob('config_*'):
@@ -213,7 +223,7 @@ class Config(Common):
                 with open(config_file_path, 'r', encoding='utf-8') as f:
                     config_yaml = yaml.safe_load(f)
                 
-                if config_yaml == scoot_info:
+                if config_yaml == method_info:
                     save_dir_path = tmp_dir_path
                     break
             
@@ -226,7 +236,7 @@ class Config(Common):
                         save_dir_path.mkdir(parents=True, exist_ok=False)
 
                         with open(save_dir_path / 'config.yaml', 'w') as f:
-                            yaml.dump(scoot_info, f)
+                            yaml.dump(method_info, f)
                         break
                     config_idx += 1
 
