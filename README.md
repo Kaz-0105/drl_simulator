@@ -72,69 +72,33 @@ uv run main.py
 
 ## 設定ファイル（config.yaml）
 
-設定はすべて [config/config.yaml](config/config.yaml) で行います。`control_method` で選んだ手法のセクションだけが読まれます。
+設定はすべて [config/config.yaml](config/config.yaml) で行います。**各項目の意味・選べる値・コードでの使われ方・保存先フォルダとの関係は [config/README.md](config/README.md) にまとめています。**
 
-### `simulator`（共通）
+`config.yaml` は次のセクションに分かれていて，`simulator.control_method` で選んだ手法のセクションだけが読まれます。
+
+| セクション | 内容 |
+| --- | --- |
+| `simulator` | 制御手法・レイアウト・流入パターン・シード・シミュレーション時間・時間刻みなど，全手法に共通の設定 |
+| `drl` | 学習とテストの切り替え，終了条件，学習のハイパーパラメータ，Ape-X，状態量，探索，報酬，Q ネットワークの構造 |
+| `mpc` | 予測ホライズン，最適化結果の使い方，現示の数，目的関数 |
+| `scoot` | ステージの並びと初期の長さ，サイクル長の範囲，車群分散モデル，飽和交通流率，Split・Offset・Cycle の最適化 |
+| `scoot_legacy` | 旧 SCOOT のスプリット・サイクル長の初期値と上下限，調整の閾値 |
+| `max_pressure` | 現示を選び直す間隔，数える車両，現示の数 |
+| `save` | 保存する評価指標の選択 |
+
+実験ごとによく変えるのは次の項目です。
 
 | キー | 説明 |
 | --- | --- |
-| `control_method` | `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure` |
-| `seed` | Vissim の乱数シード。`mpc`・`scoot`・DRL の `test` で使う（DRL の `train` では毎回 101〜10000 からランダムに選ぶ） |
-| `layout_name` | レイアウトのディレクトリ名（例: `7-4-1`）。`layout/` 以下から名前で探すので，グループのディレクトリは書かない |
-| `inflow_name` | 流入パターン名。`layout/<グループ>/<layout_name>/link_input_tags/<inflow_name>.csv` を使う（例: `balanced_800`） |
-| `simulation_time` | 1 回のシミュレーションの長さ [s] |
-| `time_step` | 制御の時間刻み [s]。1 ステップごとに現示を決めて Vissim を進める |
-| `num_red_steps` | 現示を切り替えるときに挟む全赤のステップ数 |
-| `max_workers` | 交差点ごとの処理を並列に回すスレッド数（シミュレーションを同時に複数回すわけではない） |
-| `debug.flg` | true にすると，制御を始める前に 30 秒だけ Vissim を進める |
-| `config_change.flg` | true にすると，実行中に書き換えた `config.yaml` を次のエピソードから反映する（DRL の長い学習向け） |
+| `simulator.control_method` | `drl` / `mpc` / `scoot` / `scoot_legacy` / `max_pressure` |
+| `simulator.layout_name` | レイアウトのディレクトリ名（例: `7-4-1`）。`layout/` 以下から名前で探すので，グループのディレクトリは書かない |
+| `simulator.inflow_name` | 流入パターン名（例: `balanced_800`） |
+| `simulator.seed` | Vissim の乱数シード（DRL の `train` では使わない） |
+| `simulator.simulation_time` | 1 回のシミュレーションの長さ [s]。動作確認では 200 秒程度に短くする |
+| `drl.simulation_type` | `train`（学習）/ `test`（評価） |
+| `drl.stop.episode` | 学習を終える累計エピソード数。続けて学習するときは増やす |
 
-### `drl`
-
-| キー | 説明 |
-| --- | --- |
-| `simulation_type` | `train`（学習）/ `test`（評価） |
-| `num_phases` | 選べる現示の数（4 / 8 / 17）。現示の定義は [config/meta/phases/](config/meta/phases/) |
-| `stop` | 学習の終了条件。`type: episode` なら累計 `episode` エピソードで終了，`type: interval` なら `interval` エピソードごとに終了 |
-| `training` | 学習率，更新までに貯めるデータ数（`threshold`），バッチ，勾配クリッピングなど |
-| `framework.apex` | TD ステップ数，ローカルエージェント・ターゲットネットワークの更新間隔，リプレイバッファ（サイズ・優先度） |
-| `duration_steps` | 1 回選んだ現示を続けるステップ数 |
-| `state` | 状態量のオン・オフ（車両・車線・道路・交差点の各スケール） |
-| `action.random` | 探索時の行動の選び方。`normal`（一様）/ `top_k`（Q 値の上位 k 個から選ぶ）/ `num_vehs`（車両数に基づく） |
-| `reward` | 報酬の種類（`waiting_vehicles` / `speedy_vehicles` / `throughput`）と，割引率などのパラメータ |
-| `architecture` | Q ネットワーク（`proto`）の層数・圧縮率・初期化・活性化関数 |
-| `data_augmentation.flg` | 交差点の対称性を使って学習データを増やすか |
-
-### `mpc`
-
-| キー | 説明 |
-| --- | --- |
-| `horizon` | 予測ホライズン（ステップ数） |
-| `utilize_steps` / `remained_steps` | 最適化結果のうち実際に使うステップ数と，再最適化を始めるときに残っているステップ数 |
-| `min_successive_steps` | 同じ現示を続ける最小ステップ数 |
-| `num_max_changes` | 1 回の最適化で許す現示の切り替え回数 |
-| `phases` | 交差点の形（3 / 4 / 5 差路）ごとの現示数 |
-| `objective_function` | 目的関数の定義。`waiting_vehicles.definition` が 4 か 5 のときは新しい実装（`NewMpcController`）を使う |
-| `bc_buffer.flg` | 行動クローン用のデータを保存するか |
-
-### `scoot`
-
-公開文献（Hunt et al. 1981, TRRL LR 1014; Robertson & Bretherton 1991, IEEE Trans. Vehicular Technology 40(1)）に沿って再現した SCOOT です。SCOOT は商用の製品で細部は公開されていないので，論文などでは「SCOOT-like」として扱ってください。計算は [objects/scoot.py](objects/scoot.py)，ステップごとの処理は [objects/scoot_controllers.py](objects/scoot_controllers.py) にあります。
-
-- 使う情報は，流入道路の上流端の感知器（`input` 型の計測点）の台数だけです。サイクル内の位置ごとに指数平滑して周期流入パターンを作り，走行時間と Robertson の分散モデルで停止線への到着を予測します。
-- **Split**: ステージが切り替わる前に，切り替えを `split.change_steps` だけ早める・そのまま・遅らせるのうち，切り替えで青の長さが変わる移動の飽和度の最大値が最も小さいものを選びます。保存している計画には `split.permanent_change_steps` だけ反映します。
-- **Offset**: サイクルの最後のステージで 1 回，次のサイクルの始まりを `offset.change_steps` だけ早める・そのまま・遅らせるのうち，自分の流入リンクと下流の交差点の流入リンクの PI（遅れ + `offset.stop_weight` × 停止回数）が最も小さいものを選びます。
-- **Cycle**: `cycle.interval` 秒ごとに，地域の中で最も混んでいる交差点の飽和度が `cycle.target_saturation` 以下になる最も短いサイクル長を選びます。
-- 交差点のつながりは `road.upstream_road`（Vissim のコネクタから記録した道路のつながり）から求めます。つながった交差点のまとまりが 1 つの地域になり，地域の中は同じサイクル長で動きます（初期のサイクル長もそろえる必要があります）。隣とつながっていない交差点は Offset 最適化をしません。
-- 飽和交通流率は `saturation_flow.per_lane` と，交差点の形・道路 type ごとの停止線の車線のまとまり（`saturation_flow.lane_groups`）から求めます。同じ車線を使う進路は右左折率で分け合います。
-
-### `scoot_legacy`
-
-以前の SCOOT 風の実装です（[objects/scoot_legacy_controllers.py](objects/scoot_legacy_controllers.py)）。スプリットの初期値（`initial.split`），サイクル長とスプリットの上下限（`limits`），飽和度・待ち行列長などに応じた調整の閾値（`adjustment`）を設定します。
-
-### `save`
-
-`performance_metrics` で保存する評価指標（待ち行列長・遅れ・速度・計算時間・流出台数・現示・報酬）を選びます。`road_scale_flg` を true にすると，流入道路ごとの結果も保存します。`drl` ではモデルとリプレイバッファを保存するかを選びます。
+`simulator.num_red_steps` や `drl.num_phases`（`train` のとき）など，書き換えても今のコードでは効かない項目があります。一覧は [config/README.md の注意](config/README.md#注意-値を変えても効かない項目) を参照してください。
 
 ## DRL の学習とテスト
 
@@ -227,7 +191,7 @@ uv run misc/analysis/performance_metric_box_plots/single/plot.py
 | パス | 内容 |
 | --- | --- |
 | `main.py` | エントリポイント。`objects.vissim.Vissim` を作って `run()` する |
-| `config/` | `config.yaml`（実験設定），`config.py`（設定の読み込みと保存先の決定），`figure_config.yaml`（図の体裁），`meta/`（現示・右左折率の定義） |
+| `config/` | `config.yaml`（実験設定。説明は [config/README.md](config/README.md)），`config.py`（設定の読み込みと保存先の決定），`figure_config.yaml`（図の体裁），`meta/`（現示・右左折率の定義） |
 | `libs/` | 共通基盤（`Common`, `Object`, `Container`, `Executor`, `SharedResources` など） |
 | `objects/` | シミュレーションの要素（交差点・道路・リンク・信号など）と制御器（DRL エージェント，MPC，SCOOT） |
 | `objects/neural_networks/apex/` | DRL の Q ネットワーク |
