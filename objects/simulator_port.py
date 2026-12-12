@@ -1,6 +1,7 @@
 """Small port for the simulator operations used by the simulation loop."""
 
 from typing import Protocol
+from libs.errors import ErrorCode, coded_call
 
 
 class SimulatorPort(Protocol):
@@ -47,65 +48,65 @@ class VissimComAdapter:
         self._simulation = vissim_com.Simulation
 
     def load(self, network_path: str, layout_path: str) -> None:
-        self._vissim.LoadNet(network_path)
-        self._vissim.LoadLayout(layout_path)
+        coded_call(ErrorCode.VISSIM_LOAD_NETWORK, f'Vissim network file load failed: {network_path}', self._vissim.LoadNet, network_path)
+        coded_call(ErrorCode.VISSIM_LOAD_LAYOUT, f'Vissim layout file load failed: {layout_path}', self._vissim.LoadLayout, layout_path)
 
     def enable_quick_mode(self) -> None:
-        self._vissim.Graphics.SetAttValue('QuickMode', True)
+        coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim quick mode setup failed', self._vissim.Graphics.SetAttValue, 'QuickMode', True)
 
     def configure_run(self, seed: int, simulation_period: float) -> None:
-        self.configure('RandSeed', seed)
-        self.configure('SimPeriod', simulation_period)
-        self.configure('UseAllCores', True)
-        self.configure('UseMaxSimSpeed', True)
+        coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'RandSeed', seed)
+        coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'SimPeriod', simulation_period)
+        coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'UseAllCores', True)
+        coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'UseMaxSimSpeed', True)
 
     def configure_evaluation(self, simulation_period: float, time_step: float) -> None:
         evaluation = self._vissim.Evaluation
         for prefix in ('Delays', 'Queues', 'DataColl'):
-            evaluation.SetAttValue(f'{prefix}CollectData', True)
-            evaluation.SetAttValue(f'{prefix}FromTime', 0)
-            evaluation.SetAttValue(f'{prefix}ToTime', simulation_period)
-            evaluation.SetAttValue(f'{prefix}Interval', time_step)
+            coded_call(ErrorCode.VISSIM_CONFIGURE, f'Vissim evaluation setup failed: {prefix}', evaluation.SetAttValue, f'{prefix}CollectData', True)
+            coded_call(ErrorCode.VISSIM_CONFIGURE, f'Vissim evaluation setup failed: {prefix}', evaluation.SetAttValue, f'{prefix}FromTime', 0)
+            coded_call(ErrorCode.VISSIM_CONFIGURE, f'Vissim evaluation setup failed: {prefix}', evaluation.SetAttValue, f'{prefix}ToTime', simulation_period)
+            coded_call(ErrorCode.VISSIM_CONFIGURE, f'Vissim evaluation setup failed: {prefix}', evaluation.SetAttValue, f'{prefix}Interval', time_step)
 
     def read_attributes(self, collection, attributes: tuple):
-        return collection.GetMultipleAttributes(attributes)
+        return coded_call(ErrorCode.VISSIM_READ, f'Vissim collection read failed: {attributes}', collection.GetMultipleAttributes, attributes)
 
     def read_vehicle_attributes(self, link, attributes: tuple):
-        return link.Vehs.GetMultipleAttributes(attributes)
+        return coded_call(ErrorCode.VISSIM_READ, f'Vissim vehicle read failed: {attributes}', link.Vehs.GetMultipleAttributes, attributes)
 
     def get_attribute(self, target, attribute: str):
-        return target.AttValue(attribute)
+        return coded_call(ErrorCode.VISSIM_READ, f'Vissim attribute read failed: {attribute}', target.AttValue, attribute)
 
     def get_child(self, target, child_name: str):
-        return getattr(target, child_name)
+        return coded_call(ErrorCode.VISSIM_LOOKUP, f'Vissim object lookup failed: {child_name}', getattr, target, child_name)
 
     def get_all(self, collection):
-        return collection.GetAll()
+        return coded_call(ErrorCode.VISSIM_READ, 'Vissim collection enumeration failed', collection.GetAll)
 
     def get_count(self, collection) -> int:
-        return collection.Count
+        return coded_call(ErrorCode.VISSIM_READ, 'Vissim collection count read failed', lambda: collection.Count)
 
     def get_network(self):
-        return self._vissim.Net
+        return coded_call(ErrorCode.VISSIM_LOOKUP, 'Vissim network object lookup failed', lambda: self._vissim.Net)
 
     def set_attribute(self, target, attribute: str, value) -> None:
-        target.SetAttValue(attribute, value)
+        coded_call(ErrorCode.VISSIM_WRITE, f'Vissim attribute write failed: {attribute}', target.SetAttValue, attribute, value)
 
     def set_signal_state(self, signal_group_com, state: int) -> None:
         self.set_attribute(signal_group_com, 'SigState', state)
 
     def shutdown(self) -> None:
-        self._vissim.Exit()
+        coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim shutdown failed', self._vissim.Exit)
 
     def get_simulation_time(self) -> float:
-        return self._simulation.AttValue('SimSec')
+        return coded_call(ErrorCode.VISSIM_READ, 'Vissim simulation clock read failed', self._simulation.AttValue, 'SimSec')
 
     def configure(self, attribute: str, value) -> None:
-        self._simulation.SetAttValue(attribute, value)
+        coded_call(ErrorCode.VISSIM_CONFIGURE, f'Vissim simulation setting failed: {attribute}', self._simulation.SetAttValue, attribute, value)
 
     def run_until(self, simulation_time: float) -> None:
-        self.configure('SimBreakAt', simulation_time)
-        self._simulation.RunContinuous()
+        coded_call(ErrorCode.VISSIM_CONFIGURE, f'Vissim stop time setup failed: {simulation_time}', self.configure, 'SimBreakAt', simulation_time)
+        coded_call(ErrorCode.VISSIM_RUN, f'Vissim failed while running to {simulation_time}', self._simulation.RunContinuous)
 
 
 class FakeAdapter:

@@ -53,6 +53,10 @@ uv remove <package-name>
 
 ## Running the simulator
 
+Operation-specific error codes and their locations are listed in
+[docs/error-codes.md](docs/error-codes.md). Runtime errors are also written to
+`logs/simulator.log` with the source file and line number.
+
 1. Set the control method, layout, inflow pattern, and other options in [config/config.yaml](config/config.yaml).
 2. Run the command from the repository root. You do not need to activate the virtual environment.
 

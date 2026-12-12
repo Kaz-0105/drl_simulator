@@ -1,5 +1,6 @@
 from libs.common import Common 
 from libs.layout import findLayoutDirPath
+from libs.errors import ErrorCode, SimulatorError, coded_call
 
 import yaml
 import pandas as pd
@@ -29,7 +30,7 @@ class Config(Common):
             self.event_handler = ConfigFileEventHandler(self)
             self.observer = Observer()
             self.observer.schedule(self.event_handler, self.root_dir_path / 'config', recursive=False)
-            self.observer.start()
+            coded_call(ErrorCode.OBSERVER_START, '設定監視の開始に失敗しました', self.observer.start)
             self._showInfo('observer_start')
 
         self._showInfo('finish')
@@ -40,67 +41,100 @@ class Config(Common):
         self.root_dir_path = self.vissim.get('root_dir_path')
 
         # set config.yaml information
-        with open(self.root_dir_path / 'config' / 'config.yaml', 'r', encoding='utf-8') as file:
-            config_yaml = self._normalizeConfigYaml(yaml.safe_load(file))
+        config_path = self.root_dir_path / 'config' / 'config.yaml'
+        config_text = coded_call(
+            ErrorCode.CONFIG_READ, f'設定ファイルを読み込めません: {config_path}',
+            config_path.read_text, encoding='utf-8',
+        )
+        config_yaml = coded_call(
+            ErrorCode.CONFIG_PARSE, f'設定YAMLを解析できません: {config_path}',
+            yaml.safe_load, config_text,
+        )
+        config_yaml = coded_call(
+            ErrorCode.CONFIG_PARSE, f'設定項目の形式が不正です: {config_path}',
+            self._normalizeConfigYaml, config_yaml,
+        )
 
-            self.simulator_info = config_yaml['simulator']
+        self.simulator_info = coded_call(
+            ErrorCode.CONFIG_SCHEMA, f'必須項目 simulator/save または controller 設定がありません: {config_path}',
+            lambda: (config_yaml['simulator'], config_yaml['save']),
+        )[0]
 
-            if self.simulator_info['control_method'] == 'drl':
-                self.drl_info = config_yaml['drl']
-            elif self.simulator_info['control_method'] == 'mpc':
-                self.mpc_info = config_yaml['mpc']
-            elif self.simulator_info['control_method'] == 'scoot':
-                self.scoot_info = config_yaml['scoot']
-            elif self.simulator_info['control_method'] == 'scoot_legacy':
-                self.scoot_legacy_info = config_yaml['scoot_legacy']
-            elif self.simulator_info['control_method'] == 'max_pressure':
-                self.max_pressure_info = config_yaml['max_pressure']
-            else:
-                raise NotImplementedError(f"Not supported control method: {self.simulator_info['control_method']}")
+        if self.simulator_info['control_method'] == 'drl':
+            self.drl_info = config_yaml['drl']
+        elif self.simulator_info['control_method'] == 'mpc':
+            self.mpc_info = config_yaml['mpc']
+        elif self.simulator_info['control_method'] == 'scoot':
+            self.scoot_info = config_yaml['scoot']
+        elif self.simulator_info['control_method'] == 'scoot_legacy':
+            self.scoot_legacy_info = config_yaml['scoot_legacy']
+        elif self.simulator_info['control_method'] == 'max_pressure':
+            self.max_pressure_info = config_yaml['max_pressure']
+        else:
+            raise SimulatorError(
+                ErrorCode.CONFIG_SCHEMA,
+                f"未対応の制御方式です: {self.simulator_info['control_method']}",
+            )
 
-            self.save_info = config_yaml['save']
+        self.save_info = config_yaml['save']
         
         # set config_change_flg
         self.config_change_flg = self.simulator_info['config_change']['flg']
 
         # set layout dir path (layout/<group>/<layout_name>/ is searched by layout_name)
-        self.layout_dir_path = findLayoutDirPath(self.root_dir_path / 'layout', self.simulator_info['layout_name'])
+        self.layout_dir_path = coded_call(
+            ErrorCode.CONFIG_LAYOUT,
+            f"レイアウトが見つからないか、一意に決まりません: {self.simulator_info['layout_name']}",
+            findLayoutDirPath, self.root_dir_path / 'layout', self.simulator_info['layout_name'],
+        )
 
         # set network information
-        with open(self.layout_dir_path / 'roads.csv', 'r', encoding='utf-8', newline='') as f:
-            self.roads_df = pd.read_csv(f, index_col=False)
-        
-        with open(self.layout_dir_path / 'road_link_tags.csv', 'r', encoding='utf-8', newline='') as f:
-            self.road_link_tags_df = pd.read_csv(f, index_col=False)
-        
-        with open(self.layout_dir_path / 'intersections.csv', 'r', encoding='utf-8', newline='') as f:
-            self.intersections_df = pd.read_csv(f, index_col=False)
-
-        with open(self.layout_dir_path / 'intersection_road_tags.csv', 'r', encoding='utf-8', newline='') as f:
-            self.intersection_road_tags_df = pd.read_csv(f, index_col=False)
-
-        with open(self.layout_dir_path / 'intersection_turn_ratio_tags.csv', 'r', encoding='utf-8', newline='') as f:
-            self.intersection_turn_ratio_tags_df = pd.read_csv(f, index_col=False)
+        csv_files = {
+            'roads_df': 'roads.csv',
+            'road_link_tags_df': 'road_link_tags.csv',
+            'intersections_df': 'intersections.csv',
+            'intersection_road_tags_df': 'intersection_road_tags.csv',
+            'intersection_turn_ratio_tags_df': 'intersection_turn_ratio_tags.csv',
+        }
+        for property_name, filename in csv_files.items():
+            csv_path = self.layout_dir_path / filename
+            frame = coded_call(
+                ErrorCode.CONFIG_LAYOUT_CSV, f'レイアウトCSVを読み込めません: {csv_path}',
+                pd.read_csv, csv_path, index_col=False,
+            )
+            setattr(self, property_name, frame)
         
         if self.simulator_info['control_method'] == 'drl':
-            with open(self.layout_dir_path / 'epsilons.csv', 'r', encoding='utf-8', newline='') as f:
-                self.epsilons_df = pd.read_csv(f, index_col=False)
+            epsilon_path = self.layout_dir_path / 'epsilons.csv'
+            self.epsilons_df = coded_call(
+                ErrorCode.CONFIG_LAYOUT_CSV, f'DRL設定CSVを読み込めません: {epsilon_path}',
+                pd.read_csv, epsilon_path, index_col=False,
+            )
 
         link_input_tags_dir_path = self.layout_dir_path / 'link_input_tags'
         if not link_input_tags_dir_path.exists():
-            raise FileNotFoundError(f"Not found: {link_input_tags_dir_path}")
+            raise SimulatorError(
+                ErrorCode.CONFIG_METADATA_CSV,
+                f'リンク入力タグのディレクトリがありません: {link_input_tags_dir_path}',
+            )
         
         self.link_input_tags_df_map = {}
         for link_input_tags_file_path in link_input_tags_dir_path.glob('*.csv'):
-            with open(link_input_tags_file_path, 'r', encoding='utf-8', newline='') as f:
-                self.link_input_tags_df_map[link_input_tags_file_path.stem] = pd.read_csv(f, index_col=False)
+            self.link_input_tags_df_map[link_input_tags_file_path.stem] = coded_call(
+                ErrorCode.CONFIG_METADATA_CSV,
+                f'リンク入力タグCSVを読み込めません: {link_input_tags_file_path}',
+                pd.read_csv, link_input_tags_file_path, index_col=False,
+            )
         
         # set turn_ratio_df_map
         self.turn_ratio_df_map = {}
         turn_ratio_dir_path = self.root_dir_path / 'config' / 'meta' / 'turn_ratio'
         for tmp_file_path in turn_ratio_dir_path.glob('turn_ratio_*.csv'):
             num_roads = int(re.match(rf"turn_ratio_(\d+).csv", tmp_file_path.name)[1])
-            self.turn_ratio_df_map[num_roads] = pd.read_csv(tmp_file_path, index_col=False)
+            self.turn_ratio_df_map[num_roads] = coded_call(
+                ErrorCode.CONFIG_METADATA_CSV, f'右左折率CSVを読み込めません: {tmp_file_path}',
+                pd.read_csv, tmp_file_path, index_col=False,
+            )
         
         phases_dir_path = self.root_dir_path / 'config' / 'meta' / 'phases'
 
@@ -108,13 +142,19 @@ class Config(Common):
         self.phases_df_map = {}
         for tmp_file_path in phases_dir_path.glob('phases_*.csv'):
             num_roads = int(re.match(rf"phases_(\d+).csv", tmp_file_path.name)[1])
-            self.phases_df_map[num_roads] = pd.read_csv(tmp_file_path, index_col=False)
+            self.phases_df_map[num_roads] = coded_call(
+                ErrorCode.CONFIG_METADATA_CSV, f'信号フェーズCSVを読み込めません: {tmp_file_path}',
+                pd.read_csv, tmp_file_path, index_col=False,
+            )
 
         # set symmetry_phases_df_map
         self.symmetry_phases_df_map = {}
         for tmp_file_path in phases_dir_path.glob('symmetry_phases_*.csv'):
             num_roads = int(re.match(rf"symmetry_phases_(\d+).csv", tmp_file_path.name)[1])
-            self.symmetry_phases_df_map[num_roads] = pd.read_csv(tmp_file_path, index_col=False)
+            self.symmetry_phases_df_map[num_roads] = coded_call(
+                ErrorCode.CONFIG_METADATA_CSV, f'対称フェーズCSVを読み込めません: {tmp_file_path}',
+                pd.read_csv, tmp_file_path, index_col=False,
+            )
 
         # set update_flg
         self.update_flg = False
