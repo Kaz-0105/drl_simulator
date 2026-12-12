@@ -17,7 +17,7 @@ PTV Vissim（COM API 経由）を用いた信号機制御シミュレーター�
 
 - OS: Windows（Vissim と `win32com` が必須。Linux/Mac では動かない）
 - Python: 3.11（`.python-version`）。パッケージ管理は uv（`pyproject.toml` / `uv.lock`，仮想環境は `.venv/`）
-- Vissim のバージョン: <!-- TODO -->
+- Vissim のバージョン: PTV Vissim 2021（2021.00-13）。COM の ProgID は `VISSIM.Vissim-64.2100`
 - GPU: あれば CUDA を使用（`torch.cuda.is_available()` で自動判定）。torch は CUDA 11.8 版を PyTorch の index から取得
 
 ```bash
