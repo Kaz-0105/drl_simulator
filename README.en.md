@@ -74,7 +74,7 @@ Vissim starts and loads the selected layout. The simulator advances in increment
 
 ## Configuration (`config.yaml`)
 
-All settings are in [config/config.yaml](config/config.yaml). See the [configuration guide](config/README.md) for details on each option, allowed values, how options are used in the code, and how output directories are selected.
+All settings are in [config/config.yaml](config/config.yaml). See the [English configuration guide](config/README.en.md) for details on each option, allowed values, how options are used in the code, and how output directories are selected ([日本語](config/README.md)).
 
 The file has four top-level sections. The controller selected by `controller.type` determines which controller settings are used.
 
@@ -97,7 +97,7 @@ Commonly changed settings include:
 | `controller.drl.mode` | `train` or `test` |
 | `controller.drl.stopping.episodes` | Cumulative episode count at which training stops. Increase it to continue training. |
 
-Some options, such as `simulation.red_steps` and `controller.drl.phases` during `train`, currently have no effect when changed. See [the configuration guide's notes](config/README.md#注意-値を変えても効かない項目) for the full list.
+Some options, such as `simulation.red_steps` and `controller.drl.phases` during `train`, currently have no effect when changed. See [the configuration guide's notes](config/README.en.md#settings-that-currently-have-no-effect) for the full list.
 
 ## Training and evaluating the DRL controller
 
@@ -153,7 +153,7 @@ data/drl/simulator_<N>/
 
 ## Layouts (road networks)
 
-Road networks are stored in `layout/<group>/<layout_name>/`. In `config.yaml`, specify only the `layout_name` (for example, `9-4-1-c-3-sb`). The [layout guide](layout/README.md) describes naming conventions, layout contents (intersection count, turn ratios, right-turn bays, inflow patterns, and supported controllers), and the purpose of each file.
+Road networks are stored in `layout/<group>/<layout_name>/`. In `config.yaml`, specify only the `layout_name` (for example, `9-4-1-c-3-sb`). The [English layout guide](layout/README.en.md) describes naming conventions, layout contents (intersection count, turn ratios, right-turn bays, inflow patterns, and supported controllers), and the purpose of each file ([日本語](layout/README.md)).
 
 | Group | Layouts | `mpc` / `scoot` / `max_pressure` | `drl` |
 | --- | --- | --- | --- |
@@ -190,12 +190,12 @@ uv run misc/analysis/performance_metric_box_plots/single/plot.py
 | Path | Contents |
 | --- | --- |
 | `main.py` | Entry point; creates `objects.vissim.Vissim` and calls `run()` |
-| `config/` | Experiment settings (`config.yaml`; see [config/README.md](config/README.md)), configuration loading and output path selection (`config.py`), figure settings, and metadata for phases and turn ratios |
+| `config/` | Experiment settings (`config.yaml`; see [config/README.en.md](config/README.en.md)), configuration loading and output path selection (`config.py`), figure settings, and metadata for phases and turn ratios |
 | `libs/` | Shared infrastructure (`Common`, `Object`, `Container`, `Executor`, `SharedResources`, etc.) |
 | `objects/` | Simulation components (intersections, roads, links, signals, etc.) and controllers (DRL agent, MPC, SCOOT) |
 | `objects/neural_networks/apex/` | DRL Q-network |
 | `objects/buffers/` | Ape-X replay buffer |
-| `layout/` | Vissim files and CSVs for each road network (see [layout/README.md](layout/README.md)) |
+| `layout/` | Vissim files and CSVs for each road network (see [layout/README.en.md](layout/README.en.md)) |
 | `misc/analysis/` | Result aggregation and visualization scripts |
 | `data/` | Simulation results and training data |
 | `results/plots/` | Generated plots |
