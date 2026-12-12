@@ -6,21 +6,13 @@ import pandas as pd
 import copy
 
 class SignalControllers(Container):
-    def __init__(self, network):
+    """信号制御器の台帳（network.signal_controllers）。要素の作成と紐づけは NetworkBuilder が行う。"""
+    def __init__(self, upper_object):
         super().__init__()
         
         # set objects
-        self.config = network.config
-        self.network = network
-        self.executor = network.executor
-        
-        # set com object
-        self.com = self.network.com.SignalControllers
-
-        # initialize signal_controller objects
-        for signal_controller_com in self.com.GetAll():
-            self.add(SignalController(signal_controller_com, self))
-        
+        self.config = upper_object.config
+        self.executor = upper_object.executor
         return
     
     def setNextPhaseToVissim(self):
@@ -51,7 +43,7 @@ class SignalController(Object):
 
         # set properties
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
 
     def _initProps(self):
@@ -87,35 +79,16 @@ class SignalController(Object):
         self.record_df = None
         return
 
-    def _connectObjects(self):
-        # set signal_groups
-        self.signal_groups = SignalGroups(self)
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder が埋める）
+        # signal_groups（信号群の台帳）は NetworkBuilder が信号群と一緒に作る
 
-        # set intersection
-        input_road_list = []
-        for signal_group in self.signal_groups.getAll():
-            input_road_list.append(signal_group.road.get('id'))
-        input_road_list = sorted(list(set(input_road_list)))
-
+        # set intersection (NetworkBuilder._connectSignalControllers())
         self.intersection = None
-        for intersection in self.network.intersections.getAll():
-            tmp_input_roads = intersection.input_roads
-            if input_road_list == sorted(tmp_input_roads.getMultiAttValues('id')):
-                self.intersection = intersection
-                break
-    
-        self.intersection.signal_controller = self
 
-        # set phase_map and num_phases
-        phases_df = self.config.get('phases_df_map')[self.intersection.get('num_roads')]
-        self.phase_map = {}
-        for _, phase_row in phases_df.iterrows():
-            tmp_signal_group_ids = []
-            for signal_group_order in range(1, self.intersection.get('num_roads') + 1):
-                tmp_signal_group_ids.append(int(phase_row[f"signal_group{signal_group_order}"]))
-            
-            self.phase_map[int(phase_row['id'])] = tmp_signal_group_ids
-        self.num_phases = len(self.phase_map)
+        # set phase_map and num_phases (NetworkBuilder._connectSignalControllers())
+        self.phase_map = None
+        self.num_phases = None
 
         # set controller
         if self.network.get('control_method') == 'drl':
@@ -224,6 +197,9 @@ class SignalController(Object):
         return len(self.future_phase_ids)
 
 class SignalGroups(Container):
+    """信号群の集まり。信号制御器の信号群の台帳（signal_controller.signal_groups。NetworkBuilder が作る）と，
+    道路に属する信号群の集まりに使う。setPhases などは台帳（signal_controller を持つ）でだけ使う。
+    """
     RED = 1
     GREEN = 3
     def __init__(self, upper_object):
@@ -231,37 +207,12 @@ class SignalGroups(Container):
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'SignalController':
-            # set signal_controller and network
-            self.signal_controller = upper_object
-            self.network = self.signal_controller.network
-
-            # set com object
-            self.com = self.signal_controller.com.SGs
-
-            # initialize signal_group
-            self._initElements()
-        
-        elif upper_object.__class__.__name__ == 'Road':
-            # set road and network
-            self.road = upper_object
-            self.network = self.road.network
-
-        else:
-            raise NotImplementedError(f"Not supported upper object type: {upper_object.__class__.__name__}")
-        
         return
     
     @property
     def phase_map(self):
         return self.signal_controller.get('phase_map')
     
-    def _initElements(self):
-        for signal_group_com in self.com.GetAll():
-            self.add(SignalGroup(signal_group_com, self))
-        return
-
     def setPhases(self, phase_ids):
         # create sig_color_list
         sig_color_list = []
@@ -304,7 +255,7 @@ class SignalGroup(Object):
         self.com = com
         
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
     
     @property
@@ -324,7 +275,7 @@ class SignalGroup(Object):
         # set id
         self.id = int(self.com.AttValue('No'))
 
-        # set route_id (SignalGroup._connectObjects())
+        # set route_id (NetworkBuilder._connectSignalControllers())
         self.route_id = None
 
         # set signal_colors_df
@@ -352,34 +303,10 @@ class SignalGroup(Object):
         
         return
     
-    def _connectObjects(self):
-        # set signal_heads
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder._connectSignalControllers() が埋める）
         self.signal_heads = SignalHeads(self)
-
-        # set road
-        road_list = []
-        for signal_head in self.signal_heads.getAll():
-            road = signal_head.connector.from_link.road
-            if road not in road_list:
-                road_list.append(road)
-        
-        if len(road_list) != 1:
-            raise Exception(f"SignalGroup {self.get('id')} has multiple possible roads: {[road.get('id') for road in road_list]}. Please check the signal head connections.")
-        
-        self.road = road_list[0]
-        self.road.signal_groups.add(self)
-
-        # set route_id and update route_signal_group_map
-        route_list = []
-        for signal_head in self.signal_heads.getAll():
-            if signal_head.get('route_id') not in route_list:
-                route_list.append(signal_head.get('route_id'))
-        
-        if len(route_list) != 1:
-            raise Exception(f"SignalGroup {self.get('id')} has multiple possible route IDs: {route_list}. Please check the signal head connections.")
-        
-        self.route_id = route_list[0]
-        self.road.get('route_signal_group_map')[self.route_id] = self.id
+        self.road = None
         return
 
     def setSignalColors(self, sig_color_list):

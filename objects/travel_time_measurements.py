@@ -2,29 +2,16 @@ from libs.container import Container
 from libs.object import Object
 
 class TravelTimeMeasurements(Container):
+    """旅行時間の計測器の集まり。Network の台帳（network.travel_time_measurements）と，
+    リンク・道路・経路の分岐点に属する計測器の集まりに使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。
+    """
     def __init__(self, upper_object):
         super().__init__()
 
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self.com = self.network.com.VehicleTravelTimeMeasurements
-
-            self._initElements()
-
-        elif upper_object.__class__.__name__ == 'VehicleRoutingDecision':
-            self.vehicle_routing_decision = upper_object
-            self.network = upper_object.network
-        
-        elif upper_object.__class__.__name__ == 'Link':
-            self.link = upper_object
-            self.network = upper_object.network
-    
-    def _initElements(self):
-        for travel_time_measurement_com in self.com.GetAll():
-            self.add(TravelTimeMeasurement(travel_time_measurement_com, self))
         return
 
 class TravelTimeMeasurement(Object):
@@ -39,36 +26,22 @@ class TravelTimeMeasurement(Object):
         self.com = com
 
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
     
     def _initProps(self):
         # set id
         self.id = self.com.AttValue('No')
 
-        # set route_id (VehicleRoute._connectObjects())
+        # set route_id (NetworkBuilder._connectTravelTimeMeasurements())
         self.route_id = None
         return
     
-    def _connectObjects(self):
-        # set link
-        self.start_link = self.network.links[int(self.com.StartLink.AttValue('No'))]
-        self.end_link = self.network.links[int(self.com.EndLink.AttValue('No'))]
-
-        if self.end_link.travel_time_measurements is None:
-            self.end_link.travel_time_measurements = TravelTimeMeasurements(self.end_link)
-        
-        self.start_link.travel_time_measurements.add(self)
-        self.end_link.travel_time_measurements.add(self)
-
-        # set road
-        self.road = self.start_link.road
-        self.road.travel_time_measurements.add(self)
-
-        # set vehicle_route and vehicle_routing_decision
-        self.vehicle_route = self.end_link.vehicle_route
-        self.vehicle_route.travel_time_measurement = self
-        self.route_id = self.vehicle_route.get('route_id')
-        self.vehicle_routing_decision = self.vehicle_route.vehicle_routing_decision
-        self.vehicle_routing_decision.travel_time_measurements.add(self)
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder._connectTravelTimeMeasurements() が埋める）
+        self.start_link = None
+        self.end_link = None
+        self.road = None
+        self.vehicle_route = None
+        self.vehicle_routing_decision = None
         return

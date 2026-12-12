@@ -1,7 +1,7 @@
 """道路どうしのつながり（Vissim に依存しない関数）。
 
 道路は 1 つの交差点にしか属さないので，交差点 A の流出道路と交差点 B の流入道路は別の道路になり，
-Vissim の connector でつながっている。Links._connectObjects がその connector を見つけて connect_roads を呼ぶ。
+Vissim の connector でつながっている。NetworkBuilder._connectLinks がその connector を見つけて connect_roads を呼ぶ。
 
     road.downstream_road: 流出道路の先にある，次の交差点の流入道路（網の外へ出るなら None）
     road.upstream_road  : 流入道路の手前にある，前の交差点の流出道路（網の外から入るなら None）

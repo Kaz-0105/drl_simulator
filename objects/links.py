@@ -1,147 +1,22 @@
 from libs.container import Container
 from libs.object import Object
 from objects.data_collections import DataCollectionPoints
-from objects.road_connections import connect_roads
 
 import pandas as pd
 
 from objects.travel_time_measurements import TravelTimeMeasurements
 
 class Links(Container):
+    """リンクの集まり。Network の台帳（network.links）と，道路・交差点・車線などに属するリンクの集まりに使う。
+
+    台帳の要素の作成と紐づけは NetworkBuilder が行う。
+    """
     def __init__(self, upper_object):
         super().__init__()
         
         # set objects
         self.config = upper_object.config
         self.executor = upper_object.executor
-        
-        if upper_object.__class__.__name__ == 'Network':
-            self.network = upper_object
-            self.com = self.network.com.Links
-
-            self._initElements()
-            self._connectObjects()
-
-        elif upper_object.__class__.__name__ == 'Road':
-            self.road = upper_object
-            self.network = self.road.network
-        
-        elif upper_object.__class__.__name__ == 'Intersection':
-            self.intersection = upper_object
-            self.network = self.intersection.network
-
-        elif upper_object.__class__.__name__ == 'Link':
-            self.link = upper_object
-            self.network = self.link.network
-
-        elif upper_object.__class__.__name__ == 'Lane':
-            self.lane = upper_object
-            self.network = self.lane.network
-        
-        elif upper_object.__class__.__name__ == 'DelayMeasurement':
-            self.delay_measurement = upper_object
-            self.network = self.delay_measurement.network
-        
-        else:
-            raise NotImplementedError(f"Not supported upper object: {upper_object.__class__.__name__}")
-        
-        return
-
-    def _initElements(self): 
-        # get link_info_map
-        link_info_map = {}
-        link_input_tags_df = self.config.get('link_input_tags_df_map')[self.network.simulation.get('inflow_name')]
-        for _, link_input_tag_row in link_input_tags_df.iterrows():
-            link_info_map[int(link_input_tag_row['link_id'])] = {
-                'input_volume': int(link_input_tag_row['input_volume'])
-            }
-
-        road_link_tags_df = self.config.get('road_link_tags_df')
-        for _, road_link_tag_row in road_link_tags_df.iterrows():
-            if int(road_link_tag_row['link_id']) not in link_info_map:
-                link_info_map[int(road_link_tag_row['link_id'])] = {}
-            link_info_map[int(road_link_tag_row['link_id'])]['type'] = road_link_tag_row['type']
-        
-        # make road elements
-        for link_com in self.com.GetAll():
-            self.add(Link(
-                com=link_com, 
-                links=self,
-                link_info=link_info_map[int(link_com.AttValue('No'))] if int(link_com.AttValue('No')) in link_info_map else {}
-            ))
-        return
-    
-    def _connectObjects(self):
-        # set link
-        for link in self.getAll():
-            if link.get('type') != 'connector':
-                continue
-            
-            # set from_link and to_link
-            link.from_link = self[int(link.com.AttValue('FromLink'))]
-            link.from_link.to_links.add(link)
-            link.to_link = self[int(link.com.AttValue('ToLink'))]
-            link.to_link.from_links.add(link)
-
-            # set to_lane and from_lane
-            link.to_lane = link.to_link.lanes[link.com.ToLane.AttValue('Index')]
-            link.from_lane = link.from_link.lanes[link.com.FromLane.AttValue('Index')]
-            if link.to_link.get('type') in ['main', 'link']:
-                link.to_lane.from_connectors.add(link)
-                link.from_lane.to_connectors.add(link)
-            elif link.to_link.get('type') in ['left', 'right']:
-                link.to_lane.from_connector = link
-                link.from_lane.to_connectors.add(link)
-            else:
-                raise NotImplementedError(f"Not supported link type for lane connection: {link.to_link.get('type')}")
-
-        # set road
-        road_link_tags_df = self.config.get('road_link_tags_df')
-        for _, road_link_tag_row in road_link_tags_df.iterrows():
-            link = self[int(road_link_tag_row['link_id'])]
-            road = self.network.roads[int(road_link_tag_row['road_id'])]
-
-            link.road = road
-            road.links.add(link)
-            road.set('inflow_volume', link.get('input_volume'))
-
-            if link.get('type') == 'main':
-                road.main_link = link
-                road.set('length', link.get('length'))
-            elif link.get('type') == 'right':
-                road.right_link = link
-            elif link.get('type') == 'left':
-                road.left_link = link
-            else:
-                raise NotImplementedError(f"Not supported link type: {link.get('type')}")
-                
-        for link in self.getAll():
-            if link.get('type') != 'connector':
-                continue
-
-            if link.to_link.get('type') in ['main', 'link']:
-                # multiple intersection scenario: connector from an output road to the next intersection's input road
-                if link.to_link.road.input_intersection is None:
-                    from_road = link.from_link.get('road')
-                    if from_road is not None:
-                        connect_roads(from_road, link.to_link.road)
-                    continue
-
-                link.intersection = link.to_link.road.input_intersection
-                link.intersection.connectors.add(link)
-
-            elif link.to_link.get('type') == 'right':
-                link.road = link.to_link.road
-                link.road.right_connector = link
-                link.road.links.add(link)
-
-            elif link.to_link.get('type') == 'left':
-                link.road = link.to_link.road
-                link.road.left_connector = link
-                link.road.links.add(link)
-
-            else:
-                raise NotImplementedError(f"Not supported link type for road connection: {link.to_link.get('type')}")
         return
     
     def update(self):
@@ -167,8 +42,7 @@ class Link(Object):
         self.com = com
 
         self._initProps(link_info)
-
-        self._connectObjects()
+        self._initRelations()
         return
     
     @property
@@ -218,44 +92,43 @@ class Link(Object):
 
         return
     
-    def _connectObjects(self):
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder が埋める）
+        # lanes (link.lanes) は NetworkBuilder が車線と一緒に作る
         if self.type == 'connector':
-            # set road (Link._connectObjects)
+            # set road (NetworkBuilder._connectLinks())
             self.road = None
 
-            # set intersection (Links._connectObjects)
+            # set intersection (NetworkBuilder._connectLinks())
             self.intersection = None
 
-            # set travel_time_measurements (TravelTimeMeasurement._connectObjects)
+            # set travel_time_measurements (NetworkBuilder._connectTravelTimeMeasurements())
             self.travel_time_measurements = None
             
         elif self.type == 'main':
-            # set road (Link._connectObjects)
+            # set road (NetworkBuilder._connectLinks())
             self.road = None
 
-            # set travel_time_measurements (TravelTimeMeasurement._connectObjects)
+            # set travel_time_measurements (NetworkBuilder._connectTravelTimeMeasurements())
             self.travel_time_measurements = TravelTimeMeasurements(self)
 
-            # set vehicle_route and vehicle_routing_decision (TravelTimeMeasurement._connectObjects)
+            # set vehicle_routing_decision (NetworkBuilder._connectVehicleRoutingDecisions())
             self.vehicle_routing_decision = None
 
-            # set queue_counter (QueueCounter._connectObjects)
+            # set queue_counter (NetworkBuilder._connectQueueCounters())
             self.queue_counter = None
 
         elif self.type in ['left', 'right']:
-            # set road (Link._connectObjects)
+            # set road (NetworkBuilder._connectLinks())
             self.road = None
 
-            # set queue_counter (QueueCounter._connectObjects)
+            # set queue_counter (NetworkBuilder._connectQueueCounters())
             self.queue_counter = None
 
         else:
             raise NotImplementedError(f"Not supported link type: {self.type}")
 
-        # set lanes
-        self.lanes = Lanes(self)
-
-        # set link (Links._connectObjects())
+        # set link (NetworkBuilder._connectLinks())
         if self.type == 'connector':
             self.from_link = None 
             self.to_link = None
@@ -268,13 +141,13 @@ class Link(Object):
             raise NotImplementedError(f"Not supported link type: {self.type}")
         
         if self.type == 'connector':
-            # set vehicle_route (VehicleRoute._connectObjects())
+            # set vehicle_route (NetworkBuilder._connectVehicleRoutingDecisions())
             self.vehicle_route = None
 
-            # set signal_head (SignalHead._connectObjects())
+            # set signal_head (NetworkBuilder._connectSignalHeads())
             self.signal_head = None
         
-        # set data_collection_points (DataCollectionPoint._connectObjects())
+        # set data_collection_points (NetworkBuilder._connectDataCollectionPoints())
         self.data_collection_points = DataCollectionPoints(self)
         return
     
@@ -373,40 +246,14 @@ class Link(Object):
         return self.queue_counter.get('current_queue_length')
 
 class Lanes(Container):
+    """車線の集まり。リンクの車線の台帳（link.lanes。NetworkBuilder が作る）と，制御器が集める車線の集まりに使う。"""
     def __init__(self, upper_object):
         super().__init__()
 
         # set objects
         self.config = upper_object.config
         self.executor = upper_object.executor
-
-        if upper_object.__class__.__name__ == 'Link':
-            # set link
-            self.link = upper_object
-            self.network = self.link.network
-
-            # set com object
-            self.com = self.link.com.Lanes
-
-            # initialize lane objects
-            self._initElements()
-        
-        elif upper_object.__class__.__name__ == 'MpcController':
-            # set mpc_controller
-            self.mpc_controller = upper_object
-        
-        elif upper_object.__class__.__name__ == 'BcAgent':
-            # set bc_agent
-            self.bc_agent = upper_object
-        
-        else:
-            raise NotImplementedError(f"Not supported upper object: {upper_object.__class__.__name__}")
-
-        return   
-    
-    def _initElements(self):
-        for lane_com in self.com.GetAll():
-            self.add(Lane(lane_com, self))
+        return
     
     def update(self):
         for lane in self.getAll():
@@ -428,7 +275,7 @@ class Lane(Object):
         self.com = com
 
         self._initProps()
-        self._connectObjects()
+        self._initRelations()
         return
     
     @property
@@ -447,28 +294,29 @@ class Lane(Object):
         self.id = int(self.com.AttValue('Index'))
         return
     
-    def _connectObjects(self):
+    def _initRelations(self):
+        # 紐づけの置き場（NetworkBuilder が埋める）
         if self.link.get('type') in ['main', 'link']:
-            # set connector (Links._connectObjects())
+            # set connector (NetworkBuilder._connectLinks())
             self.from_connectors = Links(self)
             self.to_connectors = Links(self)
 
-            # set data_collection_point (DataCollectionPoint._connectObjects())
+            # set data_collection_point (NetworkBuilder._connectDataCollectionPoints())
             self.data_collection_point = None
 
         elif self.link.get('type') in ['left', 'right']:
-            # set connector (Links._connectObjects())
+            # set connector (NetworkBuilder._connectLinks())
             self.from_connector = None
             self.to_connectors = Links(self)
 
         elif self.link.get('type') == 'connector':
-            # set data_collection_point (DataCollectionPoint._connectObjects())
+            # set data_collection_point (NetworkBuilder._connectDataCollectionPoints())
             self.data_collection_point = None
 
-            # set signal_head (SignalHead._connectObjects())
+            # set signal_head (NetworkBuilder._connectSignalHeads())
             self.signal_head = None
 
-            # set vehicle_route (VehicleRoute._connectObjects())
+            # set vehicle_route (NetworkBuilder._connectVehicleRoutingDecisions())
             self.vehicle_route = None
 
         else:
