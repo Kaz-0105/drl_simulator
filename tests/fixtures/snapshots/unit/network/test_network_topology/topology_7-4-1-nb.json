@@ -1183,7 +1183,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 1,
-        "lane": "Lane 1-1#2",
+        "lane": "Lane 1-1",
         "link": "Link 1",
         "network": "<Network>",
         "position": 0.1,
@@ -1203,7 +1203,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 2,
-        "lane": "Lane 2-1#2",
+        "lane": "Lane 2-1",
         "link": "Link 2",
         "network": "<Network>",
         "position": 199.9,
@@ -1223,7 +1223,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 3,
-        "lane": "Lane 3-1#2",
+        "lane": "Lane 3-1",
         "link": "Link 3",
         "network": "<Network>",
         "position": 199.9,
@@ -1243,7 +1243,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 4,
-        "lane": "Lane 4-1#2",
+        "lane": "Lane 4-1",
         "link": "Link 4",
         "network": "<Network>",
         "position": 0.1,
@@ -1263,7 +1263,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 5,
-        "lane": "Lane 5-1#2",
+        "lane": "Lane 5-1",
         "link": "Link 5",
         "network": "<Network>",
         "position": 0.1,
@@ -1283,7 +1283,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 6,
-        "lane": "Lane 6-1#2",
+        "lane": "Lane 6-1",
         "link": "Link 6",
         "network": "<Network>",
         "position": 199.9,
@@ -1303,7 +1303,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 7,
-        "lane": "Lane 7-1#2",
+        "lane": "Lane 7-1",
         "link": "Link 7",
         "network": "<Network>",
         "position": 199.9,
@@ -1323,7 +1323,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 8,
-        "lane": "Lane 8-1#2",
+        "lane": "Lane 8-1",
         "link": "Link 8",
         "network": "<Network>",
         "position": 0.1,
@@ -1605,7 +1605,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 21,
-        "lane": "Lane 9-1#2",
+        "lane": "Lane 9-1",
         "link": "Link 9",
         "network": "<Network>",
         "position": 0.1,
@@ -1623,7 +1623,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 22,
-        "lane": "Lane 10-1#2",
+        "lane": "Lane 10-1",
         "link": "Link 10",
         "network": "<Network>",
         "position": 199.9,
@@ -1641,7 +1641,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 23,
-        "lane": "Lane 11-1#2",
+        "lane": "Lane 11-1",
         "link": "Link 11",
         "network": "<Network>",
         "position": 199.9,
@@ -1659,7 +1659,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 24,
-        "lane": "Lane 12-1#2",
+        "lane": "Lane 12-1",
         "link": "Link 12",
         "network": "<Network>",
         "position": 0.1,
@@ -1677,7 +1677,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 25,
-        "lane": "Lane 13-1#2",
+        "lane": "Lane 13-1",
         "link": "Link 13",
         "network": "<Network>",
         "position": 0.1,
@@ -1695,7 +1695,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 26,
-        "lane": "Lane 14-1#2",
+        "lane": "Lane 14-1",
         "link": "Link 14",
         "network": "<Network>",
         "position": 199.9,
@@ -1713,7 +1713,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 27,
-        "lane": "Lane 15-1#2",
+        "lane": "Lane 15-1",
         "link": "Link 15",
         "network": "<Network>",
         "position": 199.9,
@@ -1731,7 +1731,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 28,
-        "lane": "Lane 16-1#2",
+        "lane": "Lane 16-1",
         "link": "Link 16",
         "network": "<Network>",
         "position": 0.1,
@@ -1989,7 +1989,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 41,
-        "lane": "Lane 17-1#2",
+        "lane": "Lane 17-1",
         "link": "Link 17",
         "network": "<Network>",
         "position": 0.1,
@@ -2007,7 +2007,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 42,
-        "lane": "Lane 18-1#2",
+        "lane": "Lane 18-1",
         "link": "Link 18",
         "network": "<Network>",
         "position": 199.9,
@@ -2025,7 +2025,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 43,
-        "lane": "Lane 19-1#2",
+        "lane": "Lane 19-1",
         "link": "Link 19",
         "network": "<Network>",
         "position": 199.9,
@@ -2043,7 +2043,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 44,
-        "lane": "Lane 20-1#2",
+        "lane": "Lane 20-1",
         "link": "Link 20",
         "network": "<Network>",
         "position": 0.1,
@@ -2061,7 +2061,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 45,
-        "lane": "Lane 21-1#2",
+        "lane": "Lane 21-1",
         "link": "Link 21",
         "network": "<Network>",
         "position": 0.1,
@@ -2079,7 +2079,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 46,
-        "lane": "Lane 22-1#2",
+        "lane": "Lane 22-1",
         "link": "Link 22",
         "network": "<Network>",
         "position": 199.9,
@@ -2097,7 +2097,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 47,
-        "lane": "Lane 23-1#2",
+        "lane": "Lane 23-1",
         "link": "Link 23",
         "network": "<Network>",
         "position": 199.9,
@@ -2115,7 +2115,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 48,
-        "lane": "Lane 24-1#2",
+        "lane": "Lane 24-1",
         "link": "Link 24",
         "network": "<Network>",
         "position": 0.1,
@@ -2373,7 +2373,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 61,
-        "lane": "Lane 25-1#2",
+        "lane": "Lane 25-1",
         "link": "Link 25",
         "network": "<Network>",
         "position": 0.1,
@@ -2391,7 +2391,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 62,
-        "lane": "Lane 26-1#2",
+        "lane": "Lane 26-1",
         "link": "Link 26",
         "network": "<Network>",
         "position": 199.9,
@@ -2409,7 +2409,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 63,
-        "lane": "Lane 27-1#2",
+        "lane": "Lane 27-1",
         "link": "Link 27",
         "network": "<Network>",
         "position": 199.9,
@@ -2427,7 +2427,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 64,
-        "lane": "Lane 28-1#2",
+        "lane": "Lane 28-1",
         "link": "Link 28",
         "network": "<Network>",
         "position": 0.1,
@@ -2445,7 +2445,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 65,
-        "lane": "Lane 29-1#2",
+        "lane": "Lane 29-1",
         "link": "Link 29",
         "network": "<Network>",
         "position": 0.1,
@@ -2463,7 +2463,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 66,
-        "lane": "Lane 30-1#2",
+        "lane": "Lane 30-1",
         "link": "Link 30",
         "network": "<Network>",
         "position": 199.9,
@@ -2481,7 +2481,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 67,
-        "lane": "Lane 31-1#2",
+        "lane": "Lane 31-1",
         "link": "Link 31",
         "network": "<Network>",
         "position": 199.9,
@@ -2499,7 +2499,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 68,
-        "lane": "Lane 32-1#2",
+        "lane": "Lane 32-1",
         "link": "Link 32",
         "network": "<Network>",
         "position": 0.1,
@@ -2757,7 +2757,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 81,
-        "lane": "Lane 33-1#2",
+        "lane": "Lane 33-1",
         "link": "Link 33",
         "network": "<Network>",
         "position": 0.1,
@@ -2775,7 +2775,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 82,
-        "lane": "Lane 34-1#2",
+        "lane": "Lane 34-1",
         "link": "Link 34",
         "network": "<Network>",
         "position": 199.9,
@@ -2793,7 +2793,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 83,
-        "lane": "Lane 35-1#2",
+        "lane": "Lane 35-1",
         "link": "Link 35",
         "network": "<Network>",
         "position": 199.9,
@@ -2811,7 +2811,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 84,
-        "lane": "Lane 36-1#2",
+        "lane": "Lane 36-1",
         "link": "Link 36",
         "network": "<Network>",
         "position": 0.1,
@@ -2829,7 +2829,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 85,
-        "lane": "Lane 37-1#2",
+        "lane": "Lane 37-1",
         "link": "Link 37",
         "network": "<Network>",
         "position": 0.1,
@@ -2847,7 +2847,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 86,
-        "lane": "Lane 38-1#2",
+        "lane": "Lane 38-1",
         "link": "Link 38",
         "network": "<Network>",
         "position": 199.9,
@@ -2865,7 +2865,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 87,
-        "lane": "Lane 39-1#2",
+        "lane": "Lane 39-1",
         "link": "Link 39",
         "network": "<Network>",
         "position": 199.9,
@@ -2883,7 +2883,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 88,
-        "lane": "Lane 40-1#2",
+        "lane": "Lane 40-1",
         "link": "Link 40",
         "network": "<Network>",
         "position": 0.1,
@@ -3141,7 +3141,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 101,
-        "lane": "Lane 41-1#2",
+        "lane": "Lane 41-1",
         "link": "Link 41",
         "network": "<Network>",
         "position": 0.1,
@@ -3159,7 +3159,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 102,
-        "lane": "Lane 42-1#2",
+        "lane": "Lane 42-1",
         "link": "Link 42",
         "network": "<Network>",
         "position": 199.9,
@@ -3177,7 +3177,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 103,
-        "lane": "Lane 43-1#2",
+        "lane": "Lane 43-1",
         "link": "Link 43",
         "network": "<Network>",
         "position": 199.9,
@@ -3195,7 +3195,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 104,
-        "lane": "Lane 44-1#2",
+        "lane": "Lane 44-1",
         "link": "Link 44",
         "network": "<Network>",
         "position": 0.1,
@@ -3213,7 +3213,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 105,
-        "lane": "Lane 45-1#2",
+        "lane": "Lane 45-1",
         "link": "Link 45",
         "network": "<Network>",
         "position": 0.1,
@@ -3231,7 +3231,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 106,
-        "lane": "Lane 46-1#2",
+        "lane": "Lane 46-1",
         "link": "Link 46",
         "network": "<Network>",
         "position": 199.9,
@@ -3249,7 +3249,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 107,
-        "lane": "Lane 47-1#2",
+        "lane": "Lane 47-1",
         "link": "Link 47",
         "network": "<Network>",
         "position": 199.9,
@@ -3267,7 +3267,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 108,
-        "lane": "Lane 48-1#2",
+        "lane": "Lane 48-1",
         "link": "Link 48",
         "network": "<Network>",
         "position": 0.1,
@@ -3525,7 +3525,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 121,
-        "lane": "Lane 49-1#2",
+        "lane": "Lane 49-1",
         "link": "Link 49",
         "network": "<Network>",
         "position": 0.1,
@@ -3543,7 +3543,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 122,
-        "lane": "Lane 50-1#2",
+        "lane": "Lane 50-1",
         "link": "Link 50",
         "network": "<Network>",
         "position": 199.9,
@@ -3561,7 +3561,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 123,
-        "lane": "Lane 51-1#2",
+        "lane": "Lane 51-1",
         "link": "Link 51",
         "network": "<Network>",
         "position": 199.9,
@@ -3579,7 +3579,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 124,
-        "lane": "Lane 52-1#2",
+        "lane": "Lane 52-1",
         "link": "Link 52",
         "network": "<Network>",
         "position": 0.1,
@@ -3597,7 +3597,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 125,
-        "lane": "Lane 53-1#2",
+        "lane": "Lane 53-1",
         "link": "Link 53",
         "network": "<Network>",
         "position": 0.1,
@@ -3615,7 +3615,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 126,
-        "lane": "Lane 54-1#2",
+        "lane": "Lane 54-1",
         "link": "Link 54",
         "network": "<Network>",
         "position": 199.9,
@@ -3633,7 +3633,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 127,
-        "lane": "Lane 55-1#2",
+        "lane": "Lane 55-1",
         "link": "Link 55",
         "network": "<Network>",
         "position": 199.9,
@@ -3651,7 +3651,7 @@
         },
         "data_collection_points": "<DataCollectionPoints ledger>",
         "id": 128,
-        "lane": "Lane 56-1#2",
+        "lane": "Lane 56-1",
         "link": "Link 56",
         "network": "<Network>",
         "position": 0.1,
@@ -4504,26 +4504,6 @@
     [
       "Lane 1-1",
       {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 1-1"
-          ]
-        },
-        "link": "Link 1",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 1-1#2",
-      {
         "data_collection_point": "DataCollectionPoint 1",
         "from_connectors": {
           "Links": []
@@ -4531,7 +4511,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 1-1#2"
+            "1: Lane 1-1"
           ]
         },
         "link": "Link 1",
@@ -4546,31 +4526,15 @@
       }
     ],
     [
-      "Lane 1-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 1-1#3"
-          ]
-        },
-        "link": "Link 1",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 2-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 2",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10000: Link 10000",
+            "10008: Link 10008",
+            "10010: Link 10010"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -4586,55 +4550,15 @@
       }
     ],
     [
-      "Lane 2-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 2",
-        "from_connectors": {
-          "Links": [
-            "10000: Link 10000",
-            "10008: Link 10008",
-            "10010: Link 10010"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 2-1#2"
-          ]
-        },
-        "link": "Link 2",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 2-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 2-1#3"
-          ]
-        },
-        "link": "Link 2",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 3-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 3",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10002: Link 10002",
+            "10004: Link 10004",
+            "10006: Link 10006"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -4650,71 +4574,7 @@
       }
     ],
     [
-      "Lane 3-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 3",
-        "from_connectors": {
-          "Links": [
-            "10002: Link 10002",
-            "10004: Link 10004",
-            "10006: Link 10006"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 3-1#2"
-          ]
-        },
-        "link": "Link 3",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 3-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 3-1#3"
-          ]
-        },
-        "link": "Link 3",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 4-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 4-1"
-          ]
-        },
-        "link": "Link 4",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 4-1#2",
       {
         "data_collection_point": "DataCollectionPoint 4",
         "from_connectors": {
@@ -4723,7 +4583,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 4-1#2"
+            "1: Lane 4-1"
           ]
         },
         "link": "Link 4",
@@ -4738,47 +4598,7 @@
       }
     ],
     [
-      "Lane 4-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 4-1#3"
-          ]
-        },
-        "link": "Link 4",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 5-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 5-1"
-          ]
-        },
-        "link": "Link 5",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 5-1#2",
       {
         "data_collection_point": "DataCollectionPoint 5",
         "from_connectors": {
@@ -4787,7 +4607,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 5-1#2"
+            "1: Lane 5-1"
           ]
         },
         "link": "Link 5",
@@ -4802,31 +4622,15 @@
       }
     ],
     [
-      "Lane 5-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 5-1#3"
-          ]
-        },
-        "link": "Link 5",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 6-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 6",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10001: Link 10001",
+            "10003: Link 10003",
+            "10011: Link 10011"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -4842,55 +4646,15 @@
       }
     ],
     [
-      "Lane 6-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 6",
-        "from_connectors": {
-          "Links": [
-            "10001: Link 10001",
-            "10003: Link 10003",
-            "10011: Link 10011"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 6-1#2"
-          ]
-        },
-        "link": "Link 6",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 6-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 6-1#3"
-          ]
-        },
-        "link": "Link 6",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 7-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 7",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10005: Link 10005",
+            "10007: Link 10007",
+            "10009: Link 10009"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -4906,71 +4670,7 @@
       }
     ],
     [
-      "Lane 7-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 7",
-        "from_connectors": {
-          "Links": [
-            "10005: Link 10005",
-            "10007: Link 10007",
-            "10009: Link 10009"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 7-1#2"
-          ]
-        },
-        "link": "Link 7",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 7-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 7-1#3"
-          ]
-        },
-        "link": "Link 7",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 8-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 8-1"
-          ]
-        },
-        "link": "Link 8",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 8-1#2",
       {
         "data_collection_point": "DataCollectionPoint 8",
         "from_connectors": {
@@ -4979,7 +4679,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 8-1#2"
+            "1: Lane 8-1"
           ]
         },
         "link": "Link 8",
@@ -4994,47 +4694,7 @@
       }
     ],
     [
-      "Lane 8-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 8-1#3"
-          ]
-        },
-        "link": "Link 8",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 9-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 9-1"
-          ]
-        },
-        "link": "Link 9",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 9-1#2",
       {
         "data_collection_point": "DataCollectionPoint 21",
         "from_connectors": {
@@ -5043,7 +4703,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 9-1#2"
+            "1: Lane 9-1"
           ]
         },
         "link": "Link 9",
@@ -5058,31 +4718,15 @@
       }
     ],
     [
-      "Lane 9-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 9-1#3"
-          ]
-        },
-        "link": "Link 9",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 10-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 22",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10012: Link 10012",
+            "10020: Link 10020",
+            "10022: Link 10022"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5098,55 +4742,15 @@
       }
     ],
     [
-      "Lane 10-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 22",
-        "from_connectors": {
-          "Links": [
-            "10012: Link 10012",
-            "10020: Link 10020",
-            "10022: Link 10022"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 10-1#2"
-          ]
-        },
-        "link": "Link 10",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 10-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 10-1#3"
-          ]
-        },
-        "link": "Link 10",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 11-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 23",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10014: Link 10014",
+            "10016: Link 10016",
+            "10018: Link 10018"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5162,71 +4766,7 @@
       }
     ],
     [
-      "Lane 11-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 23",
-        "from_connectors": {
-          "Links": [
-            "10014: Link 10014",
-            "10016: Link 10016",
-            "10018: Link 10018"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 11-1#2"
-          ]
-        },
-        "link": "Link 11",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 11-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 11-1#3"
-          ]
-        },
-        "link": "Link 11",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 12-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 12-1"
-          ]
-        },
-        "link": "Link 12",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 12-1#2",
       {
         "data_collection_point": "DataCollectionPoint 24",
         "from_connectors": {
@@ -5235,7 +4775,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 12-1#2"
+            "1: Lane 12-1"
           ]
         },
         "link": "Link 12",
@@ -5250,47 +4790,7 @@
       }
     ],
     [
-      "Lane 12-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 12-1#3"
-          ]
-        },
-        "link": "Link 12",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 13-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 13-1"
-          ]
-        },
-        "link": "Link 13",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 13-1#2",
       {
         "data_collection_point": "DataCollectionPoint 25",
         "from_connectors": {
@@ -5299,7 +4799,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 13-1#2"
+            "1: Lane 13-1"
           ]
         },
         "link": "Link 13",
@@ -5314,31 +4814,15 @@
       }
     ],
     [
-      "Lane 13-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 13-1#3"
-          ]
-        },
-        "link": "Link 13",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 14-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 26",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10013: Link 10013",
+            "10015: Link 10015",
+            "10023: Link 10023"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5354,55 +4838,15 @@
       }
     ],
     [
-      "Lane 14-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 26",
-        "from_connectors": {
-          "Links": [
-            "10013: Link 10013",
-            "10015: Link 10015",
-            "10023: Link 10023"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 14-1#2"
-          ]
-        },
-        "link": "Link 14",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 14-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 14-1#3"
-          ]
-        },
-        "link": "Link 14",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 15-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 27",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10017: Link 10017",
+            "10019: Link 10019",
+            "10021: Link 10021"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5418,71 +4862,7 @@
       }
     ],
     [
-      "Lane 15-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 27",
-        "from_connectors": {
-          "Links": [
-            "10017: Link 10017",
-            "10019: Link 10019",
-            "10021: Link 10021"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 15-1#2"
-          ]
-        },
-        "link": "Link 15",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 15-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 15-1#3"
-          ]
-        },
-        "link": "Link 15",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 16-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 16-1"
-          ]
-        },
-        "link": "Link 16",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 16-1#2",
       {
         "data_collection_point": "DataCollectionPoint 28",
         "from_connectors": {
@@ -5491,7 +4871,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 16-1#2"
+            "1: Lane 16-1"
           ]
         },
         "link": "Link 16",
@@ -5506,47 +4886,7 @@
       }
     ],
     [
-      "Lane 16-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 16-1#3"
-          ]
-        },
-        "link": "Link 16",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 17-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 17-1"
-          ]
-        },
-        "link": "Link 17",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 17-1#2",
       {
         "data_collection_point": "DataCollectionPoint 41",
         "from_connectors": {
@@ -5555,7 +4895,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 17-1#2"
+            "1: Lane 17-1"
           ]
         },
         "link": "Link 17",
@@ -5570,31 +4910,15 @@
       }
     ],
     [
-      "Lane 17-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 17-1#3"
-          ]
-        },
-        "link": "Link 17",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 18-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 42",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10024: Link 10024",
+            "10032: Link 10032",
+            "10034: Link 10034"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5610,55 +4934,15 @@
       }
     ],
     [
-      "Lane 18-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 42",
-        "from_connectors": {
-          "Links": [
-            "10024: Link 10024",
-            "10032: Link 10032",
-            "10034: Link 10034"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 18-1#2"
-          ]
-        },
-        "link": "Link 18",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 18-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 18-1#3"
-          ]
-        },
-        "link": "Link 18",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 19-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 43",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10026: Link 10026",
+            "10028: Link 10028",
+            "10030: Link 10030"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5674,71 +4958,7 @@
       }
     ],
     [
-      "Lane 19-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 43",
-        "from_connectors": {
-          "Links": [
-            "10026: Link 10026",
-            "10028: Link 10028",
-            "10030: Link 10030"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 19-1#2"
-          ]
-        },
-        "link": "Link 19",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 19-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 19-1#3"
-          ]
-        },
-        "link": "Link 19",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 20-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 20-1"
-          ]
-        },
-        "link": "Link 20",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 20-1#2",
       {
         "data_collection_point": "DataCollectionPoint 44",
         "from_connectors": {
@@ -5747,7 +4967,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 20-1#2"
+            "1: Lane 20-1"
           ]
         },
         "link": "Link 20",
@@ -5762,47 +4982,7 @@
       }
     ],
     [
-      "Lane 20-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 20-1#3"
-          ]
-        },
-        "link": "Link 20",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 21-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 21-1"
-          ]
-        },
-        "link": "Link 21",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 21-1#2",
       {
         "data_collection_point": "DataCollectionPoint 45",
         "from_connectors": {
@@ -5811,7 +4991,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 21-1#2"
+            "1: Lane 21-1"
           ]
         },
         "link": "Link 21",
@@ -5826,31 +5006,15 @@
       }
     ],
     [
-      "Lane 21-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 21-1#3"
-          ]
-        },
-        "link": "Link 21",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 22-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 46",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10025: Link 10025",
+            "10027: Link 10027",
+            "10035: Link 10035"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5866,55 +5030,15 @@
       }
     ],
     [
-      "Lane 22-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 46",
-        "from_connectors": {
-          "Links": [
-            "10025: Link 10025",
-            "10027: Link 10027",
-            "10035: Link 10035"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 22-1#2"
-          ]
-        },
-        "link": "Link 22",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 22-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 22-1#3"
-          ]
-        },
-        "link": "Link 22",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 23-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 47",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10029: Link 10029",
+            "10031: Link 10031",
+            "10033: Link 10033"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -5930,71 +5054,7 @@
       }
     ],
     [
-      "Lane 23-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 47",
-        "from_connectors": {
-          "Links": [
-            "10029: Link 10029",
-            "10031: Link 10031",
-            "10033: Link 10033"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 23-1#2"
-          ]
-        },
-        "link": "Link 23",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 23-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 23-1#3"
-          ]
-        },
-        "link": "Link 23",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 24-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 24-1"
-          ]
-        },
-        "link": "Link 24",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 24-1#2",
       {
         "data_collection_point": "DataCollectionPoint 48",
         "from_connectors": {
@@ -6003,7 +5063,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 24-1#2"
+            "1: Lane 24-1"
           ]
         },
         "link": "Link 24",
@@ -6018,47 +5078,7 @@
       }
     ],
     [
-      "Lane 24-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 24-1#3"
-          ]
-        },
-        "link": "Link 24",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 25-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 25-1"
-          ]
-        },
-        "link": "Link 25",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 25-1#2",
       {
         "data_collection_point": "DataCollectionPoint 61",
         "from_connectors": {
@@ -6067,7 +5087,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 25-1#2"
+            "1: Lane 25-1"
           ]
         },
         "link": "Link 25",
@@ -6082,31 +5102,15 @@
       }
     ],
     [
-      "Lane 25-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 25-1#3"
-          ]
-        },
-        "link": "Link 25",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 26-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 62",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10036: Link 10036",
+            "10044: Link 10044",
+            "10046: Link 10046"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6122,55 +5126,15 @@
       }
     ],
     [
-      "Lane 26-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 62",
-        "from_connectors": {
-          "Links": [
-            "10036: Link 10036",
-            "10044: Link 10044",
-            "10046: Link 10046"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 26-1#2"
-          ]
-        },
-        "link": "Link 26",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 26-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 26-1#3"
-          ]
-        },
-        "link": "Link 26",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 27-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 63",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10038: Link 10038",
+            "10040: Link 10040",
+            "10042: Link 10042"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6186,71 +5150,7 @@
       }
     ],
     [
-      "Lane 27-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 63",
-        "from_connectors": {
-          "Links": [
-            "10038: Link 10038",
-            "10040: Link 10040",
-            "10042: Link 10042"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 27-1#2"
-          ]
-        },
-        "link": "Link 27",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 27-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 27-1#3"
-          ]
-        },
-        "link": "Link 27",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 28-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 28-1"
-          ]
-        },
-        "link": "Link 28",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 28-1#2",
       {
         "data_collection_point": "DataCollectionPoint 64",
         "from_connectors": {
@@ -6259,7 +5159,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 28-1#2"
+            "1: Lane 28-1"
           ]
         },
         "link": "Link 28",
@@ -6274,47 +5174,7 @@
       }
     ],
     [
-      "Lane 28-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 28-1#3"
-          ]
-        },
-        "link": "Link 28",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 29-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 29-1"
-          ]
-        },
-        "link": "Link 29",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 29-1#2",
       {
         "data_collection_point": "DataCollectionPoint 65",
         "from_connectors": {
@@ -6323,7 +5183,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 29-1#2"
+            "1: Lane 29-1"
           ]
         },
         "link": "Link 29",
@@ -6338,31 +5198,15 @@
       }
     ],
     [
-      "Lane 29-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 29-1#3"
-          ]
-        },
-        "link": "Link 29",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 30-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 66",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10037: Link 10037",
+            "10039: Link 10039",
+            "10047: Link 10047"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6378,55 +5222,15 @@
       }
     ],
     [
-      "Lane 30-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 66",
-        "from_connectors": {
-          "Links": [
-            "10037: Link 10037",
-            "10039: Link 10039",
-            "10047: Link 10047"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 30-1#2"
-          ]
-        },
-        "link": "Link 30",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 30-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 30-1#3"
-          ]
-        },
-        "link": "Link 30",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 31-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 67",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10041: Link 10041",
+            "10043: Link 10043",
+            "10045: Link 10045"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6442,71 +5246,7 @@
       }
     ],
     [
-      "Lane 31-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 67",
-        "from_connectors": {
-          "Links": [
-            "10041: Link 10041",
-            "10043: Link 10043",
-            "10045: Link 10045"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 31-1#2"
-          ]
-        },
-        "link": "Link 31",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 31-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 31-1#3"
-          ]
-        },
-        "link": "Link 31",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 32-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 32-1"
-          ]
-        },
-        "link": "Link 32",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 32-1#2",
       {
         "data_collection_point": "DataCollectionPoint 68",
         "from_connectors": {
@@ -6515,7 +5255,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 32-1#2"
+            "1: Lane 32-1"
           ]
         },
         "link": "Link 32",
@@ -6530,47 +5270,7 @@
       }
     ],
     [
-      "Lane 32-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 32-1#3"
-          ]
-        },
-        "link": "Link 32",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 33-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 33-1"
-          ]
-        },
-        "link": "Link 33",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 33-1#2",
       {
         "data_collection_point": "DataCollectionPoint 81",
         "from_connectors": {
@@ -6579,7 +5279,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 33-1#2"
+            "1: Lane 33-1"
           ]
         },
         "link": "Link 33",
@@ -6594,31 +5294,15 @@
       }
     ],
     [
-      "Lane 33-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 33-1#3"
-          ]
-        },
-        "link": "Link 33",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 34-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 82",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10048: Link 10048",
+            "10056: Link 10056",
+            "10058: Link 10058"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6634,55 +5318,15 @@
       }
     ],
     [
-      "Lane 34-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 82",
-        "from_connectors": {
-          "Links": [
-            "10048: Link 10048",
-            "10056: Link 10056",
-            "10058: Link 10058"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 34-1#2"
-          ]
-        },
-        "link": "Link 34",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 34-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 34-1#3"
-          ]
-        },
-        "link": "Link 34",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 35-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 83",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10050: Link 10050",
+            "10052: Link 10052",
+            "10054: Link 10054"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6698,71 +5342,7 @@
       }
     ],
     [
-      "Lane 35-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 83",
-        "from_connectors": {
-          "Links": [
-            "10050: Link 10050",
-            "10052: Link 10052",
-            "10054: Link 10054"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 35-1#2"
-          ]
-        },
-        "link": "Link 35",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 35-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 35-1#3"
-          ]
-        },
-        "link": "Link 35",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 36-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 36-1"
-          ]
-        },
-        "link": "Link 36",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 36-1#2",
       {
         "data_collection_point": "DataCollectionPoint 84",
         "from_connectors": {
@@ -6771,7 +5351,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 36-1#2"
+            "1: Lane 36-1"
           ]
         },
         "link": "Link 36",
@@ -6786,47 +5366,7 @@
       }
     ],
     [
-      "Lane 36-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 36-1#3"
-          ]
-        },
-        "link": "Link 36",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 37-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 37-1"
-          ]
-        },
-        "link": "Link 37",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 37-1#2",
       {
         "data_collection_point": "DataCollectionPoint 85",
         "from_connectors": {
@@ -6835,7 +5375,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 37-1#2"
+            "1: Lane 37-1"
           ]
         },
         "link": "Link 37",
@@ -6850,31 +5390,15 @@
       }
     ],
     [
-      "Lane 37-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 37-1#3"
-          ]
-        },
-        "link": "Link 37",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 38-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 86",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10049: Link 10049",
+            "10051: Link 10051",
+            "10059: Link 10059"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6890,55 +5414,15 @@
       }
     ],
     [
-      "Lane 38-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 86",
-        "from_connectors": {
-          "Links": [
-            "10049: Link 10049",
-            "10051: Link 10051",
-            "10059: Link 10059"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 38-1#2"
-          ]
-        },
-        "link": "Link 38",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 38-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 38-1#3"
-          ]
-        },
-        "link": "Link 38",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 39-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 87",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10053: Link 10053",
+            "10055: Link 10055",
+            "10057: Link 10057"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -6954,71 +5438,7 @@
       }
     ],
     [
-      "Lane 39-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 87",
-        "from_connectors": {
-          "Links": [
-            "10053: Link 10053",
-            "10055: Link 10055",
-            "10057: Link 10057"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 39-1#2"
-          ]
-        },
-        "link": "Link 39",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 39-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 39-1#3"
-          ]
-        },
-        "link": "Link 39",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 40-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 40-1"
-          ]
-        },
-        "link": "Link 40",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 40-1#2",
       {
         "data_collection_point": "DataCollectionPoint 88",
         "from_connectors": {
@@ -7027,7 +5447,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 40-1#2"
+            "1: Lane 40-1"
           ]
         },
         "link": "Link 40",
@@ -7042,47 +5462,7 @@
       }
     ],
     [
-      "Lane 40-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 40-1#3"
-          ]
-        },
-        "link": "Link 40",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 41-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 41-1"
-          ]
-        },
-        "link": "Link 41",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 41-1#2",
       {
         "data_collection_point": "DataCollectionPoint 101",
         "from_connectors": {
@@ -7091,7 +5471,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 41-1#2"
+            "1: Lane 41-1"
           ]
         },
         "link": "Link 41",
@@ -7106,31 +5486,15 @@
       }
     ],
     [
-      "Lane 41-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 41-1#3"
-          ]
-        },
-        "link": "Link 41",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 42-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 102",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10060: Link 10060",
+            "10068: Link 10068",
+            "10070: Link 10070"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7146,55 +5510,15 @@
       }
     ],
     [
-      "Lane 42-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 102",
-        "from_connectors": {
-          "Links": [
-            "10060: Link 10060",
-            "10068: Link 10068",
-            "10070: Link 10070"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 42-1#2"
-          ]
-        },
-        "link": "Link 42",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 42-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 42-1#3"
-          ]
-        },
-        "link": "Link 42",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 43-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 103",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10062: Link 10062",
+            "10064: Link 10064",
+            "10066: Link 10066"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7210,71 +5534,7 @@
       }
     ],
     [
-      "Lane 43-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 103",
-        "from_connectors": {
-          "Links": [
-            "10062: Link 10062",
-            "10064: Link 10064",
-            "10066: Link 10066"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 43-1#2"
-          ]
-        },
-        "link": "Link 43",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 43-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 43-1#3"
-          ]
-        },
-        "link": "Link 43",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 44-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 44-1"
-          ]
-        },
-        "link": "Link 44",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 44-1#2",
       {
         "data_collection_point": "DataCollectionPoint 104",
         "from_connectors": {
@@ -7283,7 +5543,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 44-1#2"
+            "1: Lane 44-1"
           ]
         },
         "link": "Link 44",
@@ -7298,47 +5558,7 @@
       }
     ],
     [
-      "Lane 44-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 44-1#3"
-          ]
-        },
-        "link": "Link 44",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 45-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 45-1"
-          ]
-        },
-        "link": "Link 45",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 45-1#2",
       {
         "data_collection_point": "DataCollectionPoint 105",
         "from_connectors": {
@@ -7347,7 +5567,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 45-1#2"
+            "1: Lane 45-1"
           ]
         },
         "link": "Link 45",
@@ -7362,31 +5582,15 @@
       }
     ],
     [
-      "Lane 45-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 45-1#3"
-          ]
-        },
-        "link": "Link 45",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 46-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 106",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10061: Link 10061",
+            "10063: Link 10063",
+            "10071: Link 10071"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7402,55 +5606,15 @@
       }
     ],
     [
-      "Lane 46-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 106",
-        "from_connectors": {
-          "Links": [
-            "10061: Link 10061",
-            "10063: Link 10063",
-            "10071: Link 10071"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 46-1#2"
-          ]
-        },
-        "link": "Link 46",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 46-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 46-1#3"
-          ]
-        },
-        "link": "Link 46",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 47-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 107",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10065: Link 10065",
+            "10067: Link 10067",
+            "10069: Link 10069"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7466,71 +5630,7 @@
       }
     ],
     [
-      "Lane 47-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 107",
-        "from_connectors": {
-          "Links": [
-            "10065: Link 10065",
-            "10067: Link 10067",
-            "10069: Link 10069"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 47-1#2"
-          ]
-        },
-        "link": "Link 47",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 47-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 47-1#3"
-          ]
-        },
-        "link": "Link 47",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 48-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 48-1"
-          ]
-        },
-        "link": "Link 48",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 48-1#2",
       {
         "data_collection_point": "DataCollectionPoint 108",
         "from_connectors": {
@@ -7539,7 +5639,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 48-1#2"
+            "1: Lane 48-1"
           ]
         },
         "link": "Link 48",
@@ -7554,47 +5654,7 @@
       }
     ],
     [
-      "Lane 48-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 48-1#3"
-          ]
-        },
-        "link": "Link 48",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 49-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 49-1"
-          ]
-        },
-        "link": "Link 49",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 49-1#2",
       {
         "data_collection_point": "DataCollectionPoint 121",
         "from_connectors": {
@@ -7603,7 +5663,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 49-1#2"
+            "1: Lane 49-1"
           ]
         },
         "link": "Link 49",
@@ -7618,31 +5678,15 @@
       }
     ],
     [
-      "Lane 49-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 49-1#3"
-          ]
-        },
-        "link": "Link 49",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 50-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 122",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10072: Link 10072",
+            "10080: Link 10080",
+            "10082: Link 10082"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7658,55 +5702,15 @@
       }
     ],
     [
-      "Lane 50-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 122",
-        "from_connectors": {
-          "Links": [
-            "10072: Link 10072",
-            "10080: Link 10080",
-            "10082: Link 10082"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 50-1#2"
-          ]
-        },
-        "link": "Link 50",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 50-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 50-1#3"
-          ]
-        },
-        "link": "Link 50",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 51-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 123",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10074: Link 10074",
+            "10076: Link 10076",
+            "10078: Link 10078"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7722,71 +5726,7 @@
       }
     ],
     [
-      "Lane 51-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 123",
-        "from_connectors": {
-          "Links": [
-            "10074: Link 10074",
-            "10076: Link 10076",
-            "10078: Link 10078"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 51-1#2"
-          ]
-        },
-        "link": "Link 51",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 51-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 51-1#3"
-          ]
-        },
-        "link": "Link 51",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 52-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 52-1"
-          ]
-        },
-        "link": "Link 52",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 52-1#2",
       {
         "data_collection_point": "DataCollectionPoint 124",
         "from_connectors": {
@@ -7795,7 +5735,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 52-1#2"
+            "1: Lane 52-1"
           ]
         },
         "link": "Link 52",
@@ -7810,47 +5750,7 @@
       }
     ],
     [
-      "Lane 52-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 52-1#3"
-          ]
-        },
-        "link": "Link 52",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 53-1",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 53-1"
-          ]
-        },
-        "link": "Link 53",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 53-1#2",
       {
         "data_collection_point": "DataCollectionPoint 125",
         "from_connectors": {
@@ -7859,7 +5759,7 @@
         "id": 1,
         "lanes": {
           "Lanes": [
-            "1: Lane 53-1#2"
+            "1: Lane 53-1"
           ]
         },
         "link": "Link 53",
@@ -7874,31 +5774,15 @@
       }
     ],
     [
-      "Lane 53-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 53-1#3"
-          ]
-        },
-        "link": "Link 53",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 54-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 126",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10073: Link 10073",
+            "10075: Link 10075",
+            "10083: Link 10083"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7914,55 +5798,15 @@
       }
     ],
     [
-      "Lane 54-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 126",
-        "from_connectors": {
-          "Links": [
-            "10073: Link 10073",
-            "10075: Link 10075",
-            "10083: Link 10083"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 54-1#2"
-          ]
-        },
-        "link": "Link 54",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 54-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 54-1#3"
-          ]
-        },
-        "link": "Link 54",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 55-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 127",
         "from_connectors": {
-          "Links": []
+          "Links": [
+            "10077: Link 10077",
+            "10079: Link 10079",
+            "10081: Link 10081"
+          ]
         },
         "id": 1,
         "lanes": {
@@ -7978,53 +5822,9 @@
       }
     ],
     [
-      "Lane 55-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 127",
-        "from_connectors": {
-          "Links": [
-            "10077: Link 10077",
-            "10079: Link 10079",
-            "10081: Link 10081"
-          ]
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 55-1#2"
-          ]
-        },
-        "link": "Link 55",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 55-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 55-1#3"
-          ]
-        },
-        "link": "Link 55",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
       "Lane 56-1",
       {
-        "data_collection_point": null,
+        "data_collection_point": "DataCollectionPoint 128",
         "from_connectors": {
           "Links": []
         },
@@ -8037,51 +5837,11 @@
         "link": "Link 56",
         "network": "<Network>",
         "to_connectors": {
-          "Links": []
-        }
-      }
-    ],
-    [
-      "Lane 56-1#2",
-      {
-        "data_collection_point": "DataCollectionPoint 128",
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 56-1#2"
-          ]
-        },
-        "link": "Link 56",
-        "network": "<Network>",
-        "to_connectors": {
           "Links": [
             "10078: Link 10078",
             "10079: Link 10079",
             "10080: Link 10080"
           ]
-        }
-      }
-    ],
-    [
-      "Lane 56-1#3",
-      {
-        "data_collection_point": null,
-        "from_connectors": {
-          "Links": []
-        },
-        "id": 1,
-        "lanes": {
-          "Lanes": [
-            "1: Lane 56-1#3"
-          ]
-        },
-        "link": "Link 56",
-        "network": "<Network>",
-        "to_connectors": {
-          "Links": []
         }
       }
     ],
@@ -9444,11 +7204,6 @@
             "12: DelayMeasurement 12"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 1-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -9456,7 +7211,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 1-1#2"
+            "1: Lane 1-1"
           ]
         },
         "length_info": [
@@ -9466,11 +7221,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 1",
         "road": "Road 1",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 1-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10009: Link 10009",
@@ -9498,11 +7248,6 @@
             "2: DataCollectionPoint 2"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 2-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10000: Link 10000",
@@ -9514,7 +7259,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 2-1#2"
+            "1: Lane 2-1"
           ]
         },
         "length_info": [
@@ -9524,11 +7269,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 2",
         "road": "Road 2",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 2-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -9547,11 +7287,6 @@
             "3: DataCollectionPoint 3"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 3-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10002: Link 10002",
@@ -9563,7 +7298,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 3-1#2"
+            "1: Lane 3-1"
           ]
         },
         "length_info": [
@@ -9573,11 +7308,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 3",
         "road": "Road 3",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 3-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -9603,11 +7333,6 @@
             "6: DelayMeasurement 6"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 4-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -9615,7 +7340,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 4-1#2"
+            "1: Lane 4-1"
           ]
         },
         "length_info": [
@@ -9625,11 +7350,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 4",
         "road": "Road 4",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 4-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10003: Link 10003",
@@ -9664,11 +7384,6 @@
             "3: DelayMeasurement 3"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 5-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -9676,7 +7391,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 5-1#2"
+            "1: Lane 5-1"
           ]
         },
         "length_info": [
@@ -9686,11 +7401,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 5",
         "road": "Road 5",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 5-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10000: Link 10000",
@@ -9718,11 +7428,6 @@
             "6: DataCollectionPoint 6"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 6-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10001: Link 10001",
@@ -9734,7 +7439,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 6-1#2"
+            "1: Lane 6-1"
           ]
         },
         "length_info": [
@@ -9744,11 +7449,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 6",
         "road": "Road 6",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 6-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -9767,11 +7467,6 @@
             "7: DataCollectionPoint 7"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 7-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10005: Link 10005",
@@ -9783,7 +7478,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 7-1#2"
+            "1: Lane 7-1"
           ]
         },
         "length_info": [
@@ -9793,11 +7488,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 7",
         "road": "Road 7",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 7-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -9823,11 +7513,6 @@
             "9: DelayMeasurement 9"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 8-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -9835,7 +7520,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 8-1#2"
+            "1: Lane 8-1"
           ]
         },
         "length_info": [
@@ -9845,11 +7530,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 8",
         "road": "Road 8",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 8-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10006: Link 10006",
@@ -9877,11 +7557,6 @@
             "21: DataCollectionPoint 21"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 9-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -9889,7 +7564,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 9-1#2"
+            "1: Lane 9-1"
           ]
         },
         "length_info": [
@@ -9899,11 +7574,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 9",
         "road": "Road 9",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 9-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10021: Link 10021",
@@ -9931,11 +7601,6 @@
             "22: DataCollectionPoint 22"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 10-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10012: Link 10012",
@@ -9947,7 +7612,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 10-1#2"
+            "1: Lane 10-1"
           ]
         },
         "length_info": [
@@ -9957,11 +7622,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 10",
         "road": "Road 10",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 10-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -9980,11 +7640,6 @@
             "23: DataCollectionPoint 23"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 11-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10014: Link 10014",
@@ -9996,7 +7651,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 11-1#2"
+            "1: Lane 11-1"
           ]
         },
         "length_info": [
@@ -10006,11 +7661,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 11",
         "road": "Road 11",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 11-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10029,11 +7679,6 @@
             "24: DataCollectionPoint 24"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 12-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10041,7 +7686,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 12-1#2"
+            "1: Lane 12-1"
           ]
         },
         "length_info": [
@@ -10051,11 +7696,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 12",
         "road": "Road 12",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 12-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10015: Link 10015",
@@ -10083,11 +7723,6 @@
             "25: DataCollectionPoint 25"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 13-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10095,7 +7730,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 13-1#2"
+            "1: Lane 13-1"
           ]
         },
         "length_info": [
@@ -10105,11 +7740,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 13",
         "road": "Road 13",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 13-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10012: Link 10012",
@@ -10137,11 +7767,6 @@
             "26: DataCollectionPoint 26"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 14-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10013: Link 10013",
@@ -10153,7 +7778,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 14-1#2"
+            "1: Lane 14-1"
           ]
         },
         "length_info": [
@@ -10163,11 +7788,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 14",
         "road": "Road 14",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 14-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10186,11 +7806,6 @@
             "27: DataCollectionPoint 27"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 15-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10017: Link 10017",
@@ -10202,7 +7817,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 15-1#2"
+            "1: Lane 15-1"
           ]
         },
         "length_info": [
@@ -10212,11 +7827,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 15",
         "road": "Road 15",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 15-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10235,11 +7845,6 @@
             "28: DataCollectionPoint 28"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 16-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10247,7 +7852,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 16-1#2"
+            "1: Lane 16-1"
           ]
         },
         "length_info": [
@@ -10257,11 +7862,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 16",
         "road": "Road 16",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 16-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10018: Link 10018",
@@ -10289,11 +7889,6 @@
             "41: DataCollectionPoint 41"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 17-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10301,7 +7896,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 17-1#2"
+            "1: Lane 17-1"
           ]
         },
         "length_info": [
@@ -10311,11 +7906,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 17",
         "road": "Road 17",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 17-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10033: Link 10033",
@@ -10343,11 +7933,6 @@
             "42: DataCollectionPoint 42"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 18-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10024: Link 10024",
@@ -10359,7 +7944,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 18-1#2"
+            "1: Lane 18-1"
           ]
         },
         "length_info": [
@@ -10369,11 +7954,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 18",
         "road": "Road 18",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 18-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10392,11 +7972,6 @@
             "43: DataCollectionPoint 43"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 19-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10026: Link 10026",
@@ -10408,7 +7983,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 19-1#2"
+            "1: Lane 19-1"
           ]
         },
         "length_info": [
@@ -10418,11 +7993,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 19",
         "road": "Road 19",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 19-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10441,11 +8011,6 @@
             "44: DataCollectionPoint 44"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 20-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10453,7 +8018,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 20-1#2"
+            "1: Lane 20-1"
           ]
         },
         "length_info": [
@@ -10463,11 +8028,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 20",
         "road": "Road 20",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 20-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10027: Link 10027",
@@ -10495,11 +8055,6 @@
             "45: DataCollectionPoint 45"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 21-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10507,7 +8062,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 21-1#2"
+            "1: Lane 21-1"
           ]
         },
         "length_info": [
@@ -10517,11 +8072,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 21",
         "road": "Road 21",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 21-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10024: Link 10024",
@@ -10549,11 +8099,6 @@
             "46: DataCollectionPoint 46"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 22-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10025: Link 10025",
@@ -10565,7 +8110,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 22-1#2"
+            "1: Lane 22-1"
           ]
         },
         "length_info": [
@@ -10575,11 +8120,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 22",
         "road": "Road 22",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 22-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10598,11 +8138,6 @@
             "47: DataCollectionPoint 47"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 23-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10029: Link 10029",
@@ -10614,7 +8149,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 23-1#2"
+            "1: Lane 23-1"
           ]
         },
         "length_info": [
@@ -10624,11 +8159,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 23",
         "road": "Road 23",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 23-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10647,11 +8177,6 @@
             "48: DataCollectionPoint 48"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 24-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10659,7 +8184,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 24-1#2"
+            "1: Lane 24-1"
           ]
         },
         "length_info": [
@@ -10669,11 +8194,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 24",
         "road": "Road 24",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 24-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10030: Link 10030",
@@ -10701,11 +8221,6 @@
             "61: DataCollectionPoint 61"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 25-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10713,7 +8228,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 25-1#2"
+            "1: Lane 25-1"
           ]
         },
         "length_info": [
@@ -10723,11 +8238,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 25",
         "road": "Road 25",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 25-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10045: Link 10045",
@@ -10755,11 +8265,6 @@
             "62: DataCollectionPoint 62"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 26-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10036: Link 10036",
@@ -10771,7 +8276,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 26-1#2"
+            "1: Lane 26-1"
           ]
         },
         "length_info": [
@@ -10781,11 +8286,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 26",
         "road": "Road 26",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 26-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10804,11 +8304,6 @@
             "63: DataCollectionPoint 63"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 27-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10038: Link 10038",
@@ -10820,7 +8315,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 27-1#2"
+            "1: Lane 27-1"
           ]
         },
         "length_info": [
@@ -10830,11 +8325,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 27",
         "road": "Road 27",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 27-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -10853,11 +8343,6 @@
             "64: DataCollectionPoint 64"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 28-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10865,7 +8350,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 28-1#2"
+            "1: Lane 28-1"
           ]
         },
         "length_info": [
@@ -10875,11 +8360,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 28",
         "road": "Road 28",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 28-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10039: Link 10039",
@@ -10907,11 +8387,6 @@
             "65: DataCollectionPoint 65"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 29-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -10919,7 +8394,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 29-1#2"
+            "1: Lane 29-1"
           ]
         },
         "length_info": [
@@ -10929,11 +8404,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 29",
         "road": "Road 29",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 29-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10036: Link 10036",
@@ -10961,11 +8431,6 @@
             "66: DataCollectionPoint 66"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 30-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10037: Link 10037",
@@ -10977,7 +8442,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 30-1#2"
+            "1: Lane 30-1"
           ]
         },
         "length_info": [
@@ -10987,11 +8452,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 30",
         "road": "Road 30",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 30-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11010,11 +8470,6 @@
             "67: DataCollectionPoint 67"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 31-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10041: Link 10041",
@@ -11026,7 +8481,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 31-1#2"
+            "1: Lane 31-1"
           ]
         },
         "length_info": [
@@ -11036,11 +8491,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 31",
         "road": "Road 31",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 31-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11059,11 +8509,6 @@
             "68: DataCollectionPoint 68"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 32-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11071,7 +8516,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 32-1#2"
+            "1: Lane 32-1"
           ]
         },
         "length_info": [
@@ -11081,11 +8526,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 32",
         "road": "Road 32",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 32-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10042: Link 10042",
@@ -11113,11 +8553,6 @@
             "81: DataCollectionPoint 81"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 33-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11125,7 +8560,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 33-1#2"
+            "1: Lane 33-1"
           ]
         },
         "length_info": [
@@ -11135,11 +8570,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 33",
         "road": "Road 33",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 33-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10057: Link 10057",
@@ -11167,11 +8597,6 @@
             "82: DataCollectionPoint 82"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 34-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10048: Link 10048",
@@ -11183,7 +8608,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 34-1#2"
+            "1: Lane 34-1"
           ]
         },
         "length_info": [
@@ -11193,11 +8618,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 34",
         "road": "Road 34",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 34-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11216,11 +8636,6 @@
             "83: DataCollectionPoint 83"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 35-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10050: Link 10050",
@@ -11232,7 +8647,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 35-1#2"
+            "1: Lane 35-1"
           ]
         },
         "length_info": [
@@ -11242,11 +8657,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 35",
         "road": "Road 35",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 35-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11265,11 +8675,6 @@
             "84: DataCollectionPoint 84"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 36-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11277,7 +8682,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 36-1#2"
+            "1: Lane 36-1"
           ]
         },
         "length_info": [
@@ -11287,11 +8692,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 36",
         "road": "Road 36",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 36-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10051: Link 10051",
@@ -11319,11 +8719,6 @@
             "85: DataCollectionPoint 85"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 37-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11331,7 +8726,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 37-1#2"
+            "1: Lane 37-1"
           ]
         },
         "length_info": [
@@ -11341,11 +8736,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 37",
         "road": "Road 37",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 37-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10048: Link 10048",
@@ -11373,11 +8763,6 @@
             "86: DataCollectionPoint 86"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 38-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10049: Link 10049",
@@ -11389,7 +8774,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 38-1#2"
+            "1: Lane 38-1"
           ]
         },
         "length_info": [
@@ -11399,11 +8784,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 38",
         "road": "Road 38",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 38-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11422,11 +8802,6 @@
             "87: DataCollectionPoint 87"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 39-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10053: Link 10053",
@@ -11438,7 +8813,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 39-1#2"
+            "1: Lane 39-1"
           ]
         },
         "length_info": [
@@ -11448,11 +8823,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 39",
         "road": "Road 39",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 39-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11471,11 +8841,6 @@
             "88: DataCollectionPoint 88"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 40-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11483,7 +8848,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 40-1#2"
+            "1: Lane 40-1"
           ]
         },
         "length_info": [
@@ -11493,11 +8858,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 40",
         "road": "Road 40",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 40-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10054: Link 10054",
@@ -11525,11 +8885,6 @@
             "101: DataCollectionPoint 101"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 41-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11537,7 +8892,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 41-1#2"
+            "1: Lane 41-1"
           ]
         },
         "length_info": [
@@ -11547,11 +8902,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 41",
         "road": "Road 41",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 41-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10069: Link 10069",
@@ -11579,11 +8929,6 @@
             "102: DataCollectionPoint 102"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 42-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10060: Link 10060",
@@ -11595,7 +8940,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 42-1#2"
+            "1: Lane 42-1"
           ]
         },
         "length_info": [
@@ -11605,11 +8950,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 42",
         "road": "Road 42",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 42-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11628,11 +8968,6 @@
             "103: DataCollectionPoint 103"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 43-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10062: Link 10062",
@@ -11644,7 +8979,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 43-1#2"
+            "1: Lane 43-1"
           ]
         },
         "length_info": [
@@ -11654,11 +8989,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 43",
         "road": "Road 43",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 43-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11677,11 +9007,6 @@
             "104: DataCollectionPoint 104"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 44-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11689,7 +9014,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 44-1#2"
+            "1: Lane 44-1"
           ]
         },
         "length_info": [
@@ -11699,11 +9024,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 44",
         "road": "Road 44",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 44-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10063: Link 10063",
@@ -11731,11 +9051,6 @@
             "105: DataCollectionPoint 105"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 45-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11743,7 +9058,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 45-1#2"
+            "1: Lane 45-1"
           ]
         },
         "length_info": [
@@ -11753,11 +9068,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 45",
         "road": "Road 45",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 45-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10060: Link 10060",
@@ -11785,11 +9095,6 @@
             "106: DataCollectionPoint 106"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 46-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10061: Link 10061",
@@ -11801,7 +9106,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 46-1#2"
+            "1: Lane 46-1"
           ]
         },
         "length_info": [
@@ -11811,11 +9116,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 46",
         "road": "Road 46",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 46-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11834,11 +9134,6 @@
             "107: DataCollectionPoint 107"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 47-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10065: Link 10065",
@@ -11850,7 +9145,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 47-1#2"
+            "1: Lane 47-1"
           ]
         },
         "length_info": [
@@ -11860,11 +9155,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 47",
         "road": "Road 47",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 47-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -11883,11 +9173,6 @@
             "108: DataCollectionPoint 108"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 48-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11895,7 +9180,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 48-1#2"
+            "1: Lane 48-1"
           ]
         },
         "length_info": [
@@ -11905,11 +9190,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 48",
         "road": "Road 48",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 48-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10066: Link 10066",
@@ -11937,11 +9217,6 @@
             "121: DataCollectionPoint 121"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 49-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -11949,7 +9224,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 49-1#2"
+            "1: Lane 49-1"
           ]
         },
         "length_info": [
@@ -11959,11 +9234,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 49",
         "road": "Road 49",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 49-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10081: Link 10081",
@@ -11991,11 +9261,6 @@
             "122: DataCollectionPoint 122"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 50-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10072: Link 10072",
@@ -12007,7 +9272,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 50-1#2"
+            "1: Lane 50-1"
           ]
         },
         "length_info": [
@@ -12017,11 +9282,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 50",
         "road": "Road 50",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 50-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -12040,11 +9300,6 @@
             "123: DataCollectionPoint 123"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 51-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10074: Link 10074",
@@ -12056,7 +9311,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 51-1#2"
+            "1: Lane 51-1"
           ]
         },
         "length_info": [
@@ -12066,11 +9321,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 51",
         "road": "Road 51",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 51-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -12089,11 +9339,6 @@
             "124: DataCollectionPoint 124"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 52-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -12101,7 +9346,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 52-1#2"
+            "1: Lane 52-1"
           ]
         },
         "length_info": [
@@ -12111,11 +9356,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 52",
         "road": "Road 52",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 52-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10075: Link 10075",
@@ -12143,11 +9383,6 @@
             "125: DataCollectionPoint 125"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 53-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -12155,7 +9390,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 53-1#2"
+            "1: Lane 53-1"
           ]
         },
         "length_info": [
@@ -12165,11 +9400,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 53",
         "road": "Road 53",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 53-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10072: Link 10072",
@@ -12197,11 +9427,6 @@
             "126: DataCollectionPoint 126"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 54-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10073: Link 10073",
@@ -12213,7 +9438,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 54-1#2"
+            "1: Lane 54-1"
           ]
         },
         "length_info": [
@@ -12223,11 +9448,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 54",
         "road": "Road 54",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 54-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -12246,11 +9466,6 @@
             "127: DataCollectionPoint 127"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 55-1"
-          ]
-        },
         "from_links": {
           "Links": [
             "10077: Link 10077",
@@ -12262,7 +9477,7 @@
         "input_volume": null,
         "lanes": {
           "Lanes": [
-            "1: Lane 55-1#2"
+            "1: Lane 55-1"
           ]
         },
         "length_info": [
@@ -12272,11 +9487,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 55",
         "road": "Road 55",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 55-1#3"
-          ]
-        },
         "to_links": {
           "Links": []
         },
@@ -12295,11 +9505,6 @@
             "128: DataCollectionPoint 128"
           ]
         },
-        "from_lanes": {
-          "Lanes": [
-            "1: Lane 56-1"
-          ]
-        },
         "from_links": {
           "Links": []
         },
@@ -12307,7 +9512,7 @@
         "input_volume": 400,
         "lanes": {
           "Lanes": [
-            "1: Lane 56-1#2"
+            "1: Lane 56-1"
           ]
         },
         "length_info": [
@@ -12317,11 +9522,6 @@
         "network": "<Network>",
         "queue_counter": "QueueCounter 56",
         "road": "Road 56",
-        "to_lanes": {
-          "Lanes": [
-            "1: Lane 56-1#3"
-          ]
-        },
         "to_links": {
           "Links": [
             "10078: Link 10078",
@@ -12354,7 +9554,7 @@
             "1: DelayMeasurement 1"
           ]
         },
-        "from_lane": "Lane 5-1#2",
+        "from_lane": "Lane 5-1",
         "from_link": "Link 5",
         "id": 10000,
         "input_volume": null,
@@ -12373,7 +9573,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 1",
-        "to_lane": "Lane 2-1#2",
+        "to_lane": "Lane 2-1",
         "to_link": "Link 2",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12397,7 +9597,7 @@
             "2: DelayMeasurement 2"
           ]
         },
-        "from_lane": "Lane 5-1#2",
+        "from_lane": "Lane 5-1",
         "from_link": "Link 5",
         "id": 10001,
         "input_volume": null,
@@ -12416,7 +9616,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 2",
-        "to_lane": "Lane 6-1#2",
+        "to_lane": "Lane 6-1",
         "to_link": "Link 6",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12440,7 +9640,7 @@
             "3: DelayMeasurement 3"
           ]
         },
-        "from_lane": "Lane 5-1#2",
+        "from_lane": "Lane 5-1",
         "from_link": "Link 5",
         "id": 10002,
         "input_volume": null,
@@ -12459,7 +9659,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 3",
-        "to_lane": "Lane 3-1#2",
+        "to_lane": "Lane 3-1",
         "to_link": "Link 3",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12483,7 +9683,7 @@
             "4: DelayMeasurement 4"
           ]
         },
-        "from_lane": "Lane 4-1#2",
+        "from_lane": "Lane 4-1",
         "from_link": "Link 4",
         "id": 10003,
         "input_volume": null,
@@ -12502,7 +9702,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 4",
-        "to_lane": "Lane 6-1#2",
+        "to_lane": "Lane 6-1",
         "to_link": "Link 6",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12526,7 +9726,7 @@
             "5: DelayMeasurement 5"
           ]
         },
-        "from_lane": "Lane 4-1#2",
+        "from_lane": "Lane 4-1",
         "from_link": "Link 4",
         "id": 10004,
         "input_volume": null,
@@ -12545,7 +9745,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 5",
-        "to_lane": "Lane 3-1#2",
+        "to_lane": "Lane 3-1",
         "to_link": "Link 3",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12569,7 +9769,7 @@
             "6: DelayMeasurement 6"
           ]
         },
-        "from_lane": "Lane 4-1#2",
+        "from_lane": "Lane 4-1",
         "from_link": "Link 4",
         "id": 10005,
         "input_volume": null,
@@ -12588,7 +9788,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 6",
-        "to_lane": "Lane 7-1#2",
+        "to_lane": "Lane 7-1",
         "to_link": "Link 7",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12612,7 +9812,7 @@
             "7: DelayMeasurement 7"
           ]
         },
-        "from_lane": "Lane 8-1#2",
+        "from_lane": "Lane 8-1",
         "from_link": "Link 8",
         "id": 10006,
         "input_volume": null,
@@ -12631,7 +9831,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 7",
-        "to_lane": "Lane 3-1#2",
+        "to_lane": "Lane 3-1",
         "to_link": "Link 3",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12655,7 +9855,7 @@
             "8: DelayMeasurement 8"
           ]
         },
-        "from_lane": "Lane 8-1#2",
+        "from_lane": "Lane 8-1",
         "from_link": "Link 8",
         "id": 10007,
         "input_volume": null,
@@ -12674,7 +9874,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 8",
-        "to_lane": "Lane 7-1#2",
+        "to_lane": "Lane 7-1",
         "to_link": "Link 7",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12698,7 +9898,7 @@
             "9: DelayMeasurement 9"
           ]
         },
-        "from_lane": "Lane 8-1#2",
+        "from_lane": "Lane 8-1",
         "from_link": "Link 8",
         "id": 10008,
         "input_volume": null,
@@ -12717,7 +9917,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 9",
-        "to_lane": "Lane 2-1#2",
+        "to_lane": "Lane 2-1",
         "to_link": "Link 2",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12741,7 +9941,7 @@
             "10: DelayMeasurement 10"
           ]
         },
-        "from_lane": "Lane 1-1#2",
+        "from_lane": "Lane 1-1",
         "from_link": "Link 1",
         "id": 10009,
         "input_volume": null,
@@ -12760,7 +9960,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 10",
-        "to_lane": "Lane 7-1#2",
+        "to_lane": "Lane 7-1",
         "to_link": "Link 7",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12784,7 +9984,7 @@
             "11: DelayMeasurement 11"
           ]
         },
-        "from_lane": "Lane 1-1#2",
+        "from_lane": "Lane 1-1",
         "from_link": "Link 1",
         "id": 10010,
         "input_volume": null,
@@ -12803,7 +10003,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 11",
-        "to_lane": "Lane 2-1#2",
+        "to_lane": "Lane 2-1",
         "to_link": "Link 2",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12827,7 +10027,7 @@
             "12: DelayMeasurement 12"
           ]
         },
-        "from_lane": "Lane 1-1#2",
+        "from_lane": "Lane 1-1",
         "from_link": "Link 1",
         "id": 10011,
         "input_volume": null,
@@ -12846,7 +10046,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 12",
-        "to_lane": "Lane 6-1#2",
+        "to_lane": "Lane 6-1",
         "to_link": "Link 6",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12865,7 +10065,7 @@
             "29: DataCollectionPoint 29"
           ]
         },
-        "from_lane": "Lane 13-1#2",
+        "from_lane": "Lane 13-1",
         "from_link": "Link 13",
         "id": 10012,
         "input_volume": null,
@@ -12884,7 +10084,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 13",
-        "to_lane": "Lane 10-1#2",
+        "to_lane": "Lane 10-1",
         "to_link": "Link 10",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12903,7 +10103,7 @@
             "30: DataCollectionPoint 30"
           ]
         },
-        "from_lane": "Lane 13-1#2",
+        "from_lane": "Lane 13-1",
         "from_link": "Link 13",
         "id": 10013,
         "input_volume": null,
@@ -12922,7 +10122,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 14",
-        "to_lane": "Lane 14-1#2",
+        "to_lane": "Lane 14-1",
         "to_link": "Link 14",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12941,7 +10141,7 @@
             "31: DataCollectionPoint 31"
           ]
         },
-        "from_lane": "Lane 13-1#2",
+        "from_lane": "Lane 13-1",
         "from_link": "Link 13",
         "id": 10014,
         "input_volume": null,
@@ -12960,7 +10160,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 15",
-        "to_lane": "Lane 11-1#2",
+        "to_lane": "Lane 11-1",
         "to_link": "Link 11",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -12979,7 +10179,7 @@
             "32: DataCollectionPoint 32"
           ]
         },
-        "from_lane": "Lane 12-1#2",
+        "from_lane": "Lane 12-1",
         "from_link": "Link 12",
         "id": 10015,
         "input_volume": null,
@@ -12998,7 +10198,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 16",
-        "to_lane": "Lane 14-1#2",
+        "to_lane": "Lane 14-1",
         "to_link": "Link 14",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13017,7 +10217,7 @@
             "33: DataCollectionPoint 33"
           ]
         },
-        "from_lane": "Lane 12-1#2",
+        "from_lane": "Lane 12-1",
         "from_link": "Link 12",
         "id": 10016,
         "input_volume": null,
@@ -13036,7 +10236,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 17",
-        "to_lane": "Lane 11-1#2",
+        "to_lane": "Lane 11-1",
         "to_link": "Link 11",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13055,7 +10255,7 @@
             "34: DataCollectionPoint 34"
           ]
         },
-        "from_lane": "Lane 12-1#2",
+        "from_lane": "Lane 12-1",
         "from_link": "Link 12",
         "id": 10017,
         "input_volume": null,
@@ -13074,7 +10274,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 18",
-        "to_lane": "Lane 15-1#2",
+        "to_lane": "Lane 15-1",
         "to_link": "Link 15",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13093,7 +10293,7 @@
             "35: DataCollectionPoint 35"
           ]
         },
-        "from_lane": "Lane 16-1#2",
+        "from_lane": "Lane 16-1",
         "from_link": "Link 16",
         "id": 10018,
         "input_volume": null,
@@ -13112,7 +10312,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 19",
-        "to_lane": "Lane 11-1#2",
+        "to_lane": "Lane 11-1",
         "to_link": "Link 11",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13131,7 +10331,7 @@
             "36: DataCollectionPoint 36"
           ]
         },
-        "from_lane": "Lane 16-1#2",
+        "from_lane": "Lane 16-1",
         "from_link": "Link 16",
         "id": 10019,
         "input_volume": null,
@@ -13150,7 +10350,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 20",
-        "to_lane": "Lane 15-1#2",
+        "to_lane": "Lane 15-1",
         "to_link": "Link 15",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13169,7 +10369,7 @@
             "37: DataCollectionPoint 37"
           ]
         },
-        "from_lane": "Lane 16-1#2",
+        "from_lane": "Lane 16-1",
         "from_link": "Link 16",
         "id": 10020,
         "input_volume": null,
@@ -13188,7 +10388,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 21",
-        "to_lane": "Lane 10-1#2",
+        "to_lane": "Lane 10-1",
         "to_link": "Link 10",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13207,7 +10407,7 @@
             "38: DataCollectionPoint 38"
           ]
         },
-        "from_lane": "Lane 9-1#2",
+        "from_lane": "Lane 9-1",
         "from_link": "Link 9",
         "id": 10021,
         "input_volume": null,
@@ -13226,7 +10426,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 22",
-        "to_lane": "Lane 15-1#2",
+        "to_lane": "Lane 15-1",
         "to_link": "Link 15",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13245,7 +10445,7 @@
             "39: DataCollectionPoint 39"
           ]
         },
-        "from_lane": "Lane 9-1#2",
+        "from_lane": "Lane 9-1",
         "from_link": "Link 9",
         "id": 10022,
         "input_volume": null,
@@ -13264,7 +10464,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 23",
-        "to_lane": "Lane 10-1#2",
+        "to_lane": "Lane 10-1",
         "to_link": "Link 10",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13283,7 +10483,7 @@
             "40: DataCollectionPoint 40"
           ]
         },
-        "from_lane": "Lane 9-1#2",
+        "from_lane": "Lane 9-1",
         "from_link": "Link 9",
         "id": 10023,
         "input_volume": null,
@@ -13302,7 +10502,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 24",
-        "to_lane": "Lane 14-1#2",
+        "to_lane": "Lane 14-1",
         "to_link": "Link 14",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13321,7 +10521,7 @@
             "49: DataCollectionPoint 49"
           ]
         },
-        "from_lane": "Lane 21-1#2",
+        "from_lane": "Lane 21-1",
         "from_link": "Link 21",
         "id": 10024,
         "input_volume": null,
@@ -13340,7 +10540,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 25",
-        "to_lane": "Lane 18-1#2",
+        "to_lane": "Lane 18-1",
         "to_link": "Link 18",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13359,7 +10559,7 @@
             "50: DataCollectionPoint 50"
           ]
         },
-        "from_lane": "Lane 21-1#2",
+        "from_lane": "Lane 21-1",
         "from_link": "Link 21",
         "id": 10025,
         "input_volume": null,
@@ -13378,7 +10578,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 26",
-        "to_lane": "Lane 22-1#2",
+        "to_lane": "Lane 22-1",
         "to_link": "Link 22",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13397,7 +10597,7 @@
             "51: DataCollectionPoint 51"
           ]
         },
-        "from_lane": "Lane 21-1#2",
+        "from_lane": "Lane 21-1",
         "from_link": "Link 21",
         "id": 10026,
         "input_volume": null,
@@ -13416,7 +10616,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 27",
-        "to_lane": "Lane 19-1#2",
+        "to_lane": "Lane 19-1",
         "to_link": "Link 19",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13435,7 +10635,7 @@
             "52: DataCollectionPoint 52"
           ]
         },
-        "from_lane": "Lane 20-1#2",
+        "from_lane": "Lane 20-1",
         "from_link": "Link 20",
         "id": 10027,
         "input_volume": null,
@@ -13454,7 +10654,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 28",
-        "to_lane": "Lane 22-1#2",
+        "to_lane": "Lane 22-1",
         "to_link": "Link 22",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13473,7 +10673,7 @@
             "53: DataCollectionPoint 53"
           ]
         },
-        "from_lane": "Lane 20-1#2",
+        "from_lane": "Lane 20-1",
         "from_link": "Link 20",
         "id": 10028,
         "input_volume": null,
@@ -13492,7 +10692,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 29",
-        "to_lane": "Lane 19-1#2",
+        "to_lane": "Lane 19-1",
         "to_link": "Link 19",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13511,7 +10711,7 @@
             "54: DataCollectionPoint 54"
           ]
         },
-        "from_lane": "Lane 20-1#2",
+        "from_lane": "Lane 20-1",
         "from_link": "Link 20",
         "id": 10029,
         "input_volume": null,
@@ -13530,7 +10730,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 30",
-        "to_lane": "Lane 23-1#2",
+        "to_lane": "Lane 23-1",
         "to_link": "Link 23",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13549,7 +10749,7 @@
             "55: DataCollectionPoint 55"
           ]
         },
-        "from_lane": "Lane 24-1#2",
+        "from_lane": "Lane 24-1",
         "from_link": "Link 24",
         "id": 10030,
         "input_volume": null,
@@ -13568,7 +10768,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 31",
-        "to_lane": "Lane 19-1#2",
+        "to_lane": "Lane 19-1",
         "to_link": "Link 19",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13587,7 +10787,7 @@
             "56: DataCollectionPoint 56"
           ]
         },
-        "from_lane": "Lane 24-1#2",
+        "from_lane": "Lane 24-1",
         "from_link": "Link 24",
         "id": 10031,
         "input_volume": null,
@@ -13606,7 +10806,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 32",
-        "to_lane": "Lane 23-1#2",
+        "to_lane": "Lane 23-1",
         "to_link": "Link 23",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13625,7 +10825,7 @@
             "57: DataCollectionPoint 57"
           ]
         },
-        "from_lane": "Lane 24-1#2",
+        "from_lane": "Lane 24-1",
         "from_link": "Link 24",
         "id": 10032,
         "input_volume": null,
@@ -13644,7 +10844,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 33",
-        "to_lane": "Lane 18-1#2",
+        "to_lane": "Lane 18-1",
         "to_link": "Link 18",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13663,7 +10863,7 @@
             "58: DataCollectionPoint 58"
           ]
         },
-        "from_lane": "Lane 17-1#2",
+        "from_lane": "Lane 17-1",
         "from_link": "Link 17",
         "id": 10033,
         "input_volume": null,
@@ -13682,7 +10882,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 34",
-        "to_lane": "Lane 23-1#2",
+        "to_lane": "Lane 23-1",
         "to_link": "Link 23",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13701,7 +10901,7 @@
             "59: DataCollectionPoint 59"
           ]
         },
-        "from_lane": "Lane 17-1#2",
+        "from_lane": "Lane 17-1",
         "from_link": "Link 17",
         "id": 10034,
         "input_volume": null,
@@ -13720,7 +10920,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 35",
-        "to_lane": "Lane 18-1#2",
+        "to_lane": "Lane 18-1",
         "to_link": "Link 18",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13739,7 +10939,7 @@
             "60: DataCollectionPoint 60"
           ]
         },
-        "from_lane": "Lane 17-1#2",
+        "from_lane": "Lane 17-1",
         "from_link": "Link 17",
         "id": 10035,
         "input_volume": null,
@@ -13758,7 +10958,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 36",
-        "to_lane": "Lane 22-1#2",
+        "to_lane": "Lane 22-1",
         "to_link": "Link 22",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13777,7 +10977,7 @@
             "69: DataCollectionPoint 69"
           ]
         },
-        "from_lane": "Lane 29-1#2",
+        "from_lane": "Lane 29-1",
         "from_link": "Link 29",
         "id": 10036,
         "input_volume": null,
@@ -13796,7 +10996,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 37",
-        "to_lane": "Lane 26-1#2",
+        "to_lane": "Lane 26-1",
         "to_link": "Link 26",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13815,7 +11015,7 @@
             "70: DataCollectionPoint 70"
           ]
         },
-        "from_lane": "Lane 29-1#2",
+        "from_lane": "Lane 29-1",
         "from_link": "Link 29",
         "id": 10037,
         "input_volume": null,
@@ -13834,7 +11034,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 38",
-        "to_lane": "Lane 30-1#2",
+        "to_lane": "Lane 30-1",
         "to_link": "Link 30",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13853,7 +11053,7 @@
             "71: DataCollectionPoint 71"
           ]
         },
-        "from_lane": "Lane 29-1#2",
+        "from_lane": "Lane 29-1",
         "from_link": "Link 29",
         "id": 10038,
         "input_volume": null,
@@ -13872,7 +11072,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 39",
-        "to_lane": "Lane 27-1#2",
+        "to_lane": "Lane 27-1",
         "to_link": "Link 27",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13891,7 +11091,7 @@
             "72: DataCollectionPoint 72"
           ]
         },
-        "from_lane": "Lane 28-1#2",
+        "from_lane": "Lane 28-1",
         "from_link": "Link 28",
         "id": 10039,
         "input_volume": null,
@@ -13910,7 +11110,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 40",
-        "to_lane": "Lane 30-1#2",
+        "to_lane": "Lane 30-1",
         "to_link": "Link 30",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13929,7 +11129,7 @@
             "73: DataCollectionPoint 73"
           ]
         },
-        "from_lane": "Lane 28-1#2",
+        "from_lane": "Lane 28-1",
         "from_link": "Link 28",
         "id": 10040,
         "input_volume": null,
@@ -13948,7 +11148,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 41",
-        "to_lane": "Lane 27-1#2",
+        "to_lane": "Lane 27-1",
         "to_link": "Link 27",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -13967,7 +11167,7 @@
             "74: DataCollectionPoint 74"
           ]
         },
-        "from_lane": "Lane 28-1#2",
+        "from_lane": "Lane 28-1",
         "from_link": "Link 28",
         "id": 10041,
         "input_volume": null,
@@ -13986,7 +11186,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 42",
-        "to_lane": "Lane 31-1#2",
+        "to_lane": "Lane 31-1",
         "to_link": "Link 31",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14005,7 +11205,7 @@
             "75: DataCollectionPoint 75"
           ]
         },
-        "from_lane": "Lane 32-1#2",
+        "from_lane": "Lane 32-1",
         "from_link": "Link 32",
         "id": 10042,
         "input_volume": null,
@@ -14024,7 +11224,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 43",
-        "to_lane": "Lane 27-1#2",
+        "to_lane": "Lane 27-1",
         "to_link": "Link 27",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14043,7 +11243,7 @@
             "76: DataCollectionPoint 76"
           ]
         },
-        "from_lane": "Lane 32-1#2",
+        "from_lane": "Lane 32-1",
         "from_link": "Link 32",
         "id": 10043,
         "input_volume": null,
@@ -14062,7 +11262,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 44",
-        "to_lane": "Lane 31-1#2",
+        "to_lane": "Lane 31-1",
         "to_link": "Link 31",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14081,7 +11281,7 @@
             "77: DataCollectionPoint 77"
           ]
         },
-        "from_lane": "Lane 32-1#2",
+        "from_lane": "Lane 32-1",
         "from_link": "Link 32",
         "id": 10044,
         "input_volume": null,
@@ -14100,7 +11300,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 45",
-        "to_lane": "Lane 26-1#2",
+        "to_lane": "Lane 26-1",
         "to_link": "Link 26",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14119,7 +11319,7 @@
             "78: DataCollectionPoint 78"
           ]
         },
-        "from_lane": "Lane 25-1#2",
+        "from_lane": "Lane 25-1",
         "from_link": "Link 25",
         "id": 10045,
         "input_volume": null,
@@ -14138,7 +11338,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 46",
-        "to_lane": "Lane 31-1#2",
+        "to_lane": "Lane 31-1",
         "to_link": "Link 31",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14157,7 +11357,7 @@
             "79: DataCollectionPoint 79"
           ]
         },
-        "from_lane": "Lane 25-1#2",
+        "from_lane": "Lane 25-1",
         "from_link": "Link 25",
         "id": 10046,
         "input_volume": null,
@@ -14176,7 +11376,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 47",
-        "to_lane": "Lane 26-1#2",
+        "to_lane": "Lane 26-1",
         "to_link": "Link 26",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14195,7 +11395,7 @@
             "80: DataCollectionPoint 80"
           ]
         },
-        "from_lane": "Lane 25-1#2",
+        "from_lane": "Lane 25-1",
         "from_link": "Link 25",
         "id": 10047,
         "input_volume": null,
@@ -14214,7 +11414,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 48",
-        "to_lane": "Lane 30-1#2",
+        "to_lane": "Lane 30-1",
         "to_link": "Link 30",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14233,7 +11433,7 @@
             "89: DataCollectionPoint 89"
           ]
         },
-        "from_lane": "Lane 37-1#2",
+        "from_lane": "Lane 37-1",
         "from_link": "Link 37",
         "id": 10048,
         "input_volume": null,
@@ -14252,7 +11452,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 49",
-        "to_lane": "Lane 34-1#2",
+        "to_lane": "Lane 34-1",
         "to_link": "Link 34",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14271,7 +11471,7 @@
             "90: DataCollectionPoint 90"
           ]
         },
-        "from_lane": "Lane 37-1#2",
+        "from_lane": "Lane 37-1",
         "from_link": "Link 37",
         "id": 10049,
         "input_volume": null,
@@ -14290,7 +11490,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 50",
-        "to_lane": "Lane 38-1#2",
+        "to_lane": "Lane 38-1",
         "to_link": "Link 38",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14309,7 +11509,7 @@
             "91: DataCollectionPoint 91"
           ]
         },
-        "from_lane": "Lane 37-1#2",
+        "from_lane": "Lane 37-1",
         "from_link": "Link 37",
         "id": 10050,
         "input_volume": null,
@@ -14328,7 +11528,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 51",
-        "to_lane": "Lane 35-1#2",
+        "to_lane": "Lane 35-1",
         "to_link": "Link 35",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14347,7 +11547,7 @@
             "92: DataCollectionPoint 92"
           ]
         },
-        "from_lane": "Lane 36-1#2",
+        "from_lane": "Lane 36-1",
         "from_link": "Link 36",
         "id": 10051,
         "input_volume": null,
@@ -14366,7 +11566,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 52",
-        "to_lane": "Lane 38-1#2",
+        "to_lane": "Lane 38-1",
         "to_link": "Link 38",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14385,7 +11585,7 @@
             "93: DataCollectionPoint 93"
           ]
         },
-        "from_lane": "Lane 36-1#2",
+        "from_lane": "Lane 36-1",
         "from_link": "Link 36",
         "id": 10052,
         "input_volume": null,
@@ -14404,7 +11604,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 53",
-        "to_lane": "Lane 35-1#2",
+        "to_lane": "Lane 35-1",
         "to_link": "Link 35",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14423,7 +11623,7 @@
             "94: DataCollectionPoint 94"
           ]
         },
-        "from_lane": "Lane 36-1#2",
+        "from_lane": "Lane 36-1",
         "from_link": "Link 36",
         "id": 10053,
         "input_volume": null,
@@ -14442,7 +11642,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 54",
-        "to_lane": "Lane 39-1#2",
+        "to_lane": "Lane 39-1",
         "to_link": "Link 39",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14461,7 +11661,7 @@
             "95: DataCollectionPoint 95"
           ]
         },
-        "from_lane": "Lane 40-1#2",
+        "from_lane": "Lane 40-1",
         "from_link": "Link 40",
         "id": 10054,
         "input_volume": null,
@@ -14480,7 +11680,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 55",
-        "to_lane": "Lane 35-1#2",
+        "to_lane": "Lane 35-1",
         "to_link": "Link 35",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14499,7 +11699,7 @@
             "96: DataCollectionPoint 96"
           ]
         },
-        "from_lane": "Lane 40-1#2",
+        "from_lane": "Lane 40-1",
         "from_link": "Link 40",
         "id": 10055,
         "input_volume": null,
@@ -14518,7 +11718,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 56",
-        "to_lane": "Lane 39-1#2",
+        "to_lane": "Lane 39-1",
         "to_link": "Link 39",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14537,7 +11737,7 @@
             "97: DataCollectionPoint 97"
           ]
         },
-        "from_lane": "Lane 40-1#2",
+        "from_lane": "Lane 40-1",
         "from_link": "Link 40",
         "id": 10056,
         "input_volume": null,
@@ -14556,7 +11756,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 57",
-        "to_lane": "Lane 34-1#2",
+        "to_lane": "Lane 34-1",
         "to_link": "Link 34",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14575,7 +11775,7 @@
             "98: DataCollectionPoint 98"
           ]
         },
-        "from_lane": "Lane 33-1#2",
+        "from_lane": "Lane 33-1",
         "from_link": "Link 33",
         "id": 10057,
         "input_volume": null,
@@ -14594,7 +11794,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 58",
-        "to_lane": "Lane 39-1#2",
+        "to_lane": "Lane 39-1",
         "to_link": "Link 39",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14613,7 +11813,7 @@
             "99: DataCollectionPoint 99"
           ]
         },
-        "from_lane": "Lane 33-1#2",
+        "from_lane": "Lane 33-1",
         "from_link": "Link 33",
         "id": 10058,
         "input_volume": null,
@@ -14632,7 +11832,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 59",
-        "to_lane": "Lane 34-1#2",
+        "to_lane": "Lane 34-1",
         "to_link": "Link 34",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14651,7 +11851,7 @@
             "100: DataCollectionPoint 100"
           ]
         },
-        "from_lane": "Lane 33-1#2",
+        "from_lane": "Lane 33-1",
         "from_link": "Link 33",
         "id": 10059,
         "input_volume": null,
@@ -14670,7 +11870,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 60",
-        "to_lane": "Lane 38-1#2",
+        "to_lane": "Lane 38-1",
         "to_link": "Link 38",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14689,7 +11889,7 @@
             "109: DataCollectionPoint 109"
           ]
         },
-        "from_lane": "Lane 45-1#2",
+        "from_lane": "Lane 45-1",
         "from_link": "Link 45",
         "id": 10060,
         "input_volume": null,
@@ -14708,7 +11908,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 61",
-        "to_lane": "Lane 42-1#2",
+        "to_lane": "Lane 42-1",
         "to_link": "Link 42",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14727,7 +11927,7 @@
             "110: DataCollectionPoint 110"
           ]
         },
-        "from_lane": "Lane 45-1#2",
+        "from_lane": "Lane 45-1",
         "from_link": "Link 45",
         "id": 10061,
         "input_volume": null,
@@ -14746,7 +11946,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 62",
-        "to_lane": "Lane 46-1#2",
+        "to_lane": "Lane 46-1",
         "to_link": "Link 46",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14765,7 +11965,7 @@
             "111: DataCollectionPoint 111"
           ]
         },
-        "from_lane": "Lane 45-1#2",
+        "from_lane": "Lane 45-1",
         "from_link": "Link 45",
         "id": 10062,
         "input_volume": null,
@@ -14784,7 +11984,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 63",
-        "to_lane": "Lane 43-1#2",
+        "to_lane": "Lane 43-1",
         "to_link": "Link 43",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14803,7 +12003,7 @@
             "112: DataCollectionPoint 112"
           ]
         },
-        "from_lane": "Lane 44-1#2",
+        "from_lane": "Lane 44-1",
         "from_link": "Link 44",
         "id": 10063,
         "input_volume": null,
@@ -14822,7 +12022,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 64",
-        "to_lane": "Lane 46-1#2",
+        "to_lane": "Lane 46-1",
         "to_link": "Link 46",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14841,7 +12041,7 @@
             "113: DataCollectionPoint 113"
           ]
         },
-        "from_lane": "Lane 44-1#2",
+        "from_lane": "Lane 44-1",
         "from_link": "Link 44",
         "id": 10064,
         "input_volume": null,
@@ -14860,7 +12060,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 65",
-        "to_lane": "Lane 43-1#2",
+        "to_lane": "Lane 43-1",
         "to_link": "Link 43",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14879,7 +12079,7 @@
             "114: DataCollectionPoint 114"
           ]
         },
-        "from_lane": "Lane 44-1#2",
+        "from_lane": "Lane 44-1",
         "from_link": "Link 44",
         "id": 10065,
         "input_volume": null,
@@ -14898,7 +12098,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 66",
-        "to_lane": "Lane 47-1#2",
+        "to_lane": "Lane 47-1",
         "to_link": "Link 47",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14917,7 +12117,7 @@
             "115: DataCollectionPoint 115"
           ]
         },
-        "from_lane": "Lane 48-1#2",
+        "from_lane": "Lane 48-1",
         "from_link": "Link 48",
         "id": 10066,
         "input_volume": null,
@@ -14936,7 +12136,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 67",
-        "to_lane": "Lane 43-1#2",
+        "to_lane": "Lane 43-1",
         "to_link": "Link 43",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14955,7 +12155,7 @@
             "116: DataCollectionPoint 116"
           ]
         },
-        "from_lane": "Lane 48-1#2",
+        "from_lane": "Lane 48-1",
         "from_link": "Link 48",
         "id": 10067,
         "input_volume": null,
@@ -14974,7 +12174,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 68",
-        "to_lane": "Lane 47-1#2",
+        "to_lane": "Lane 47-1",
         "to_link": "Link 47",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -14993,7 +12193,7 @@
             "117: DataCollectionPoint 117"
           ]
         },
-        "from_lane": "Lane 48-1#2",
+        "from_lane": "Lane 48-1",
         "from_link": "Link 48",
         "id": 10068,
         "input_volume": null,
@@ -15012,7 +12212,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 69",
-        "to_lane": "Lane 42-1#2",
+        "to_lane": "Lane 42-1",
         "to_link": "Link 42",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15031,7 +12231,7 @@
             "118: DataCollectionPoint 118"
           ]
         },
-        "from_lane": "Lane 41-1#2",
+        "from_lane": "Lane 41-1",
         "from_link": "Link 41",
         "id": 10069,
         "input_volume": null,
@@ -15050,7 +12250,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 70",
-        "to_lane": "Lane 47-1#2",
+        "to_lane": "Lane 47-1",
         "to_link": "Link 47",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15069,7 +12269,7 @@
             "119: DataCollectionPoint 119"
           ]
         },
-        "from_lane": "Lane 41-1#2",
+        "from_lane": "Lane 41-1",
         "from_link": "Link 41",
         "id": 10070,
         "input_volume": null,
@@ -15088,7 +12288,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 71",
-        "to_lane": "Lane 42-1#2",
+        "to_lane": "Lane 42-1",
         "to_link": "Link 42",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15107,7 +12307,7 @@
             "120: DataCollectionPoint 120"
           ]
         },
-        "from_lane": "Lane 41-1#2",
+        "from_lane": "Lane 41-1",
         "from_link": "Link 41",
         "id": 10071,
         "input_volume": null,
@@ -15126,7 +12326,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 72",
-        "to_lane": "Lane 46-1#2",
+        "to_lane": "Lane 46-1",
         "to_link": "Link 46",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15145,7 +12345,7 @@
             "129: DataCollectionPoint 129"
           ]
         },
-        "from_lane": "Lane 53-1#2",
+        "from_lane": "Lane 53-1",
         "from_link": "Link 53",
         "id": 10072,
         "input_volume": null,
@@ -15164,7 +12364,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 73",
-        "to_lane": "Lane 50-1#2",
+        "to_lane": "Lane 50-1",
         "to_link": "Link 50",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15183,7 +12383,7 @@
             "130: DataCollectionPoint 130"
           ]
         },
-        "from_lane": "Lane 53-1#2",
+        "from_lane": "Lane 53-1",
         "from_link": "Link 53",
         "id": 10073,
         "input_volume": null,
@@ -15202,7 +12402,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 74",
-        "to_lane": "Lane 54-1#2",
+        "to_lane": "Lane 54-1",
         "to_link": "Link 54",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15221,7 +12421,7 @@
             "131: DataCollectionPoint 131"
           ]
         },
-        "from_lane": "Lane 53-1#2",
+        "from_lane": "Lane 53-1",
         "from_link": "Link 53",
         "id": 10074,
         "input_volume": null,
@@ -15240,7 +12440,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 75",
-        "to_lane": "Lane 51-1#2",
+        "to_lane": "Lane 51-1",
         "to_link": "Link 51",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15259,7 +12459,7 @@
             "132: DataCollectionPoint 132"
           ]
         },
-        "from_lane": "Lane 52-1#2",
+        "from_lane": "Lane 52-1",
         "from_link": "Link 52",
         "id": 10075,
         "input_volume": null,
@@ -15278,7 +12478,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 76",
-        "to_lane": "Lane 54-1#2",
+        "to_lane": "Lane 54-1",
         "to_link": "Link 54",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15297,7 +12497,7 @@
             "133: DataCollectionPoint 133"
           ]
         },
-        "from_lane": "Lane 52-1#2",
+        "from_lane": "Lane 52-1",
         "from_link": "Link 52",
         "id": 10076,
         "input_volume": null,
@@ -15316,7 +12516,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 77",
-        "to_lane": "Lane 51-1#2",
+        "to_lane": "Lane 51-1",
         "to_link": "Link 51",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15335,7 +12535,7 @@
             "134: DataCollectionPoint 134"
           ]
         },
-        "from_lane": "Lane 52-1#2",
+        "from_lane": "Lane 52-1",
         "from_link": "Link 52",
         "id": 10077,
         "input_volume": null,
@@ -15354,7 +12554,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 78",
-        "to_lane": "Lane 55-1#2",
+        "to_lane": "Lane 55-1",
         "to_link": "Link 55",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15373,7 +12573,7 @@
             "135: DataCollectionPoint 135"
           ]
         },
-        "from_lane": "Lane 56-1#2",
+        "from_lane": "Lane 56-1",
         "from_link": "Link 56",
         "id": 10078,
         "input_volume": null,
@@ -15392,7 +12592,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 79",
-        "to_lane": "Lane 51-1#2",
+        "to_lane": "Lane 51-1",
         "to_link": "Link 51",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15411,7 +12611,7 @@
             "136: DataCollectionPoint 136"
           ]
         },
-        "from_lane": "Lane 56-1#2",
+        "from_lane": "Lane 56-1",
         "from_link": "Link 56",
         "id": 10079,
         "input_volume": null,
@@ -15430,7 +12630,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 80",
-        "to_lane": "Lane 55-1#2",
+        "to_lane": "Lane 55-1",
         "to_link": "Link 55",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15449,7 +12649,7 @@
             "137: DataCollectionPoint 137"
           ]
         },
-        "from_lane": "Lane 56-1#2",
+        "from_lane": "Lane 56-1",
         "from_link": "Link 56",
         "id": 10080,
         "input_volume": null,
@@ -15468,7 +12668,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 81",
-        "to_lane": "Lane 50-1#2",
+        "to_lane": "Lane 50-1",
         "to_link": "Link 50",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15487,7 +12687,7 @@
             "138: DataCollectionPoint 138"
           ]
         },
-        "from_lane": "Lane 49-1#2",
+        "from_lane": "Lane 49-1",
         "from_link": "Link 49",
         "id": 10081,
         "input_volume": null,
@@ -15506,7 +12706,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 82",
-        "to_lane": "Lane 55-1#2",
+        "to_lane": "Lane 55-1",
         "to_link": "Link 55",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15525,7 +12725,7 @@
             "139: DataCollectionPoint 139"
           ]
         },
-        "from_lane": "Lane 49-1#2",
+        "from_lane": "Lane 49-1",
         "from_link": "Link 49",
         "id": 10082,
         "input_volume": null,
@@ -15544,7 +12744,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 83",
-        "to_lane": "Lane 50-1#2",
+        "to_lane": "Lane 50-1",
         "to_link": "Link 50",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
@@ -15563,7 +12763,7 @@
             "140: DataCollectionPoint 140"
           ]
         },
-        "from_lane": "Lane 49-1#2",
+        "from_lane": "Lane 49-1",
         "from_link": "Link 49",
         "id": 10083,
         "input_volume": null,
@@ -15582,7 +12782,7 @@
         "network": "<Network>",
         "road": null,
         "signal_head": "SignalHead 84",
-        "to_lane": "Lane 54-1#2",
+        "to_lane": "Lane 54-1",
         "to_link": "Link 54",
         "travel_time_measurements": {
           "TravelTimeMeasurements": [
