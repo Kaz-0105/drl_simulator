@@ -8,6 +8,7 @@ from objects.bc_agent import BcAgent
 from objects.scoot_controllers import ScootControllers
 from objects.scoot_legacy_controllers import ScootLegacyControllers
 from objects.max_pressure_controllers import MaxPressureControllers
+from libs.errors import ErrorCode, coded_call
 
 import numpy as np
 import torch
@@ -61,7 +62,7 @@ class Network(Common):
     
     def buildTopology(self):
         # make road network objects and connect them (network.roads, network.links, ...)
-        NetworkBuilder(self).build()
+        coded_call(ErrorCode.NETWORK_BUILD, 'Road and signal network construction failed', NetworkBuilder(self).build)
         return
 
     def _initVissimObjects(self):
@@ -132,7 +133,7 @@ class Network(Common):
         self._initProps()
         self._initVissimObjects()
         
-        self._setParametersToVissim()
+        coded_call(ErrorCode.NETWORK_PARAMETERS, 'Failed to apply network inputs and turn ratios to Vissim', self._setParametersToVissim)
         return
     
     def update(self, type='normal'):
@@ -161,13 +162,13 @@ class Network(Common):
         if self.control_method == 'drl' and self.drl_simulation_type == 'train':
             if self.drl_framework == 'apex':
                 self.master_agents.update('session')
-                self.master_agents.save()
+                coded_call(ErrorCode.SIMULATION_SAVE, 'Failed to save DRL model and training session', self.master_agents.save)
                 return
             else:
                 raise NotImplementedError(f"Not supported DRL framework: {self.drl_framework}")
 
         # save csv files
-        self._saveCSV()
+        coded_call(ErrorCode.SIMULATION_SAVE, 'Failed to save simulation metrics', self._saveCSV)
         return
 
     def _makeQueueRecordsMap(self):

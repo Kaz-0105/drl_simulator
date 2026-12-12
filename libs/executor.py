@@ -1,5 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
+import logging
 from libs.common import Common
+from libs.errors import ErrorCode, coded_call
+
+
+logger = logging.getLogger(__name__)
 
 class Executor(Common):
     def __init__(self, vissim):
@@ -19,13 +24,26 @@ class Executor(Common):
 
     def submit(self, func, *args):
         # スレッドプールにタスクを追加
-        future = self.object.submit(func, *args)
+        task_name = getattr(func, '__qualname__', repr(func))
+
+        def run_task():
+            try:
+                return func(*args)
+            except Exception:
+                logger.exception('[%s] Background task failed: %s', ErrorCode.ASYNC_TASK, task_name)
+                raise
+
+        future = coded_call(ErrorCode.ASYNC_SUBMIT, f'Could not submit background task: {task_name}', self.object.submit, run_task)
         self.futures.append(future)
     
     def wait(self):
         # 全てのタスクが完了するまで待機
         for future in self.futures:
-            future.result()
+            try:
+                future.result()
+            except Exception:
+                logger.exception('[%s] Background task completion failed', ErrorCode.ASYNC_WAIT)
+                raise
         
         # futureを空にする
         self.futures = []

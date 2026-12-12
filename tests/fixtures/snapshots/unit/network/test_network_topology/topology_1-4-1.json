@@ -4573,6 +4573,7 @@
       {
         "id": 1,
         "link": "Link 5",
+        "network": "<Network>",
         "vehicle_inputs": "<VehicleInputs ledger>"
       }
     ],
@@ -4581,6 +4582,7 @@
       {
         "id": 2,
         "link": "Link 4",
+        "network": "<Network>",
         "vehicle_inputs": "<VehicleInputs ledger>"
       }
     ],
@@ -4589,6 +4591,7 @@
       {
         "id": 3,
         "link": "Link 8",
+        "network": "<Network>",
         "vehicle_inputs": "<VehicleInputs ledger>"
       }
     ],
@@ -4597,6 +4600,7 @@
       {
         "id": 4,
         "link": "Link 1",
+        "network": "<Network>",
         "vehicle_inputs": "<VehicleInputs ledger>"
       }
     ],

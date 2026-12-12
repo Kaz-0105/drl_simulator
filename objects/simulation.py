@@ -1,4 +1,5 @@
 from libs.common import Common
+from libs.errors import ErrorCode, coded_call
 
 import random
 
@@ -238,10 +239,14 @@ class Simulation(Common):
 
     def _runSingleStep(self):
         # 信号現示を更新する
-        self.network.signal_controllers.setNextPhaseToVissim()
+        coded_call(ErrorCode.VISSIM_SIGNAL, 'Failed to set the next signal phase in Vissim', self.network.signal_controllers.setNextPhaseToVissim)
 
         # タイムステップ分進める
-        self.vissim.simulator_port.run_until(self.current_time + self.time_step)
+        coded_call(
+            ErrorCode.SIMULATION_STEP,
+            f'Simulation step failed at t={self.current_time} for dt={self.time_step}',
+            self.vissim.simulator_port.run_until, self.current_time + self.time_step,
+        )
 
         # 現在時刻を更新
         self.current_time += self.time_step
@@ -283,17 +288,17 @@ class Simulation(Common):
         self._getSignalControlAuth()
 
         if self.control_method == 'drl' and self.drl_framework == 'apex':
-            self._runApex()  
+            coded_call(ErrorCode.DRL_RUN, 'Ape-X DRL episode failed', self._runApex)
         elif self.control_method == 'mpc':
-            self._runMpc()
+            coded_call(ErrorCode.MPC_RUN, 'MPC episode failed', self._runMpc)
         elif self.control_method == 'bc':
-            self._runBc()
+            coded_call(ErrorCode.BC_RUN, 'Behavior cloning episode failed', self._runBc)
         elif self.control_method == 'scoot':
-            self._runScoot()
+            coded_call(ErrorCode.SCOOT_RUN, 'SCOOT episode failed', self._runScoot)
         elif self.control_method == 'scoot_legacy':
-            self._runScootLegacy()
+            coded_call(ErrorCode.SCOOT_LEGACY_RUN, 'Legacy SCOOT episode failed', self._runScootLegacy)
         elif self.control_method == 'max_pressure':
-            self._runMaxPressure()
+            coded_call(ErrorCode.MAX_PRESSURE_RUN, 'Max-pressure episode failed', self._runMaxPressure)
         else:
             raise NotImplementedError(f"Not supported control method: {self.control_method}")
 
