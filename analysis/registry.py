@@ -5,7 +5,9 @@
 
 図の種類（クラス）に書くもの:
     category   分類（A〜G。docs/analysis-plan.md の「図の分類」）
-    requires   読み込むデータ（今は 'summary' だけ: 1 行 1 交差点の要約値）
+    requires   読み込むデータ（REQUIRES のどれか）
+    also_requires  requires が時系列などのとき，要約値（Inputs.values）も読むなら 'summary'
+    scales    使える scale（最初のものが既定）。None なら scale を使わない図
     options    この図だけで使う設定と既定値（レポートで上書きする。知らない名前はエラー）
     prepare(inputs, spec) -> DataFrame
         読み込んだデータから描画に使う整然データを作る。純粋な関数にしてテストする
@@ -21,6 +23,16 @@ import pandas as pd
 PLOTS = {}
 TABLES = {}
 
+# 読み込むデータの種類 → 一覧表の source
+REQUIRES = {
+    'summary': 'metrics',        # 1 行 1 交差点の要約値（Inputs.values）
+    'time_series': 'metrics',    # 交差点ごとの時系列（Inputs.series）
+    'road_series': 'metrics',    # 道路ごとの時系列（Inputs.series）
+    'calc_time': 'metrics',      # 制御 1 回ごとの計算時間（Inputs.series）
+    'session': 'drl_session',    # DRL の学習の記録（Inputs.series）
+}
+SUMMARY_SCALES = ('intersection', 'network')
+
 
 @dataclass
 class Panel:
@@ -33,6 +45,8 @@ class Panel:
 class PlotBase:
     category = None
     requires = 'summary'
+    also_requires = None
+    scales = SUMMARY_SCALES
     options = {}
 
     def prepare(self, inputs, spec) -> pd.DataFrame:
@@ -50,6 +64,8 @@ class PlotBase:
 
 class TableBase:
     requires = 'summary'
+    also_requires = None
+    scales = SUMMARY_SCALES
     options = {}
 
     def make(self, inputs, spec) -> pd.DataFrame:
@@ -60,6 +76,8 @@ def _register(registry: dict, kind: str, name: str):
     def decorator(cls):
         if name in registry:
             raise ValueError(f"{kind} '{name}' は既に登録されています")
+        if cls.requires not in REQUIRES:
+            raise ValueError(f"{kind} '{name}' の requires '{cls.requires}' は {sorted(REQUIRES)} のどれかにしてください")
         cls.name = name
         registry[name] = cls
         return cls

@@ -60,3 +60,28 @@ def test_every_metric_has_direction_and_label():
         assert metric.name == name
         assert metric.better in ('lower', 'higher')
         assert metric.label
+
+
+@pytest.mark.parametrize('name, params, column, combine', [
+    ('queue_avg', {}, 'queue_avg', 'mean'),
+    ('queue_max', {}, 'queue_max', 'max'),
+    ('delay_avg', {'delay_type': 2}, 'delay_avg_2', 'mean'),
+    ('delay_max', {}, 'delay_max', 'max'),
+    ('speed_avg', {}, 'speed_avg', 'mean'),
+])
+def test_series_column_and_combine(name, params, column, combine):
+    metric = getMetric(name)
+
+    assert metric.seriesColumn({'delay_type': 1, **params}) == column
+    assert metric.combine == combine
+
+
+def test_road_series_uses_speed_column():
+    assert getMetric('speed_avg').seriesColumn({'delay_type': 1}, scale='road') == 'speed'
+    assert getMetric('queue_avg').seriesColumn({'delay_type': 1}, scale='road') == 'queue_avg'
+
+
+@pytest.mark.parametrize('name', ['phase_changes', 'reward', 'spillback_events'])
+def test_metrics_without_series_column_raise(name):
+    with pytest.raises(ValueError, match='時系列'):
+        getMetric(name).seriesColumn({'delay_type': 1})

@@ -1,7 +1,12 @@
 """data/ を走査して，実験結果の一覧表（カタログ）を作る。
 
-結果 1 件（交差点 1 つ分の結果ディレクトリ）を 1 行とする。列:
+結果 1 件を 1 行とする。source で 2 種類に分かれる:
 
+    metrics       交差点 1 つ分の結果（data/performance_metrics/.../intersection_*/）
+    drl_session   DRL の学習 1 回分の記録（data/drl/simulator_*/config_*/。session/session.csv がある）
+                  レイアウト・流入はエピソードごとに session.csv にあるので，layout・inflow・intersection は欠損
+
+列:
     source, layout, inflow, simulator_id, control_method, config_id, intersection, path,
     sim.<キー>（simulator_*/config.yaml）, cfg.<キー>（<手法>/config_*/config.yaml）
 """
@@ -12,7 +17,9 @@ import pandas as pd
 import yaml
 
 KEY_COLUMNS = ['source', 'layout', 'inflow', 'simulator_id', 'control_method', 'config_id', 'intersection', 'path']
-SORT_COLUMNS = ['layout', 'inflow', 'simulator_id', 'control_method', 'config_id', 'intersection']
+SORT_COLUMNS = ['source', 'layout', 'inflow', 'simulator_id', 'control_method', 'config_id', 'intersection']
+ID_COLUMNS = ['simulator_id', 'config_id', 'intersection']
+SOURCES = ('metrics', 'drl_session')
 
 _SIMULATOR_PATTERN = re.compile(r'simulator_(\d+)')
 _CONFIG_PATTERN = re.compile(r'config_(\d+)')
@@ -62,8 +69,36 @@ def _metricsRoot(data_dir: Path) -> Path:
     return Path(data_dir) / 'performance_metrics'
 
 
+def _drlRoot(data_dir: Path) -> Path:
+    return Path(data_dir) / 'drl'
+
+
+def _scanSessions(data_dir: Path) -> list:
+    """data/drl/simulator_*/config_*/ のうち，session/session.csv があるものを返す。"""
+    rows = []
+    for simulator_id, simulator_dir in _numberedDirs(_drlRoot(data_dir), _SIMULATOR_PATTERN):
+        sim_flat = flattenConfig(_readYaml(simulator_dir / 'config.yaml'), 'sim')
+        for config_id, config_dir in _numberedDirs(simulator_dir, _CONFIG_PATTERN):
+            if not (config_dir / 'session' / 'session.csv').exists():
+                continue
+            rows.append({
+                'source': 'drl_session',
+                'layout': None,
+                'inflow': None,
+                'simulator_id': simulator_id,
+                'control_method': 'drl',
+                'config_id': config_id,
+                'intersection': None,
+                'path': str(config_dir),
+                **sim_flat,
+                **flattenConfig(_readYaml(config_dir / 'config.yaml'), 'cfg'),
+            })
+    return rows
+
+
 def scanCatalog(data_dir: Path) -> pd.DataFrame:
-    """data/performance_metrics/<layout>/<inflow>/simulator_*/<method>/config_*/intersection_*/ を走査する。"""
+    """data/performance_metrics/<layout>/<inflow>/simulator_*/<method>/config_*/intersection_*/ と
+    data/drl/simulator_*/config_*/ を走査する。"""
     rows = []
     metrics_root = _metricsRoot(data_dir)
     layout_dirs = sorted(p for p in metrics_root.iterdir() if p.is_dir()) if metrics_root.is_dir() else []
@@ -87,10 +122,16 @@ def scanCatalog(data_dir: Path) -> pd.DataFrame:
                                 **sim_flat,
                                 **cfg_flat,
                             })
+    rows += _scanSessions(data_dir)
     catalog = pd.DataFrame(rows)
     if catalog.empty:
         return pd.DataFrame(columns=KEY_COLUMNS)
+    # 学習記録の行は intersection が欠損なので，番号は欠損を持てる整数型にする（float にしない）
+    for column in ID_COLUMNS:
+        catalog[column] = catalog[column].astype('Int64')
+    catalog['source'] = pd.Categorical(catalog['source'], categories=SOURCES, ordered=True)
     catalog = catalog.sort_values(SORT_COLUMNS, kind='stable').reset_index(drop=True)
+    catalog['source'] = catalog['source'].astype(str)
     # 設定の値は型が混ざる（bool と欠損など）ので object のまま持ち，pandas に推論させない
     for column in catalog.columns:
         if column.startswith(('sim.', 'cfg.')):
@@ -104,17 +145,22 @@ def _signature(data_dir: Path) -> tuple:
     ディレクトリの更新時刻は直下に追加・削除があると変わるので，config_* までの各階層と
     config.yaml の時刻を見れば，交差点の結果の追加まで検出できる。
     """
-    metrics_root = _metricsRoot(data_dir)
-    if not metrics_root.is_dir():
-        return ()
-    patterns = [
-        '*', '*/*', '*/*/simulator_*', '*/*/simulator_*/config.yaml',
-        '*/*/simulator_*/*', '*/*/simulator_*/*/config_*', '*/*/simulator_*/*/config_*/config.yaml',
-    ]
+    roots = {
+        _metricsRoot(data_dir): [
+            '*', '*/*', '*/*/simulator_*', '*/*/simulator_*/config.yaml',
+            '*/*/simulator_*/*', '*/*/simulator_*/*/config_*', '*/*/simulator_*/*/config_*/config.yaml',
+        ],
+        # 学習記録は session/ ができたときに一覧表に入る
+        _drlRoot(data_dir): [
+            'simulator_*', 'simulator_*/config.yaml', 'simulator_*/config_*', 'simulator_*/config_*/config.yaml',
+            'simulator_*/config_*/session',
+        ],
+    }
     entries = {
-        (str(path.relative_to(metrics_root)), path.stat().st_mtime_ns)
+        (root.name, str(path.relative_to(root)), path.stat().st_mtime_ns)
+        for root, patterns in roots.items() if root.is_dir()
         for pattern in patterns
-        for path in metrics_root.glob(pattern)
+        for path in root.glob(pattern)
     }
     return tuple(sorted(entries))
 

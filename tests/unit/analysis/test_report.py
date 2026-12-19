@@ -101,7 +101,43 @@ def test_metric_labels_can_be_overridden():
 def test_selectionWhere_adds_layouts_and_inflows():
     spec = build(defaults={'where': {'sim.seed': 1}, 'layouts': ['L'], 'inflows': ['I']}, figures=[{'plot': 'a_box'}]).items[0]
 
-    assert spec.selectionWhere() == {'sim.seed': 1, 'layout': {'in': ['L']}, 'inflow': {'in': ['I']}}
+    assert spec.selectionWhere() == {
+        'sim.seed': 1, 'source': 'metrics', 'layout': {'in': ['L']}, 'inflow': {'in': ['I']},
+    }
+
+
+def test_selectionWhere_adds_intersections():
+    spec = build(figures=[{'plot': 'c_time_series', 'scale': 'road', 'intersections': [5]}]).items[0]
+
+    assert spec.selectionWhere()['intersection'] == {'in': [5]}
+
+
+def test_selectionWhere_for_sessions_does_not_filter_layouts():
+    spec = build(defaults={'layouts': ['L'], 'inflows': ['I'], 'intersections': [1]}, figures=[{'plot': 'f_reward'}]).items[0]
+
+    # 学習記録の行にはレイアウト・流入がない（session.csv の行で絞る）
+    assert spec.requires == 'session'
+    assert spec.selectionWhere() == {'source': 'drl_session'}
+    assert (spec.layouts, spec.inflows) == (['L'], ['I'])
+
+
+def test_scale_defaults_to_the_first_scale_of_the_plot():
+    report = build(figures=[{'plot': 'a_box'}, {'plot': 'c_time_series'}, {'plot': 'e_phase_share'}])
+
+    assert [spec.scale for spec in report.items] == ['intersection', 'network', None]
+
+
+def test_scale_not_supported_by_the_plot_is_an_error():
+    with pytest.raises(ValueError, match='scale'):
+        build(figures=[{'plot': 'a_bar', 'scale': 'network'}])
+    with pytest.raises(ValueError, match='scale'):
+        build(defaults={'scale': 'road'}, figures=[{'plot': 'a_box'}])
+
+
+def test_scale_is_ignored_for_plots_without_scale():
+    spec = build(defaults={'scale': 'network'}, figures=[{'plot': 'f_reward'}]).items[0]
+
+    assert spec.scale is None
 
 
 def test_dataKey_is_shared_between_figures_with_same_data():
@@ -114,10 +150,21 @@ def test_dataKey_is_shared_between_figures_with_same_data():
     assert box.dataKey() != bar.dataKey()
 
 
+def test_dataKey_differs_by_what_is_read():
+    report = build(figures=[{'plot': 'a_box'}, {'plot': 'c_time_series'}, {'plot': 'e_phase_share'}])
+    box, series, share = report.items
+
+    assert box.dataKey() != series.dataKey()
+    assert series.dataKey() == share.dataKey()
+
+
 def test_figures_all_expands_to_every_registered_plot():
     report = build(figures='all', tables='all')
 
-    assert {'a_box', 'a_bar', 'a_num_best', 'stats'} <= {spec.id for spec in report.items}
+    assert {
+        'a_box', 'a_bar', 'a_num_best', 'c_time_series', 'c_trajectory', 'e_phase_share', 'e_phase_outflow',
+        'f_reward', 'g_calc_time', 'stats', 'ranking', 'reward_stats',
+    } <= {spec.id for spec in report.items}
     assert {spec.kind for spec in report.items} == {'plot', 'table'}
 
 

@@ -3,7 +3,7 @@
 `misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
 
 - 作成日: 2026-12-12
-- 状態: 段階 2 まで実装済み（2026-12-12）。未決事項は末尾の「決めること」
+- 状態: 段階 3 の途中（図・表のコードは作成済み。残りは「段階 3 の引き継ぎ」）。未決事項は末尾の「決めること」
 - 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
 - 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
 
@@ -374,7 +374,92 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 | 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
 | 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
 
+### 段階 3 の結果（2026-12-12）
+
+- C: 道路網・交差点・道路・車線の時系列を `c_time_series` にまとめ，2 指標の時間軌跡を `c_trajectory` に移した。
+- E: フェーズ割合と，任意の 2 手法のフェーズ別流出・報酬比較を追加した。
+- F: DRL の学習記録をカタログに加え，報酬推移と報酬統計表を追加した。
+- G: 保存済みの `calc_time.csv` を読む計算時間分布を追加した。
+- `all.yaml` の全図・表展開、実データの dry-run と C/E/F/G の描画を確認した。目視で軸・凡例を調整済み。旧スクリプトの図との直接比較は未実施。
+- 確認: `pytest tests/unit/analysis -q` → 144 passed。
+
+### 段階 3 の引き継ぎ（2026-12-19）
+
+ブランチ `analysis-stage3`（origin に push 済み）。2026-12-19 に `origin/develop`（26bc85f22）の上に載せ直し，`uv run pytest` は 508 passed。
+
+段階 3 の終わりの条件（今のスクリプトの図をすべて新しい仕組みで作れる）はまだ満たしていない。残りは次の順に進める。
+
+1. ~~**段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。**~~ → 済（2026-12-19）。偽のデータで 81 通りの設定の `prepare`・`panels`・`draw` の出力が変更前と同じことを確かめた。書き直しで見つけた，今の挙動の怪しいところはコードに `TODO` として残した（下の「段階 3 で見つけた怪しい挙動」）。
+2. ~~**C・E・F・G の図を作るレポートを書く。**~~ → 済（2026-12-19）。下の「C・E・F・G のレポート」。旧スクリプトとの対応は次のとおり。
+
+   | 旧スクリプト | 新しい図・表 |
+   | --- | --- |
+   | `performance_metric_time_series_plots/*` | `c_time_series`（`scale` で道路網・交差点・道路・車線を選ぶ） |
+   | `performance_trajectory_plots/multiple_intersection` | `c_trajectory` |
+   | `phase_distribution` | `e_phase_share` |
+   | `phase_outflow` | `e_phase_outflow` |
+   | `reward_transition`，`reward_transition2`（macro と proposed の比較） | `f_reward` |
+   | `calc_time_cdf_plots` | `g_calc_time` |
+   | `performance_metric_ranking` | `ranking`（表） |
+   | `reward_stats` | `reward_stats`（表） |
+
+   C・E・F・G のレポート（2026-12-19）:
+
+   | レポート | 図・表 | 旧スクリプト |
+   | --- | --- | --- |
+   | `single_7-4-1`（足した） | `c_time_series_road`，`e_phase_share`，`e_phase_outflow`，`ranking` | `road_level`，`phase_distribution`，`phase_outflow`，`performance_metric_ranking` |
+   | `mpc_scoot_old`（新規） | `c_time_series_network`，`c_time_series_lane`，`c_trajectory`，`g_calc_time` | `multiple_intersection`，`lane_level`，`performance_trajectory_plots`，`calc_time_cdf_plots` |
+   | `drl_training`（新規） | `f_reward_by_inflow`，`f_reward_comparison`，`reward_stats` | `reward_transition`，`reward_transition2`，`reward_stats` |
+
+   - 実データで 3 つとも `run` が通り，1 つのシナリオに複数の結果が当てはまる警告は出ない。`drl_training` はこの PC に `data/drl` がないので，[drl-training/](drl-training/)（develop にある `config_4`・`config_5` の `session.csv` と `config.yaml`）から偽の `data/drl/simulator_1/` を作って確かめた。
+   - 旧スクリプトのレイアウト名 `9-4-1-c-sh`・`9-4-1-c-uni` は今のデータにないので，右左折率テンプレートの説明から `9-4-1-c-3`（直進が多い）・`9-4-1-c-1`（全方向が同じ）に読み替えた。**要確認**。
+   - `mpc_scoot_old` の SCOOT は，前の実装のさらに古い版（`initial_parameters`・`change_steps` の形）を `scoot_old` としてレポートで定義した。`lane_level` の旧設定（`min_split: 5`）に当たる結果は 7-4-1 にないので，車線の図に SCOOT は出ない。
+   - MPC は同じフェーズ数・重みで `branch_gap` だけを変えた結果が複数あるので，`mpc_scoot_old` の `where_for.mpc` に旧スクリプトと同じ `cfg.branch_gap: -3` を足した。論文用のレポートでも要る可能性が高いので，`methods.yaml` の `mpc_*` に入れるかを決める。
+   - `ranking` の旧設定は移動ボーナス 0.3 の DRL（`drl_micro`・`drl_macro`）を指しているので，`single_7-4-1` に `drl_micro_m03`・`drl_macro_m03` を定義した（`drl_macro_m03` は 1 シナリオ分しかない）。旧スクリプトは保存された設定にある `num_phases` が分析用の設定になく，DRL を 1 件も読めていないはず。
+   - 学習のときの `config.yaml` には `num_phases` がない（`shape` で決まる）ので，`drl_training` では `drl_proposed` を状態だけで定義し直した。`drl_4phase` は `config_4` を 4 フェーズで動かしたもので，学習の記録は `drl_proposed` と同じ。
+   - `phase_distribution` の旧設定にある 17 フェーズの MPC は 7-4-1 系に結果がないので，`e_phase_share` に出ない。
+   - 図を見て気づいた，レポートでは直せない体裁の違い（3 の見比べで直す）: 凡例の題が列名のまま（`series`，`phase_type`，`inflow`，`method_label`），`f_reward` の `hue: inflow` で `labels.inflows` が効かない，`c_time_series` の `road`・`lane` で横軸が `time`・2 枚目以降の縦軸が `value`，`e_phase_outflow` の縦軸が `value` で `phase_type` の並び順が図ごとに違う。
+
+   **偽のデータでレポートを確かめる仕組み（2026-12-19）。** 実データ（特に `data/drl`）がない PC でも図を見られるように，[analysis/mock.py](../analysis/mock.py) を足した。
+   - 偽のデータの作り方: レポートの図・表ごとに，使う手法 × レイアウト × 流入の結果を作る。`config.yaml` は手法の `where`（共通の `where`・`where_for` を重ねたもの）から逆に作るので，レポートを書き換えても偽のデータは直さなくてよい。値は乱数で，手法ごとに差を付けてある。
+   - `uv run python -m analysis mock [レポート ...]`: レポートごとに偽のデータを `data/analysis/mock/data/<レポート>/` に作り，図・表を `data/analysis/mock/reports/<レポート>/` に出す。すべての図を並べた `data/analysis/mock/reports/index.md` を VS Code のプレビューで見る。すべてのレポートで 2 分ほど。
+   - [tests/integration/test_analysis_reports.py](../tests/integration/test_analysis_reports.py): すべてのレポートで，手法ごとに結果が選べること（条件が満たせる）と，1 つのシナリオに複数の結果が当てはまらないことを普段のテストで確かめる。図・表を最後まで作るのは `slow`（`uv run pytest -m slow tests/integration/test_analysis_reports.py`，30 秒ほど）。
+
+3. **旧スクリプトの図と見比べる。** 段階 2 と同じく，実データで旧スクリプトと新しいレポートの両方を作り，値・軸・凡例を比べて，違いを「段階 3 の結果」に書く。`--data-dir ../simulator_drl/data` で本体の `data/` を使う。
+4. 終わったら，この文書の「状態」と進め方の表の段階 3 を「済」にし，`develop` にマージする。
+
+段階 3 とは別の内容で，このブランチに別のコミットとして入っているもの（develop に入れる前に扱いを決める）:
+
+- `config: 図の体裁を論文向けの大きさにする`（`config/figure_config.yaml`）: 16×9 インチ・文字 32 から 7.2×4.8 インチ・文字 9 などに変えた。旧スクリプトの図にも掛かるので，3 の見比べの前に `git revert` するか，見比べは図の大きさの違いを無視して行う。段階 3 から外して別のブランチに移すのがよい。
+- `docs: Vissim から追加で取るデータの計画を追加`（`docs/vissim-additional-data-plan.md`）: 分析の段階 3 とは独立した計画。別のブランチに移してもよい。
+
+別の PC で続けるとき:
+
+```bash
+# メインの作業ディレクトリで
+git fetch origin
+git worktree add ../simulator_drl-worktrees/analysis-stage3 analysis-stage3
+cd ../simulator_drl-worktrees/analysis-stage3
+uv sync
+uv run pytest
+```
+
+- 3 の見比べには，git 管理外の `data/performance_metrics` と `data/drl` が要る。別の PC になければコピーする。一覧表のキャッシュ（`data/analysis/.cache/catalog.pkl`）は自動で作り直されるので，コピーしなくてよい。
+
 段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
+
+#### 段階 3 で見つけた怪しい挙動（2026-12-19）
+
+書き方をそろえたときに見つけたもの。挙動は変えずにコードに `TODO` を残した。直すときは，先にテストを書いてから別のコミットで直す。3 の見比べで旧スクリプトと違いが出たら，まずここを疑う。
+
+| 場所 | 内容 |
+| --- | --- |
+| `e_phase_share` と `e_phase_outflow` の `phaseType` | フェーズの種類の境目が違う。`e_phase_share` は 1〜2 が Type 1，`e_phase_outflow` は 1 だけが Type 1（2〜4 が Type 2）。`config/meta/` のフェーズの定義と旧スクリプトで確かめる |
+| `c_time_series` | 時系列に無い指標が `metrics` の途中にあると，列と指標の名前が 1 つずれて対応する（`zip` で先頭から組むため）。`lane` で `metrics: [speed_avg, queue_avg]` のときも，待ち行列長に `speed_avg` の名前が付く |
+| `c_trajectory` | option の `window`（移動平均）を使っていない。`scale: intersection` では交差点を分けずに手法ごとに 1 本の線で結ぶ |
+| `e_phase_share` | option の `max_phase` を使っていない |
+| `e_phase_outflow` | `rows` に同じ `value` が 2 つ以上あると，`group` の違う値が同じ棒グラフで平均される（`draw` は `value` の種類ごとに 1 つの図しか作らない） |
+| `ranking`（表） | `scale: intersection` でも出力に `intersection` の列がない |
 
 ### 段階 2 の結果（2026-12-12）
 

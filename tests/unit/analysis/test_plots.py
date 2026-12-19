@@ -105,11 +105,9 @@ def test_a_bar_uses_given_tick_labels(inputsFor):
     assert [t.get_text() for t in ax.get_xticklabels()] == ['left', 'right']
 
 
-def test_a_bar_rejects_network_scale(inputsFor):
-    spec = makeSpec(plot='a_bar', scale='network')
-
+def test_a_bar_rejects_network_scale():
     with pytest.raises(ValueError, match='intersection'):
-        getPlot('a_bar').prepare(inputsFor(spec), spec)
+        makeSpec(plot='a_bar', scale='network')
 
 
 @pytest.mark.parametrize('scale, scenarios', [('intersection', 8), ('network', 4)])

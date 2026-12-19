@@ -10,6 +10,7 @@ from analysis.registry import Panel, PlotBase, registerPlot
 @registerPlot('a_bar')
 class BarPlot(PlotBase):
     category = 'A'
+    scales = ('intersection',)
     options = {
         'xticklabels': 'id',     # id: 交差点番号 / name: intersections.csv の name / [ラベル]: 交差点番号の順に書く
         'xlabel': 'Intersection',
@@ -17,8 +18,6 @@ class BarPlot(PlotBase):
     }
 
     def prepare(self, inputs, spec):
-        if spec.scale != 'intersection':
-            raise ValueError("a_bar は交差点ごとの図なので scale: intersection だけに対応しています")
         long = longValues(inputs.values, spec.metrics, 'intersection')
         long['intersection'] = long['intersection'].astype(int)
         return long

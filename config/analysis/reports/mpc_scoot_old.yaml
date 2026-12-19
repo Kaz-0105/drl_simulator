@@ -1,0 +1,84 @@
+# MPC（4・8 フェーズ）と，前の SCOOT のさらに古い版（initial_parameters・change_steps の形の設定）を比べる。
+# misc/analysis の次のスクリプトを置き換える。
+#   c_time_series_network    performance_metric_time_series_plots/multiple_intersection
+#   c_time_series_lane       performance_metric_time_series_plots/single_intersection/lane_level
+#   c_trajectory             performance_trajectory_plots/multiple_intersection
+#   g_calc_time              calc_time_cdf_plots
+#
+# 旧スクリプトのレイアウト名は今のものに読み替えた（右左折率テンプレートの説明から）:
+#   9-4-1-c-sh（直進が多い） → 9-4-1-c-3，9-4-1-c-uni（全方向が同じ） → 9-4-1-c-1
+name: mpc_scoot_old
+
+method_definitions:
+  mpc_4: {label: 4-Phase MPC}
+  mpc_8: {label: 8-Phase MPC}
+  # 前の SCOOT の古い版。今は scoot/ にあり，docs/scoot-rerun-plan.md で scoot_legacy/ に移す。移した後もこの条件で読める
+  scoot_old:
+    label: SCOOT
+    color: '#d62728'
+    where:
+      control_method: {in: [scoot, scoot_legacy]}
+      cfg.initial_parameters.cycle: 40
+      cfg.initial_parameters.split: [10, 10, 10, 10]
+      cfg.change_steps.cycle: 1
+      cfg.change_steps.split: 1
+      cfg.max_cycle: 60
+      cfg.min_split: 4
+      cfg.spacing_threshold: 20
+
+labels:
+  metrics:
+    delay_avg: {label: Average Delay Time}
+    speed_avg: {label: Average Speed}
+
+defaults:
+  methods: [mpc_4, mpc_8, scoot_old]
+  where:
+    sim.seed: 1
+    sim.time_step: 2
+    sim.num_red_steps: 1
+  where_for:
+    mpc:
+      cfg.branch_gap: -3     # 同じフェーズ数・重みで branch_gap だけを変えた結果が複数ある。旧スクリプトは -3
+  delay_type: 1
+  formats: [png]
+
+figures:
+  # C. 道路網全体の平均待ち行列長（multiple_intersection）
+  - plot: c_time_series
+    name: c_time_series_network
+    scale: network
+    layouts: [9-4-1-c-3]
+    inflows: [unbalanced_5]
+    metrics: [queue_avg]
+    window: 3
+    where: {sim.seed: 1, sim.time_step: 2, sim.num_red_steps: 1, sim.simulation_time: 1000}
+  # C. 1 交差点の車線ごとの待ち行列長（lane_level）。
+  #    旧スクリプトの SCOOT は min_split: 5 の設定を指していたが，7-4-1 にその結果はない（あるのは min_split: 3）ので，
+  #    どちらにしても SCOOT は図に出ない
+  - plot: c_time_series
+    name: c_time_series_lane
+    scale: lane
+    layouts: [7-4-1]
+    inflows: [unbalanced]
+    intersections: [1]
+    metrics: [queue_avg]
+    road_labels: {1: North, 2: East, 3: South, 4: West}
+    where: {sim.seed: 1, sim.time_step: 2, sim.num_red_steps: 1, sim.simulation_time: 500}
+  # C. 平均遅れ時間 × 平均速度の軌跡（performance_trajectory_plots）
+  - plot: c_trajectory
+    scale: network
+    layouts: [9-4-1-c-1]
+    inflows: [balanced_700]
+    x: delay_avg
+    y: speed_avg
+    start_time: 200
+    down_sampling: 5
+    window: 3          # 旧スクリプトの moving_average_window（新しい図ではまだ使っていない）
+    where: {sim.seed: 1, sim.time_step: 2, sim.num_red_steps: 1, sim.simulation_time: 1000}
+  # G. MPC の制御 1 回あたりの計算時間の累積分布（流入ごと・フェーズ数ごと）
+  - plot: g_calc_time
+    methods: [mpc_4, mpc_8]
+    layouts: [7-4-1]
+    inflows: [balanced_500, balanced_600, balanced_700, balanced_800]
+    where: {sim.seed: 1, sim.time_step: 2, sim.num_red_steps: 1, sim.simulation_time: 500}

@@ -24,3 +24,16 @@ def _shared_catalog(shared_data_dir):
 @pytest.fixture
 def catalog(_shared_catalog):
     return _shared_catalog.copy()
+
+
+@pytest.fixture(scope='session')
+def _shared_full_catalog(tmp_path_factory):
+    from tests.helpers.analysis_data import buildFakeSessions
+    data_dir = buildFakeSessions(buildFakeData(tmp_path_factory.mktemp('analysis_full') / 'data'))
+    return scanCatalog(data_dir)
+
+
+@pytest.fixture
+def full_catalog(_shared_full_catalog):
+    """偽の data/ に DRL の学習記録（data/drl）も足した一覧表。"""
+    return _shared_full_catalog.copy()

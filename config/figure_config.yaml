@@ -1,42 +1,43 @@
-size: [16, 9]
-dpi: 
-  save: 100
-  display: 100
-font: 
+# Publication-oriented defaults (single-column figures, dimensions in inches).
+size: [7.2, 4.8]
+dpi:
+  save: 300
+  display: 120
+font:
   family: serif # sans, serif
   mathtext: regular
-  size: 32
+  size: 9
 axes:
   title:
-    size: 32
+    size: 10
     weight: bold # normal, bold
-    pad: 20
+    pad: 6
   label:
-    size: 32
+    size: 9
     weight: normal # normal, bold
-    pad: 15
-  linewidth: 3
+    pad: 5
+  linewidth: 0.8
   grid:
     flg: true
     style: --
-    alpha: 1.0
+    alpha: 0.35
   spines:
-    top: true
-    right: true
-legend: 
-  fontsize: 28
-ticks: 
+    top: false
+    right: false
+legend:
+  fontsize: 8
+ticks:
   label:
-    size: 28
+    size: 8
   direction: in # in, out, inout
   major:
-    width: 3
-    size: 8
-    pad: 10
+    width: 0.8
+    size: 3
+    pad: 3
   minor:
-    width: 1.5
-    size: 4
-    pad: 10
+    width: 0.6
+    size: 2
+    pad: 3
 lines:
-  width: 4
-  markersize: 6
+  width: 1.4
+  markersize: 4

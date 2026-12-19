@@ -96,6 +96,8 @@ def _isMissing(value) -> bool:
 
 
 def _equals(actual, expected) -> bool:
+    if pd.isna(actual):
+        return False
     if _isMissing(actual):
         return False
     # True == 1 にならないよう，bool は bool とだけ比べる
@@ -155,22 +157,28 @@ def selectMethods(catalog: pd.DataFrame, methods: list, where: dict = None, wher
     selected['method'] = pd.Categorical(selected['method'], categories=[m.name for m in methods], ordered=True)
 
     record = (
-        selected.groupby(RECORD_COLUMNS, observed=True).size().rename('num_intersections').reset_index()
+        # 学習記録の行は layout・inflow が欠損なので，欠損もまとめる（dropna=False）
+        selected.groupby(RECORD_COLUMNS, observed=True, dropna=False).size().rename('num_intersections').reset_index()
         if not selected.empty else pd.DataFrame(columns=RECORD_COLUMNS + ['num_intersections'])
     )
     _warnSeveralConfigs(record)
     return selected, record
 
 
+def _sameValue(column: pd.Series, value) -> pd.Series:
+    return column.isna() if _isMissing(value) else column == value
+
+
 def _warnSeveralConfigs(record: pd.DataFrame):
     if record.empty:
         return
-    counts = record.groupby(['method', 'layout', 'inflow'], observed=True).size()
+    counts = record.groupby(['method', 'layout', 'inflow'], observed=True, dropna=False).size()
     for (method, layout, inflow), count in counts[counts > 1].items():
-        configs = record[(record['method'] == method) & (record['layout'] == layout) & (record['inflow'] == inflow)]
+        configs = record[(record['method'] == method) & _sameValue(record['layout'], layout) & _sameValue(record['inflow'], inflow)]
         pairs = ', '.join(f"simulator_{s}/config_{c}" for s, c in zip(configs['simulator_id'], configs['config_id']))
+        scenario = f"{layout}/{inflow} の結果" if not _isMissing(layout) else '学習記録'
         warnings.warn(
-            f"手法 {method} に，{layout}/{inflow} の結果が {count} 件当てはまります（{pairs}）。"
+            f"手法 {method} に，{scenario}が {count} 件当てはまります（{pairs}）。"
             "条件を足して 1 件に絞ってください",
             UserWarning,
             stacklevel=3,

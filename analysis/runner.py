@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from analysis import ROOT_DIR
-from analysis.loaders import loadScenarioValues
+from analysis.loaders import loadScenarioValues, loadSeries
 from analysis.methods import selectMethods
 from analysis.registry import getPlot, getTable
 from analysis.style import applyStyle, loadStyle
@@ -25,9 +25,15 @@ from analysis.style import applyStyle, loadStyle
 
 @dataclass
 class Inputs:
-    """図・表 1 つ分の読み込んだデータ。"""
-    values: pd.DataFrame                 # 1 行 1 交差点の要約値（loaders.loadScenarioValues）
-    record: pd.DataFrame                 # 使った結果（手法・シナリオごとの simulator_id, config_id, 交差点の数）
+    """図・表 1 つ分の読み込んだデータ。図の種類の requires によって values か series のどちらかが入る。"""
+    values: pd.DataFrame = None          # requires: summary のとき。1 行 1 交差点の要約値（loaders.loadScenarioValues）
+    record: pd.DataFrame = None          # 使った結果（手法・シナリオごとの simulator_id, config_id, 交差点の数）
+    series: pd.DataFrame = None          # それ以外のとき。時系列などを縦に積んだもの（loaders.loadSeries）
+
+    @property
+    def empty(self) -> bool:
+        data = self.values if self.values is not None else self.series
+        return data is None or data.empty
 
 
 @dataclass
@@ -53,11 +59,22 @@ def loadInputs(catalog: pd.DataFrame, specs: list, jobs: int = 8, log=print) -> 
 
     inputs = {}
     for group in groups.values():
-        selection = selections[group[0].id]
+        first = group[0]
+        selection = selections[first.id]
+        names = ', '.join(spec.id for spec in group)
+        if first.requires != 'summary':
+            log(f"読み込み: {len(selection.selected)} 件の {first.requires}（{names}）")
+            series = loadSeries(selection.selected, first.requires, layouts=first.layouts, inflows=first.inflows, jobs=jobs)
+            values = None
+            if getattr(getPlot(first.type) if first.kind == 'plot' else getTable(first.type), 'also_requires', None) == 'summary':
+                metric_names = list(dict.fromkeys(name for spec in group for name in spec.metrics))
+                values = loadScenarioValues(selection.selected, metric_names, first.params, jobs=jobs)
+            for spec in group:
+                inputs[spec.id] = Inputs(values=values, record=selection.record, series=series)
+            continue
         metric_names = list(dict.fromkeys(name for spec in group for name in spec.metrics))
-        log(f"読み込み: {len(selection.selected)} 交差点分 × {len(metric_names)} 指標"
-            f"（{', '.join(spec.id for spec in group)}）")
-        values = loadScenarioValues(selection.selected, metric_names, group[0].params, jobs=jobs)
+        log(f"読み込み: {len(selection.selected)} 交差点分 × {len(metric_names)} 指標（{names}）")
+        values = loadScenarioValues(selection.selected, metric_names, first.params, jobs=jobs)
         for spec in group:
             columns = [c for c in values.columns if c not in metric_names or c in spec.metrics]
             inputs[spec.id] = Inputs(values=values[columns], record=selection.record)
@@ -172,14 +189,14 @@ def runReport(report, catalog: pd.DataFrame, only: list = None, dry_run: bool = 
     style = loadStyle(report.style)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    targets = [spec for spec in items if not inputs[spec.id].values.empty]
+    targets = [spec for spec in items if not inputs[spec.id].empty]
     shown = set()
     for spec in items:
         for message in selections[spec.id].warnings:
             if message not in shown:   # データを共有する図・表は同じ警告が出るので 1 回だけ表示する
                 shown.add(message)
                 log(f"警告（{spec.id} ほか）: {message}")
-        if inputs[spec.id].values.empty:
+        if inputs[spec.id].empty:
             log(f"警告（{spec.id}）: 当てはまる結果がないので作りません")
 
     results = renderItems(targets, inputs, output_dir, style, jobs=jobs, log=log)
@@ -197,7 +214,7 @@ def _logSelection(spec, selection: Selection, output_dir: Path, log, shown: set)
     for method in spec.methods:
         rows = record[record['method'] == method.name] if not record.empty else record
         configs = sorted({(int(s), int(c)) for s, c in zip(rows['simulator_id'], rows['config_id'])}) if len(rows) else []
-        log(f"  {method.name:<16} シナリオ {len(rows):>4}，交差点 {int(rows['num_intersections'].sum()) if len(rows) else 0:>5}，"
+        log(f"  {method.name:<16} シナリオ {len(rows):>4}，{_countLabel(spec)} {int(rows['num_intersections'].sum()) if len(rows) else 0:>5}，"
             f"(simulator, config): {_summarizeConfigs(configs)}")
     fresh = [message for message in selection.warnings if message not in shown]
     for message in fresh:
@@ -205,6 +222,10 @@ def _logSelection(spec, selection: Selection, output_dir: Path, log, shown: set)
     if len(fresh) < len(selection.warnings):
         log(f"  （上と同じ警告 {len(selection.warnings) - len(fresh)} 件は省略）")
     shown.update(selection.warnings)
+
+
+def _countLabel(spec) -> str:
+    return '交差点' if spec.source == 'metrics' else '学習記録'
 
 
 def _summarizeConfigs(configs: list, limit: int = 6) -> str:
