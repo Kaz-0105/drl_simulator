@@ -5,7 +5,7 @@
 - 作成日: 2026-12-12
 - 対象: `develop`（cee165cea）時点のコード
 - 関連: [refactoring-plan.md](refactoring-plan.md)（特に「C. ヘキサゴナルアーキテクチャの適用」と「進め方」）
-- 進捗: Phase 0〜3（土台づくり，単体テスト，特性テスト，報酬計算の切り出し）は実施済みのため，この文書から削除した。道路網を偽の `Net` で組み立てるテストは `NetworkBuilder` を作ったときに用意した。次は Phase 4 の残り（`FakeAdapter`）
+- 進捗: Phase 0〜3（土台づくり，単体テスト，特性テスト，報酬計算の切り出し）は実施済みのため，この文書から削除した。道路網を偽の `Net` で組み立てるテストは `NetworkBuilder` を作ったときに用意した。`FakeAdapter`（[objects/simulator_port.py](../objects/simulator_port.py)）は作成済みで，偽の `Net` を使うテストもこれを通すようになった。次は Phase 4 の残り（記録した車両データの再生）
 
 ## 目的
 
@@ -63,7 +63,8 @@ tests/
 [refactoring-plan.md](refactoring-plan.md) の C（`SimulatorPort` / `VissimComAdapter` / `FakeAdapter`）と一緒に進める。
 
 - 偽の `Net`（[tests/fakes/vissim_net.py](../tests/fakes/vissim_net.py)）で `Network.buildTopology` を Vissim なしで動かすテストは作成済み（[test_network_topology.py](../tests/unit/network/test_network_topology.py)）。
-- 残り: `SimulatorPort` を導入したら，偽の `Net` を `FakeAdapter` に置き換える。Vissim から取った 1 エピソード分の車両データを保存し，`FakeAdapter` で再生すれば，制御器の 1 ステップを Vissim なしで動かせる。
+- 済: `SimulatorPort` と `FakeAdapter` を導入し，偽の `Net` を使うテストは `FakeAdapter` を通すようにした（[refactoring-plan.md](refactoring-plan.md) の C）。
+- 残り: Vissim から取った 1 エピソード分の車両データを保存し，`FakeAdapter` で再生すれば，制御器の 1 ステップを Vissim なしで動かせる。
 
 完了条件: 制御器の 1 ステップを `FakeAdapter` で Vissim なしで動かすテストがある。
 

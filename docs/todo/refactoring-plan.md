@@ -131,7 +131,7 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
   - `SGs` からは `SigHeads` を一括取得できないので，`SignalHeads` の `SG\SC\No` と `SG\No` から信号群ごとの信号灯器を集める（`SG.SigHeads.GetAll()` と同じ順になることを 7-4-1・1-4-1 で確かめた）。
   - `tests/fixtures/vissim_net/` の記録を新しい形式で取り直した。道路網のスナップショットは変わっていない。
   - `SimulatorPort` から使われなくなった `get_attribute` / `get_count` を消した。
-- 不具合の修正（2026-12-19）: 4736dcf03 で `VissimComAdapter` を LoadNet の前に作るようになり，LoadNet 前に取った `Simulation` を使い続けていた。そのため develop（26bc85f22）では，起動直後にシミュレーション時刻の読み込みで `[VIS-007] ... SIMSEC` が出て，どの制御手法も動かなかった。`Simulation` を使うたびに取り直すように直した（b76a60aee。develop にはまだ入れていない）。
+- 不具合の修正（2026-12-19）: 4736dcf03 で `VissimComAdapter` を LoadNet の前に作るようになり，LoadNet 前に取った `Simulation` を使い続けていた。そのため develop（26bc85f22）では，起動直後にシミュレーション時刻の読み込みで `[VIS-007] ... SIMSEC` が出て，どの制御手法も動かなかった。`Simulation` を使うたびに取り直すように直した（b76a60aee。develop に入っている）。
 - 基準結果を取るスクリプトが，4d2f6631a の config.yaml の新しいキー名に合っておらず，指定した手法でなく元の設定（drl）のまま回っていたので直した。
 
 #### 照合（2026-12-19）
