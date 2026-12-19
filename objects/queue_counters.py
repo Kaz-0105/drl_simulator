@@ -59,7 +59,9 @@ class QueueCounter(Object):
         # set id
         self.id = attributes['No']
 
-        # initialize queue_length_list
+        self.resetEpisode()
+
+    def resetEpisode(self):
         self.record_list = []
         self.record_df = None
         return 

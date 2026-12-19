@@ -45,7 +45,10 @@ class Intersection(Object):
         # set signal_controller (NetworkBuilder._connectSignalControllers())
         self.signal_controller = None
 
-        # set controller
+        self.resetEpisode()
+
+    def resetEpisode(self):
+        # master_agent が残っていると MasterAgents がこの交差点を割り当て済みと判定する。
         if self.network.get('control_method') == 'drl':
             if self.network.get('drl_framework') == 'apex':
                 self.master_agent = None

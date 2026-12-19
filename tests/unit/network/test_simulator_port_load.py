@@ -3,6 +3,8 @@
 本物の Vissim では，LoadNet の前に取った Simulation は読み込み後に使えない
 （AttValue('SimSec') が "Could not find attribute with ID SIMSEC" になる）。
 """
+from unittest.mock import Mock
+
 from objects.simulator_port import VissimComAdapter
 
 
@@ -53,3 +55,18 @@ def test_run_settings_go_to_simulation_after_load():
     adapter.configure('RandSeed', 1)
 
     assert vissim.Simulation.attributes == {'RandSeed': 1}
+
+
+def test_stop_removes_only_the_completed_episode():
+    com = Mock()
+    runs = com.Net.SimulationRuns
+    runs.GetMultipleAttributes.side_effect = [((7,),), ((7,), (8,)), ((7,),), ((7,),)]
+    adapter = VissimComAdapter(com)
+    adapter.configure_run(1, 100)
+    adapter.stop()
+    adapter.configure_run(2, 100)
+    adapter.stop()
+
+    assert com.Simulation.Stop.call_count == 2
+    runs.ItemByKey.assert_called_once_with(8)
+    runs.RemoveSimulationRun.assert_called_once_with(runs.ItemByKey.return_value)

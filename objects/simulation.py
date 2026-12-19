@@ -59,6 +59,8 @@ class Simulation(Common):
 
         # set current_time
         self.current_time = self.vissim.simulator_port.get_simulation_time()
+        if simulation_id > 1 and self.current_time != 0:
+            raise RuntimeError(f'Vissim clock did not reset after Stop (SimSec={self.current_time})')
 
         # set seed
         simulator_info = self.config.get('simulator_info')

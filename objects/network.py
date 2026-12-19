@@ -65,10 +65,16 @@ class Network(Common):
         coded_call(ErrorCode.NETWORK_BUILD, 'Road and signal network construction failed', NetworkBuilder(self).build)
         return
 
-    def _initVissimObjects(self):
-        # make and set vissim objects
-        self.buildTopology()
+    def _resetEpisode(self):
+        # 道路や交差点から同じ要素を複数回たどらないよう，台帳から初期化する。
+        for ledger in (
+            self.intersections, self.roads, self.links, self.signal_controllers, self.queue_counters,
+            self.delay_measurements, self.data_collection_measurements,
+        ):
+            for element in ledger.getAll():
+                element.resetEpisode()
 
+    def _initControllers(self):
         if self.control_method == 'drl':
             # set master_agents and local_agents objects
             if self.drl_framework == 'apex':
@@ -127,11 +133,16 @@ class Network(Common):
         
         return
     
-    def activate(self):
-        self.com = self.vissim.simulator_port.get_network()
-
+    def activate(self, *, reuse_topology=False):
         self._initProps()
-        self._initVissimObjects()
+        if reuse_topology:
+            self._resetEpisode()
+        else:
+            self.com = self.vissim.simulator_port.get_network()
+            self.buildTopology()
+
+        # 学習状態は従来どおり SharedResources 経由で引き継ぐ。
+        self._initControllers()
         
         coded_call(ErrorCode.NETWORK_PARAMETERS, 'Failed to apply network inputs and turn ratios to Vissim', self._setParametersToVissim)
         return

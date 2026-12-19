@@ -171,6 +171,9 @@ class DataCollectionMeasurement(Object):
         self.duration_step = int(DataCollectionMeasurement.DURATION / self.time_step)
         self.type = None 
 
+        self.resetEpisode()
+
+    def resetEpisode(self):
         self.current_num_vehs = 0
         self.num_vehs_record_list = []   # [[time, num_vehs], ...]
         self.num_vehs_record_df = None   # cache of num_vehs_record

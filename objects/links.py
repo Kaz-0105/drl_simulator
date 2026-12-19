@@ -168,6 +168,13 @@ class Link(Object):
         'NextLink': 'next_link_id',
     }
 
+    def resetEpisode(self):
+        if self.has('vehicles_df'):
+            del self.vehicles_df
+        for lane in self.lanes.getAll():
+            if lane.has('vehicles_df'):
+                del lane.vehicles_df
+
     def _getVehicleDataFromVissim(self):
         # get all attributes of all vehicles on this link in one COM call
         attribute_names = tuple(Link.VEHICLE_ATTRIBUTE_MAP.keys())

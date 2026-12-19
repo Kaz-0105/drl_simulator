@@ -90,7 +90,9 @@ class SignalController(Object):
         self.phase_map = None
         self.num_phases = None
 
-        # set controller
+        self._resetController()
+
+    def _resetController(self):
         if self.network.get('control_method') == 'drl':
             if self.network.get('drl_framework') == 'apex':
                 self.local_agent = None
@@ -171,6 +173,14 @@ class SignalController(Object):
             raise NotImplementedError(f"Not supported type: {type}")
         return
     
+    def resetEpisode(self):
+        self.record_list.clear()
+        self.record_df = None
+        self._resetController()
+        self.future_phase_ids.clear()
+        for group in self.signal_groups.getAll():
+            group.resetEpisode()
+
     @property
     def next_phase_id(self):
         return self.future_phase_ids[0] if self.future_phase_ids else None
@@ -311,6 +321,12 @@ class SignalGroup(Object):
         self.signal_heads = SignalHeads(self)
         self.road = None
         return
+
+    def resetEpisode(self):
+        self.record_list.clear()
+        self.record_df = None
+        self.future_signal_colors.clear()
+        self.last_requested_signal_color = None
 
     def setSignalColors(self, sig_color_list):
         # get previous signal color

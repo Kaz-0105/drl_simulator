@@ -57,3 +57,58 @@ def test_topology_reads_attributes_per_collection():
 def test_parse_numbers(value, expected):
     # 複数の要素を指す属性（DelayMeasurement の VehTravTmMeas など）は '3,12' のようなカンマ区切りで返る
     assert parseNumbers(value) == expected
+
+
+@pytest.mark.parametrize('layout_name', LAYOUT_NAMES)
+def test_next_episode_reuses_topology_and_clears_state(layout_name, monkeypatch):
+    network = make_network(layout_name, control_method='drl')
+    network.buildTopology()
+    port = network.vissim.simulator_port
+    port.calls.clear()
+    road = network.roads.getAll()[0]
+    link = road.main_link
+    lane = link.lanes.getAll()[0]
+    road.vehicles_df = link.vehicles_df = lane.vehicles_df = object()
+    road.route_num_vehs_map = {1: 3}
+    road.speed_record_list.append(1)
+    road.num_vehs_record_list.append(1)
+    road.speed_record_df = road.num_vehs_record_df = object()
+    controller = network.signal_controllers.getAll()[0]
+    group = controller.signal_groups.getAll()[0]
+    intersection = controller.intersection
+    intersection.master_agent = object()
+    intersection.local_agent = controller.local_agent = object()
+    controller.future_phase_ids.append(1)
+    group.future_signal_colors.append(3)
+    group.last_requested_signal_color = 3
+    counter = network.queue_counters.getAll()[0]
+    delay = network.delay_measurements.getAll()[0]
+    for element in (controller, group, counter, delay):
+        element.record_list.append(1)
+        element.record_df = object()
+    measurement = network.data_collection_measurements.getAll()[0]
+    measurement.update(9)
+    measurement.num_vehs_record_df = object()
+    monkeypatch.setattr(network, '_initProps', lambda: None)
+    monkeypatch.setattr(network, '_initControllers', lambda: None)
+    monkeypatch.setattr(network, '_setParametersToVissim', lambda: None)
+
+    network.activate(reuse_topology=True)
+
+    assert not port.calls
+    assert network.roads.getAll()[0] is road
+    assert road.main_link is link and link.lanes.getAll()[0] is lane
+    assert all(not element.has('vehicles_df') for element in (road, link, lane))
+    assert not road.has('route_num_vehs_map')
+    assert not road.speed_record_list and not road.num_vehs_record_list
+    assert road.speed_record_df is road.num_vehs_record_df is None
+    assert not controller.future_phase_ids and not group.future_signal_colors
+    assert group.last_requested_signal_color is None
+    assert intersection.master_agent is None
+    assert intersection.local_agent is controller.local_agent is None
+    for element in (controller, group, counter, delay):
+        assert element.record_list == []
+        assert element.record_df is None
+    assert measurement.current_num_vehs == 0
+    assert measurement.num_vehs_record_list == []
+    assert measurement.num_vehs_record_df is None
