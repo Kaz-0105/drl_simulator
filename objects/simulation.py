@@ -1,5 +1,6 @@
 from libs.common import Common
 from libs.errors import ErrorCode, coded_call
+from objects.control_methods import getControlMethod
 
 import random
 
@@ -30,16 +31,13 @@ class Simulation(Common):
             else:
                 raise NotImplementedError(f"Not supported DRL framework: {self.network.get('drl_framework')}")
 
-        elif self.control_method in ['mpc', 'scoot', 'scoot_legacy', 'max_pressure']:
-            return self.current_time >= self.simulation_time
-
         else:
-            raise NotImplementedError(f"Not supported control method: {self.control_method}")
+            return self.current_time >= self.simulation_time
     
     def _initProps(self):
         # set simulator information
         simulator_info = self.config.get('simulator_info')
-        self.control_method = simulator_info['control_method']
+        self.control_method = getControlMethod(simulator_info['control_method']).name
         self.layout_name = simulator_info['layout_name']
         self.inflow_name = simulator_info['inflow_name']
 
@@ -72,11 +70,8 @@ class Simulation(Common):
             else:
                 raise NotImplementedError(f"Not supported DRL simulation type: {self.drl_simulation_type}")
 
-        elif self.control_method in ['mpc', 'scoot', 'scoot_legacy', 'max_pressure']:
-            self.seed = simulator_info['seed']
-
         else:
-            raise NotImplementedError(f"Not supported control method: {self.control_method}")
+            self.seed = simulator_info['seed']
         
         return
         

@@ -2,6 +2,7 @@ from libs.container import Container
 from libs.object import Object
 from objects.links import Links
 from objects.roads import Roads
+from objects.control_methods import resetControllerAttrs
 
 class Intersections(Container):
     """交差点の集まり。Network の台帳（network.intersections）と，MasterAgent が受け持つ交差点に使う。
@@ -48,28 +49,8 @@ class Intersection(Object):
         self.resetEpisode()
 
     def resetEpisode(self):
-        # master_agent が残っていると MasterAgents がこの交差点を割り当て済みと判定する。
-        if self.network.get('control_method') == 'drl':
-            if self.network.get('drl_framework') == 'apex':
-                self.master_agent = None
-                self.local_agent = None
-            else:
-                raise NotImplementedError(f"Not supported drl_framework: {self.network.get('drl_framework')}")
-        
-        elif self.network.get('control_method') == 'scoot':
-            self.scoot_controller = None
-
-        elif self.network.get('control_method') == 'scoot_legacy':
-            self.scoot_legacy_controller = None
-
-        elif self.network.get('control_method') == 'max_pressure':
-            self.max_pressure_controller = None
-
-        elif self.network.get('control_method') == 'mpc':
-            self.mpc_controller = None
-        
-        else:
-            raise NotImplementedError(f"Not supported control_method: {self.network.get('control_method')}")
+        # 制御器への参照を外す（master_agent が残っていると MasterAgents がこの交差点を割り当て済みと判定する）
+        resetControllerAttrs(self, self.network, 'intersection')
         return
 
     @property

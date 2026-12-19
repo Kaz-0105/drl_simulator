@@ -1,5 +1,6 @@
 from libs.common import Common
 from objects.network_builder import NetworkBuilder
+from objects.control_methods import getControlMethod
 from objects.master_agents import MasterAgents
 from objects.local_agents import LocalAgents
 from objects.mpc_controllers import MpcControllers
@@ -483,7 +484,7 @@ class Network(Common):
         return
 
     def _makeCalcTimeRecordsMap(self):
-        if not self.save_flg_map['calc_time'] or self.control_method in ['scoot', 'scoot_legacy', 'max_pressure']:
+        if not self.save_flg_map['calc_time'] or not getControlMethod(self.control_method).records_calc_time:
             return
 
         self.calc_time_records_map = {}
@@ -595,7 +596,7 @@ class Network(Common):
                 index=False
             )
 
-            if self.save_flg_map['calc_time'] and self.control_method not in ['scoot', 'scoot_legacy', 'max_pressure']:
+            if self.save_flg_map['calc_time'] and getControlMethod(self.control_method).records_calc_time:
                 tmp_record_df = self.calc_time_records_map[intersection.get('id')]
                 tmp_record_df.to_csv(
                     path_or_buf=save_dir_path / 'calc_time.csv', 
