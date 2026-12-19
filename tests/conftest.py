@@ -17,6 +17,16 @@ def pytest_addoption(parser):
         default=False,
         help='特性テストの期待値（tests/fixtures/snapshots/）を今の出力で作り直す',
     )
+    parser.addoption(
+        '--smoke-save',
+        default=None,
+        help='Vissim スモークテストの結果をこのディレクトリに保存する（変更前の before 用）',
+    )
+    parser.addoption(
+        '--smoke-baseline',
+        default=None,
+        help='Vissim スモークテストの結果を，このディレクトリに保存した before と比べる',
+    )
 
 
 @pytest.fixture(autouse=True)
