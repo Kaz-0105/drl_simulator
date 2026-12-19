@@ -27,6 +27,7 @@ TABLES = {}
 REQUIRES = {
     'summary': 'metrics',        # 1 行 1 交差点の要約値（Inputs.values）
     'time_series': 'metrics',    # 交差点ごとの時系列（Inputs.series）
+    'phase_series': 'metrics',   # 交差点の時刻・フェーズだけ（道路の CSV は不要）
     'road_series': 'metrics',    # 道路ごとの時系列（Inputs.series）
     'calc_time': 'metrics',      # 制御 1 回ごとの計算時間（Inputs.series）
     'session': 'drl_session',    # DRL の学習の記録（Inputs.series）

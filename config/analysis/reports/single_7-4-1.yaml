@@ -84,6 +84,18 @@ figures:
     xlabel: Turning Rate Patterns (Left-Straight-Right)
   - plot: a_num_best
     metrics: [queue_avg, delay_avg, speed_avg]
+  - plot: a_improvement
+    baseline: scoot_legacy
+    metrics: [queue_avg, delay_avg, speed_avg]
+  - plot: a_scatter
+    baseline: scoot_legacy
+    metrics: [queue_avg, delay_avg, speed_avg]
+  - plot: b_sweep
+    x: inflow
+    metrics: [queue_avg, delay_avg, speed_avg]
+    layout_groups:
+      50 m: [7-4-1]
+      30 m: [7-4-1-sb]
   # D. 交差点 × 手法の，SCOOT に対する変化率（レイアウト × 流入 × 指標ごとに 1 枚）
   - plot: d_heatmap
     metrics: [queue_avg, delay_avg, speed_avg]
@@ -101,6 +113,12 @@ figures:
     methods: [drl_4phase, drl_proposed]
     metrics: [queue_max]
     road_labels: {1: North, 2: East, 3: South, 4: West}
+  # E. 道路別の時系列と同じ交差点の帯グラフ。分布は全交差点を対象にする
+  - plot: e_phase_timeline
+    layouts: [7-4-1]
+    inflows: [unbalanced]
+    intersections: [5]
+  - plot: e_phase_distribution
   # E. フェーズの種類ごとの選択割合（phase_distribution）。7-4-1 系に 17 フェーズの MPC の結果はないので図には出ない
   - plot: e_phase_share
     methods: [scoot_legacy, mpc_17, drl_macro, drl_4phase, drl_proposed]

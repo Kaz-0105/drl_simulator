@@ -59,11 +59,29 @@ figures:
       colors: ['#4878D0', '#D65F5F']
   - plot: a_num_best
     metrics: [queue_avg, delay_avg, speed_avg]
+  - plot: a_improvement
+    baseline: scoot_legacy
+    metrics: [queue_avg, delay_avg, speed_avg]
+  - plot: a_scatter
+    baseline: scoot_legacy
+    metrics: [queue_avg, delay_avg, speed_avg]
+  - plot: b_sweep
+    x: inflow
+    metrics: [queue_avg, delay_avg, speed_avg]
+    layout_groups:
+      50 m: ['9-4-1-c-?']
+      30 m: ['*-sb']
   # D. シナリオ（レイアウト × 流入）× 手法の，SCOOT に対する変化率（指標ごとに 1 枚）
   - plot: d_heatmap
     metrics: [queue_avg, delay_avg, speed_avg]
     value: change
     baseline: scoot_legacy
+  # E. 代表例は中央の交差点。分布は全交差点を対象にする
+  - plot: e_phase_timeline
+    layouts: [9-4-1-c-1]
+    inflows: [balanced_800]
+    intersections: [5]
+  - plot: e_phase_distribution
 
 tables:
   - table: stats
