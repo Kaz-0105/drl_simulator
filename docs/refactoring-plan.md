@@ -119,12 +119,12 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 
 #### 未完了（2026-12-19 時点）
 
-- **基準結果との照合**: 修正したスクリプトで mpc / scoot / drl を回し，`../_baseline/base-c9a52401f` と `compare.py` で比べる。
-  - 0d5e3d692（A-3 の後）までは mpc / scoot / drl とも基準と一致している。
-  - それより後の bbf525217（NetworkBuilder），d4b9a04ef（layout の構成変更），4736dcf03（SimulatorPort），今回の A-2 で出力が変わっていないかは未確認。
+- **基準結果との照合**: 修正したスクリプトで scoot / drl を回し，`../_baseline/base-c9a52401f` と `compare.py` で比べる。
+  - mpc は，このブランチ（b76a60aee まで）で回した結果が基準と一致した（35/35 ファイル，`../_baseline/stage4-a2/mpc`）。
+  - scoot / drl は，0d5e3d692（A-3 の後）までは基準と一致している。それより後の bbf525217（NetworkBuilder），d4b9a04ef（layout の構成変更），4736dcf03（SimulatorPort），今回の A-2 で出力が変わっていないかは未確認。
 - **MPC の最適化がおかしいという報告の調査**: 原因は未特定。
-  - わかっていること: 0d5e3d692 までは MPC の出力が基準と一致する（7-4-1・balanced_800・seed 1・200 秒。最適化 348 回すべて成功）。config.yaml の構造変更（4d2f6631a）の前後で mpc の設定値は同じ。今の develop は上の不具合で MPC まで進まない。
-  - 次にやること: 今のコードで mpc を回して基準と比べる。違えば，上の候補のコミットを二分探索する。症状（最適化の失敗・目的関数の値・遅れなど）と，回した条件（レイアウト・流入・コミット）をユーザーに確かめる。
+  - わかっていること: 7-4-1・balanced_800・seed 1・200 秒では，このブランチの MPC の出力は基準（c9a52401f）と一致する（最適化 348 回すべて成功）。config.yaml の構造変更（4d2f6631a）の前後で mpc の設定値は同じ。今の develop は上の不具合で MPC まで進まない。
+  - 次にやること: 症状（最適化の失敗・目的関数の値・遅れなど）と，回した条件（レイアウト・流入・時間・コミット）をユーザーに確かめ，その条件で再現させる。上の条件では差が出ないので，別のレイアウト（-nb など）や長い時間で起きている可能性がある。
 - **develop へのマージ**: 照合が済んだら `refactoring-stage4` を develop にマージし，worktree とブランチを消す。
 - **計画書の更新**: 照合が済んだら，C と A-2 を実施済みにして「進め方」を A-1 に進める。
 
