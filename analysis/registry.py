@@ -6,7 +6,8 @@
 図の種類（クラス）に書くもの:
     category   分類（A〜G。docs/analysis-plan.md の「図の分類」）
     requires   読み込むデータ（REQUIRES のどれか）
-    scales     使える scale（最初のものが既定）。None なら scale を使わない図
+    also_requires  requires が時系列などのとき，要約値（Inputs.values）も読むなら 'summary'
+    scales    使える scale（最初のものが既定）。None なら scale を使わない図
     options    この図だけで使う設定と既定値（レポートで上書きする。知らない名前はエラー）
     prepare(inputs, spec) -> DataFrame
         読み込んだデータから描画に使う整然データを作る。純粋な関数にしてテストする
@@ -44,6 +45,7 @@ class Panel:
 class PlotBase:
     category = None
     requires = 'summary'
+    also_requires = None
     scales = SUMMARY_SCALES
     options = {}
 
@@ -62,6 +64,7 @@ class PlotBase:
 
 class TableBase:
     requires = 'summary'
+    also_requires = None
     scales = SUMMARY_SCALES
     options = {}
 
