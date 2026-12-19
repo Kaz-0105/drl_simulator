@@ -1,6 +1,7 @@
 from libs.container import Container
 from libs.object import Object
 from objects.signal_heads import SignalHeads
+from objects.control_methods import getFutureSteps, resetControllerAttrs
 from collections import deque
 import pandas as pd
 import copy
@@ -56,23 +57,7 @@ class SignalController(Object):
         self.num_red_steps = simulation_info['num_red_steps']
 
         # initialize future_phase_ids
-        if simulation_info['control_method'] in ['drl', 'bc']:
-            drl_info = self.config.get('drl_info')
-            self.future_phase_ids = deque(maxlen=drl_info['duration_steps'] + 1)
-        elif simulation_info['control_method'] == 'mpc':
-            mpc_info = self.config.get('mpc_info')
-            self.future_phase_ids = deque(maxlen=mpc_info['remained_steps'] + mpc_info['utilize_steps'])
-        elif simulation_info['control_method'] == 'scoot':
-            # ScootController gives the phase one step at a time
-            self.future_phase_ids = deque(maxlen=2)
-        elif simulation_info['control_method'] == 'scoot_legacy':
-            scoot_legacy_info = self.config.get('scoot_legacy_info')
-            self.future_phase_ids = deque(maxlen=scoot_legacy_info['limits']['cycle']['max'] - 3 * scoot_legacy_info['limits']['split']['min'])
-        elif simulation_info['control_method'] == 'max_pressure':
-            max_pressure_info = self.config.get('max_pressure_info')
-            self.future_phase_ids = deque(maxlen=max_pressure_info['decision_steps'] + 1)
-        else:
-            raise NotImplementedError(f"Not supported control method: {simulation_info['control_method']}")
+        self.future_phase_ids = deque(maxlen=getFutureSteps(self.config))
 
         # initialize phase_record_df
         self.record_list = []
@@ -93,27 +78,7 @@ class SignalController(Object):
         self._resetController()
 
     def _resetController(self):
-        if self.network.get('control_method') == 'drl':
-            if self.network.get('drl_framework') == 'apex':
-                self.local_agent = None
-            else:
-                raise NotImplementedError(f"Not supported drl_framework: {self.network.get('drl_framework')}")
-        
-        elif self.network.get('control_method') == 'scoot':
-            self.scoot_controller = None
-
-        elif self.network.get('control_method') == 'scoot_legacy':
-            self.scoot_legacy_controller = None
-
-        elif self.network.get('control_method') == 'max_pressure':
-            self.max_pressure_controller = None
-
-        elif self.network.get('control_method') == 'mpc':
-            self.mpc_controller = None
-        
-        else:
-            raise NotImplementedError(f"Not supported control_method: {self.network.get('control_method')}")
-        
+        resetControllerAttrs(self, self.network, 'signal_controller')
         return
         
     def setPhases(self, phase_ids):
@@ -296,24 +261,7 @@ class SignalGroup(Object):
         self.last_requested_signal_color = None
 
         # set future_signal_colors
-        simulatior_info = self.config.get('simulator_info')
-        if simulatior_info['control_method'] in ['drl', 'bc']:
-            drl_info = self.config.get('drl_info')
-            self.future_signal_colors = deque(maxlen=drl_info['duration_steps'] + 1) # +1は現在のフェーズを含むため
-        elif simulatior_info['control_method'] == 'mpc':
-            mpc_info = self.config.get('mpc_info')
-            self.future_signal_colors = deque(maxlen=mpc_info['remained_steps'] + mpc_info['utilize_steps'])
-        elif simulatior_info['control_method'] == 'scoot':
-            self.future_signal_colors = deque(maxlen=2)
-        elif simulatior_info['control_method'] == 'scoot_legacy':
-            scoot_legacy_info = self.config.get('scoot_legacy_info')
-            self.future_signal_colors = deque(maxlen=scoot_legacy_info['limits']['cycle']['max'] - 3 * scoot_legacy_info['limits']['split']['min'])
-        elif simulatior_info['control_method'] == 'max_pressure':
-            max_pressure_info = self.config.get('max_pressure_info')
-            self.future_signal_colors = deque(maxlen=max_pressure_info['decision_steps'] + 1)
-        else:
-            raise NotImplementedError(f"Not supported control method: {simulatior_info['control_method']}")
-        
+        self.future_signal_colors = deque(maxlen=getFutureSteps(self.config))
         return
     
     def _initRelations(self):
