@@ -83,11 +83,13 @@ uv run pytest -m vissim tests/vissim --smoke-baseline=<dir>   # 変更後: 保�
 | `objects/neural_networks/` | DRL のネットワーク定義（`apex/`） |
 | `layout/<グループ>/<name>/` | 道路網ごと。Vissim のファイルは `vissim/`，その上に CSV（`roads.csv` など）。構成と一覧は [layout/README.md](layout/README.md) |
 | `data/` | 実験結果・学習データ（`data/drl`, `data/performance_metrics` は git 管理外） |
+| `training/` | DRL の学習計画（`config/training/*.yaml`）をブロックごとに実行・見張る仕組み。`uv run python -m training show / trial / run / status / plot / stop`。書き方は [config/training/README.md](config/training/README.md) |
 | `analysis/` | 結果の集計・可視化の新しい仕組み（作成中。設計と移行の段階は [docs/analysis-plan.md](docs/analysis-plan.md)）。手法の定義は `config/analysis/methods.yaml`，図・表の組み合わせはレポート `config/analysis/reports/*.yaml`。`uv run python -m analysis run <レポート>` で作り，`data/analysis/reports/<レポート>/` に出す |
 | `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト。`analysis/` への移行が終わるまで残す） |
 | `results/plots/` | 出力図 |
 | `tests/` | pytest のテスト（`unit/`, `integration/`, `vissim/`，スタブは `fakes/`，小さな入力データは `fixtures/`） |
 | `.claude/agents/` | Claude Code のサブエージェント定義（`experiment-runner`: 実験の実行と分析を裏で行う） |
+| `.claude/skills/` | Claude Code のスキル（`drl-plan`: 学習計画を会話で作る，`drl-train`: 学習計画で学習を回して見張る） |
 
 ### レイアウト名の命名規則
 

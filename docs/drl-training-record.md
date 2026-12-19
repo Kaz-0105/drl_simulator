@@ -104,6 +104,11 @@
 
 ## 別の PC で学習し直す手順
 
+1〜120 エピソードを学習し直す計画を `config/training/retrain_config_4.yaml` / `retrain_config_5.yaml` に書いた。
+`uv run python -m training run retrain_config_4 retrain_config_5` で，下の 3〜5 を自動で行う（Claude Code では `/drl-train start`）。
+保存先の番号は設定ごとの連番なので，新しい PC では `config_1`（config_4 の学習し直し），`config_2`（config_5）のようになり，元の番号とは一致しない。
+以下は手で行うときの手順。
+
 1. リポジトリを clone し，`uv sync` する。PTV Vissim 2021 を入れておく（CLAUDE.md の「実行環境」）。
 2. `data/drl/` を空の状態で始める（新しい PC なら何もしなくてよい）。最初の実行で `data/drl/simulator_1/config_1/` ができ，以後同じ設定ならそこに続きが書き込まれる。
    - モデルのフォルダは，設定（`config.yaml` のうちネットワーク・報酬・状態量など）が一致するもので決まる。途中で設定を変えると別の `config_*` に分かれて最初からの学習になるので，ブロックの間で書き換えるのはレイアウト・流入・時間・エピソード数だけにする。
