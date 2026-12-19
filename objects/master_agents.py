@@ -1,5 +1,6 @@
 from libs.container import Container
 from libs.object import Object
+from objects import action_phases
 from objects.buffers.apex_buffer import ApexBuffer
 from objects.intersections import Intersections
 from objects.local_agents import LocalAgents
@@ -142,12 +143,12 @@ class MasterAgent(Object):
         # get phases_df_map
         phases_df_map = self.config.get('phases_df_map')
 
-        # set active_phase_list and num_max_phases
-        self.active_phase_list = []
-        for _, phase_row in phases_df_map[self.num_roads].iterrows():
-            if phase_row['active_flg'] == 1:
-                self.active_phase_list.append(int(phase_row['id']))
+        # set num_max_phases (size of the phase state), num_action_phases (size of the output layer), and active_phase_list
         self.num_max_phases = len(phases_df_map[self.num_roads])
+        self.num_action_phases = action_phases.resolveNumActionPhases(
+            self.config.get('drl_info').get('action_phases'), self.num_roads, self.num_max_phases,
+        )
+        self.active_phase_list = action_phases.selectActivePhases(phases_df_map[self.num_roads], self.num_action_phases)
 
         # set num_lanes_map
         self.num_lanes_map = {}
@@ -206,7 +207,11 @@ class MasterAgent(Object):
                 self.symmetry_phase_map[phase_id][symmetry_type] = symmetry_phase_id
         else:
             raise NotImplementedError(f"Not supported number of roads: {self.num_roads}")
-        
+
+        # data augmentation rotates actions, so they must stay within the output layer
+        if drl_info['data_augmentation']['flg']:
+            action_phases.checkSymmetryClosed(self.symmetry_phase_map, self.num_action_phases)
+
         # set save_dir_path_map
         self._initSaveDirPathMap()
 
@@ -246,6 +251,11 @@ class MasterAgent(Object):
         drl_info.pop('stop')
         drl_info.pop('training')
         drl_info.pop('data_augmentation')
+
+        # keep the identity of models that use all phases (saved before action_phases existed)
+        drl_info.pop('action_phases', None)
+        if self.num_action_phases != self.num_max_phases:
+            drl_info['action_phases'] = self.num_action_phases
 
         saved_framework_info = drl_info['framework']
         for key in copy.deepcopy(drl_info['framework']):

@@ -743,7 +743,8 @@ class LocalAgent(Object):
         elif self.random_action_type == 'top_k':
             with torch.no_grad():
                 action_values = self.model(self.current_state)
-            top_k_phase_list = (torch.topk(action_values, self.num_top_k_actions).indices.flatten() + 1).tolist()
+            num_top_k_actions = min(self.num_top_k_actions, action_values.shape[-1])
+            top_k_phase_list = (torch.topk(action_values, num_top_k_actions).indices.flatten() + 1).tolist()
             valid_top_k_phase_list = list(set(top_k_phase_list) & set(self.active_phase_list))
 
             return random.choice(valid_top_k_phase_list) if len(valid_top_k_phase_list) > 0 else random.choice(self.active_phase_list)

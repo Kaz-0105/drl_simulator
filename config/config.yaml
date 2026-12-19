@@ -21,6 +21,10 @@ controller:
   drl:
     mode: train # train or test
     phases: 17 # Used for test; train uses all active phases in meta/phases.
+    action_phases: # Output layer uses phases with id <= N (null: all phases). Changes the model.
+      3-road: null
+      4-road: null
+      5-road: null
     stopping:
       type: episode # episode or interval
       episodes: 40
