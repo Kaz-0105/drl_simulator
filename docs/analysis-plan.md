@@ -390,7 +390,7 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 段階 3 の終わりの条件（今のスクリプトの図をすべて新しい仕組みで作れる）はまだ満たしていない。残りは次の順に進める。
 
 1. ~~**段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。**~~ → 済（2026-12-19）。偽のデータで 81 通りの設定の `prepare`・`panels`・`draw` の出力が変更前と同じことを確かめた。書き直しで見つけた，今の挙動の怪しいところはコードに `TODO` として残した（下の「段階 3 で見つけた怪しい挙動」）。
-2. **C・E・F・G の図を作るレポートを書く。** 今は `all.yaml`（既定の設定で全部作る確認用）しかない。旧スクリプトの `config.yaml` と同じ手法・レイアウト・流入・軸名を指定したレポートを `config/analysis/reports/` に足す。対応は次のとおり。
+2. ~~**C・E・F・G の図を作るレポートを書く。**~~ → 済（2026-12-19）。下の「C・E・F・G のレポート」。旧スクリプトとの対応は次のとおり。
 
    | 旧スクリプト | 新しい図・表 |
    | --- | --- |
@@ -402,6 +402,23 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
    | `calc_time_cdf_plots` | `g_calc_time` |
    | `performance_metric_ranking` | `ranking`（表） |
    | `reward_stats` | `reward_stats`（表） |
+
+   C・E・F・G のレポート（2026-12-19）:
+
+   | レポート | 図・表 | 旧スクリプト |
+   | --- | --- | --- |
+   | `single_7-4-1`（足した） | `c_time_series_road`，`e_phase_share`，`e_phase_outflow`，`ranking` | `road_level`，`phase_distribution`，`phase_outflow`，`performance_metric_ranking` |
+   | `mpc_scoot_old`（新規） | `c_time_series_network`，`c_time_series_lane`，`c_trajectory`，`g_calc_time` | `multiple_intersection`，`lane_level`，`performance_trajectory_plots`，`calc_time_cdf_plots` |
+   | `drl_training`（新規） | `f_reward_by_inflow`，`f_reward_comparison`，`reward_stats` | `reward_transition`，`reward_transition2`，`reward_stats` |
+
+   - 実データで 3 つとも `run` が通り，1 つのシナリオに複数の結果が当てはまる警告は出ない。`drl_training` はこの PC に `data/drl` がないので，[drl-training/](drl-training/)（develop にある `config_4`・`config_5` の `session.csv` と `config.yaml`）から偽の `data/drl/simulator_1/` を作って確かめた。
+   - 旧スクリプトのレイアウト名 `9-4-1-c-sh`・`9-4-1-c-uni` は今のデータにないので，右左折率テンプレートの説明から `9-4-1-c-3`（直進が多い）・`9-4-1-c-1`（全方向が同じ）に読み替えた。**要確認**。
+   - `mpc_scoot_old` の SCOOT は，前の実装のさらに古い版（`initial_parameters`・`change_steps` の形）を `scoot_old` としてレポートで定義した。`lane_level` の旧設定（`min_split: 5`）に当たる結果は 7-4-1 にないので，車線の図に SCOOT は出ない。
+   - MPC は同じフェーズ数・重みで `branch_gap` だけを変えた結果が複数あるので，`mpc_scoot_old` の `where_for.mpc` に旧スクリプトと同じ `cfg.branch_gap: -3` を足した。論文用のレポートでも要る可能性が高いので，`methods.yaml` の `mpc_*` に入れるかを決める。
+   - `ranking` の旧設定は移動ボーナス 0.3 の DRL（`drl_micro`・`drl_macro`）を指しているので，`single_7-4-1` に `drl_micro_m03`・`drl_macro_m03` を定義した（`drl_macro_m03` は 1 シナリオ分しかない）。旧スクリプトは保存された設定にある `num_phases` が分析用の設定になく，DRL を 1 件も読めていないはず。
+   - 学習のときの `config.yaml` には `num_phases` がない（`shape` で決まる）ので，`drl_training` では `drl_proposed` を状態だけで定義し直した。`drl_4phase` は `config_4` を 4 フェーズで動かしたもので，学習の記録は `drl_proposed` と同じ。
+   - `phase_distribution` の旧設定にある 17 フェーズの MPC は 7-4-1 系に結果がないので，`e_phase_share` に出ない。
+   - 図を見て気づいた，レポートでは直せない体裁の違い（3 の見比べで直す）: 凡例の題が列名のまま（`series`，`phase_type`，`inflow`），`f_reward` の `hue: inflow` で `labels.inflows` が効かない，`c_time_series` の `road`・`lane` で横軸が `time`・2 枚目以降の縦軸が `value`，`e_phase_outflow` の縦軸が `value` で `phase_type` の並び順が図ごとに違う。
 
 3. **旧スクリプトの図と見比べる。** 段階 2 と同じく，実データで旧スクリプトと新しいレポートの両方を作り，値・軸・凡例を比べて，違いを「段階 3 の結果」に書く。`--data-dir ../simulator_drl/data` で本体の `data/` を使う。
 4. 終わったら，この文書の「状態」と進め方の表の段階 3 を「済」にし，`develop` にマージする。
