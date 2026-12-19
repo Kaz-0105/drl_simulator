@@ -42,6 +42,15 @@ uv run main.py
 - `simulator.max_workers`: 並列実行数
 - `drl.simulation_type`: `train` / `test`
 
+## 実装の計画（必須）
+
+コードを書く作業は，**実装に取り掛かる前に計画を作り，ユーザーの確認を取ってから始める。** 手順と雛形はスキル `impl-plan`（[.claude/skills/impl-plan/](.claude/skills/impl-plan/SKILL.md)）にある。
+
+- 計画は `docs/todo/<名前>-plan.md` に書く。目的・現状と問題点・設計・方針・決めることを書く。
+- **マイルストンのチェックボックスは，方針ごとにその説明のすぐ下に置く**（最後にまとめない）。
+- 実装は計画のチェックボックスを上から順に進め，**1 つ終わるたびにチェックを付ける。** 方針や設計を変えるときは，先に計画を直してから実装を変える。
+- 計画が要らないもの: typo・文言の修正，数行で終わる明らかな修正，`config.yaml` などの設定値だけの変更，ドキュメントだけの変更，実験の実行と結果の保存。迷ったら計画を作る。
+
 ## テスト
 
 テストは pytest で書く（`tests/`）。導入の計画と今後の段階は [docs/todo/testing-plan.md](docs/todo/testing-plan.md) を参照。
@@ -90,7 +99,7 @@ uv run pytest -m vissim tests/vissim --smoke-baseline=<dir>   # 変更後: 保�
 | `docs/` | 開発の文書。`todo/`（計画・作業メモ），`design/`（実装前の設計方針とマイルストーン），`operations/`（運用の手順）。構成は [docs/README.md](docs/README.md) |
 | `tests/` | pytest のテスト（`unit/`, `integration/`, `vissim/`，スタブは `fakes/`，小さな入力データは `fixtures/`） |
 | `.claude/agents/` | Claude Code のサブエージェント定義（`experiment-runner`: 実験の実行と分析を裏で行う） |
-| `.claude/skills/` | Claude Code のスキル（`drl-plan`: 学習計画を会話で作る，`drl-train`: 学習計画で学習を回して見張る） |
+| `.claude/skills/` | Claude Code のスキル（`impl-plan`: 実装の計画を作ってチェックしながら実装する，`drl-plan`: 学習計画を会話で作る，`drl-train`: 学習計画で学習を回して見張る） |
 
 ### レイアウト名の命名規則
 
