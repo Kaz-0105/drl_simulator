@@ -1,0 +1,48 @@
+# 学習計画: 評価に使っている config_5（drl_macro）の 1〜120 エピソードを学習し直す。
+# もとの条件は docs/drl-training-record.md。書き方は config/training/README.md。
+name: retrain_config_5
+description: |
+  元の config_5（車両ごとの位置・速度・進路を除いたマクロな状態量だけ）の 7 交差点での学習（エピソード 1〜120）を学習し直す。
+  top_k の候補数は当時の値が不明なので 4 に固定した。
+
+reference: docs/drl-training/config_5_session.csv
+retries: 2          # ブロックが進まなかったとき，実行し直す回数
+stall_hours: 2      # status でこの時間エピソードが増えていなければ知らせる
+
+overrides:
+  simulation.duration_seconds: 500
+  simulation.time_step_seconds: 2
+  simulation.red_steps: 1
+  simulation.max_workers: 7
+  controller.drl.learning.learning_rate: 1e-5
+  controller.drl.learning.threshold: 50
+  controller.drl.learning.batch.number: 20
+  controller.drl.learning.batch.size: 128
+  controller.drl.learning.epoch: 1
+  controller.drl.learning.weight_decay: 0.0
+  controller.drl.learning.norm_clip: 1.0
+  controller.drl.algorithm.apex.td_steps: 1
+  controller.drl.algorithm.apex.local_agent.update_interval: 10
+  controller.drl.algorithm.apex.target_network.update_interval: 1000
+  controller.drl.algorithm.apex.buffer.size: 200000
+  controller.drl.algorithm.apex.buffer.file_capacity: 10000
+  controller.drl.algorithm.apex.buffer.priority.initial_value: 500
+  controller.drl.algorithm.apex.buffer.priority.reset.type: target
+  controller.drl.decision_duration_steps: 5
+  controller.drl.observation.vehicle.number: 10
+  controller.drl.observation.vehicle.position: false
+  controller.drl.observation.vehicle.speed: false
+  controller.drl.observation.vehicle.route: false
+  controller.drl.exploration.random.type: top_k
+  controller.drl.exploration.random.top_k.num_actions: 4
+  controller.drl.reward.type: waiting_vehicles
+  controller.drl.reward.common.gamma: 0.8
+  controller.drl.reward.waiting_vehicles.weight.type: queue_exponential
+  controller.drl.augmentation.enabled: true
+
+sets:
+  - name: 7交差点
+    episodes_per_block: 10
+    order: layout_major       # レイアウトが外側（7-4-1 の 6 流入 → 7-4-1-sb の 6 流入）
+    layouts: [7-4-1, 7-4-1-sb]
+    inflows: [balanced_700, main-minor, unbalanced, balanced_800, balanced_600, balanced_500]
