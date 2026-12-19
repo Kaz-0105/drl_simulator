@@ -1,0 +1,56 @@
+# DRL の学習の記録（data/drl/simulator_*/config_*/session/session.csv）を見る。
+# misc/analysis の次のスクリプトを置き換える。
+#   f_reward_by_inflow    reward_transition（提案手法の報酬の推移。レイアウトごとに 1 枚，流入で色を分ける）
+#   f_reward_comparison   reward_transition2（状態を減らした版と提案手法の報酬の推移と差）
+#   reward_stats          reward_stats（状態を減らした版の報酬の平均・標準偏差）
+#
+# 学習に使ったモデルは config_4（提案手法）と config_5（状態を減らした版）の 2 つ（docs/drl-training-record.md）。
+# 4 フェーズの DRL は config_4 を test のときに 4 フェーズで動かしたもので，学習の記録は提案手法と同じ。
+# 学習のときの config.yaml には num_phases がない（shape で決まる）ので，drl_proposed を状態だけで定義し直す。
+name: drl_training
+
+method_definitions:
+  drl_proposed:
+    label: Proposed DRL
+    where:
+      control_method: drl
+      cfg.state.vehicle.position: true
+      cfg.state.vehicle.speed: true
+      cfg.state.vehicle.route: true
+  drl_macro: {label: Macro-State DRL}
+
+labels:
+  inflows:
+    balanced_500: Balanced I
+    balanced_600: Balanced II
+    balanced_700: Balanced III
+    balanced_800: Balanced IV
+    main-minor: Unbalanced I
+    unbalanced: Unbalanced II
+
+defaults:
+  methods: [drl_macro, drl_proposed]
+  where:
+    sim.time_step: 2
+    sim.num_red_steps: 1
+  where_for:
+    drl:
+      cfg.reward.common.gamma: 0.8
+      cfg.reward.waiting_vehicles.bonus.movement: 0.1
+      cfg.state.road.inflow: true
+  formats: [png]
+
+figures:
+  - plot: f_reward
+    name: f_reward_by_inflow
+    methods: [drl_proposed]
+    layouts: [7-4-1, 7-4-1-sb]
+    hue: inflow
+  - plot: f_reward
+    name: f_reward_comparison
+    hue: method
+    difference: true     # 提案手法 − 状態を減らした版
+
+tables:
+  - table: reward_stats
+    methods: [drl_macro]
