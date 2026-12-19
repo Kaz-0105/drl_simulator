@@ -3,7 +3,7 @@
 `misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
 
 - 作成日: 2026-12-12
-- 状態: 段階 3 の途中（図・表のコードは作成済み。残りは「段階 3 の引き継ぎ」）。未決事項は末尾の「決めること」
+- 状態: 段階 3 の途中（図・表のコードとレポートは作成済みで `develop` に入っている。残りは「段階 3 の引き継ぎ」の 3 の見比べ）。未決事項は末尾の「決めること」
 - 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
 - 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
 
@@ -69,16 +69,18 @@
 
 ### 分類ごとの今ある図と足りない図
 
+✅: 作成済み，⬜: 未作成（2026-12-19 時点）
+
 | 分類 | 今ある図 | 足りない図（★: 優先して作りたいもの） |
 | --- | --- | --- |
-| A. 総合性能 | 箱ひげ図，棒グラフ，1 位の回数 | ★基準手法（SCOOT など）に対する改善率の図（計算はしているが描いていない），手法どうしの散布図（同じシナリオの 2 手法を x・y にとる） |
-| B. 条件への依存 | なし（`weight_comparison` は作り方が残っていない） | ★流入量を横軸にした指標の折れ線（手法別），★パラメータを変えたときの比較（`weight_comparison` の一般化），レイアウトの比較 |
-| C. 時間変化 | 道路網・交差点・道路・車線の時系列，2 指標の軌跡 | 単位（道路網・交差点・道路・車線）を引数で選べる 1 つの時系列図にまとめる。手法の差の時系列 |
-| D. 空間の違い | なし（交差点ごとの値は箱ひげ図の点として出るだけ） | ★交差点 × 手法のヒートマップ，道路網の上に交差点の値を色で示す図（`intersections.csv` の `name` を格子の位置として使えるか要確認） |
-| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率（`phase_outflow` は提案手法と `drl_4phase` の比較だけ） | ★`phase_outflow` を任意の 2 手法の比較にし，状態を減らした `drl_macro` とも比べられるようにする，★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），フェーズの切り替え回数・継続時間の分布，青時間の割合（`green_rate_comparison` を作り直す） |
-| F. 学習過程 | 報酬の推移 | ★学習の記録（`session.csv` の待ち行列長・更新間隔・エポック数，`epsilon_record.csv`。`training_record` を作り直す），`active_phases.csv` の推移 |
-| G. 計算コスト | MPC の計算時間の分布 | 手法ごとの計算時間の比較（DRL の推論時間は `calc_time.csv` に保存済み。SCOOT・Max-Pressure は保存していない） |
-| 表 | 統計量，順位，外れ値，報酬の統計量 | 論文用の表（平均 ± 標準偏差，改善率）を LaTeX でも出せるようにする |
+| A. 総合性能 | 箱ひげ図，棒グラフ，1 位の回数 | ⬜ ★基準手法（SCOOT など）に対する改善率の図（計算はしているが描いていない），⬜ 手法どうしの散布図（同じシナリオの 2 手法を x・y にとる） |
+| B. 条件への依存 | なし（`weight_comparison` は作り方が残っていない） | ⬜ ★流入量を横軸にした指標の折れ線（手法別），⬜ ★パラメータを変えたときの比較（`weight_comparison` の一般化），⬜ レイアウトの比較 |
+| C. 時間変化 | 道路網・交差点・道路・車線の時系列，2 指標の軌跡 | ✅ 単位（道路網・交差点・道路・車線）を引数で選べる 1 つの時系列図にまとめる（`c_time_series`），⬜ 手法の差の時系列 |
+| D. 空間の違い | なし（交差点ごとの値は箱ひげ図の点として出るだけ） | ⬜ ★交差点 × 手法のヒートマップ，⬜ 道路網の上に交差点の値を色で示す図（`intersections.csv` の `name` を格子の位置として使えるか要確認） |
+| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率（`phase_outflow` は提案手法と `drl_4phase` の比較だけ） | ✅ ★`phase_outflow` を任意の 2 手法の比較にし，状態を減らした `drl_macro` とも比べられるようにする（`e_phase_outflow`），⬜ ★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），⬜ フェーズの切り替え回数・継続時間の分布，⬜ 青時間の割合（`green_rate_comparison` を作り直す） |
+| F. 学習過程 | 報酬の推移 | ⬜ ★学習の記録（`session.csv` の待ち行列長・更新間隔・エポック数，`epsilon_record.csv`。`training_record` を作り直す），⬜ `active_phases.csv` の推移 |
+| G. 計算コスト | MPC の計算時間の分布 | ⬜ 手法ごとの計算時間の比較（DRL の推論時間は `calc_time.csv` に保存済み。SCOOT・Max-Pressure は保存していない） |
+| 表 | 統計量，順位，外れ値，報酬の統計量 | ✅ 論文用の表（平均 ± 標準偏差，改善率）を LaTeX でも出せるようにする（`stats` の `tex`） |
 
 ## 構成
 
@@ -364,15 +366,17 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 
 ## 進め方
 
-| 段階 | 内容 | 終わりの条件 |
-| --- | --- | --- |
-| 0 | この文書を決める | 「決めること」に答えが出る |
-| 1 | `catalog`・`methods`・`metrics`・`loaders`・`summaries` を作る（TDD） | 今の `performance_metric_df.csv` と同じ値が出る（済: 2026-12-12） |
-| 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る（済: 2026-12-12。下の「段階 2 の結果」） |
-| 3 | C・E・F・G の今ある図を移す。時系列を 1 つにまとめる | 今のスクリプトの図をすべて新しい仕組みで作れる |
-| 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
-| 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
-| 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
+| 済 | 段階 | 内容 | 終わりの条件 |
+| --- | --- | --- | --- |
+| 🔶 | 0 | この文書を決める | 「決めること」に答えが出る（5・8 が未決） |
+| ✅ | 1 | `catalog`・`methods`・`metrics`・`loaders`・`summaries` を作る（TDD） | 今の `performance_metric_df.csv` と同じ値が出る（済: 2026-12-12） |
+| ✅ | 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る（済: 2026-12-12。下の「段階 2 の結果」） |
+| 🔶 | 3 | C・E・F・G の今ある図を移す。時系列を 1 つにまとめる | 今のスクリプトの図をすべて新しい仕組みで作れる（図は作れる。旧スクリプトとの見比べが残り） |
+| ⬜ | 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
+| ⬜ | 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
+| ⬜ | 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
+
+✅: 済，🔶: 途中，⬜: 未着手（2026-12-19 時点）
 
 ### 段階 3 の結果（2026-12-12）
 
@@ -389,8 +393,8 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 
 段階 3 の終わりの条件（今のスクリプトの図をすべて新しい仕組みで作れる）はまだ満たしていない。残りは次の順に進める。
 
-1. ~~**段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。**~~ → 済（2026-12-19）。偽のデータで 81 通りの設定の `prepare`・`panels`・`draw` の出力が変更前と同じことを確かめた。書き直しで見つけた，今の挙動の怪しいところはコードに `TODO` として残した（下の「段階 3 で見つけた怪しい挙動」）。
-2. ~~**C・E・F・G の図を作るレポートを書く。**~~ → 済（2026-12-19）。下の「C・E・F・G のレポート」。旧スクリプトとの対応は次のとおり。
+1. [x] **段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。** → 済（2026-12-19）。偽のデータで 81 通りの設定の `prepare`・`panels`・`draw` の出力が変更前と同じことを確かめた。書き直しで見つけた，今の挙動の怪しいところはコードに `TODO` として残した（下の「段階 3 で見つけた怪しい挙動」）。
+2. [x] **C・E・F・G の図を作るレポートを書く。** → 済（2026-12-19）。下の「C・E・F・G のレポート」。旧スクリプトとの対応は次のとおり。
 
    | 旧スクリプト | 新しい図・表 |
    | --- | --- |
@@ -425,13 +429,16 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
    - `uv run python -m analysis mock [レポート ...]`: レポートごとに偽のデータを `data/analysis/mock/data/<レポート>/` に作り，図・表を `data/analysis/mock/reports/<レポート>/` に出す。すべての図を並べた `data/analysis/mock/reports/index.md` を VS Code のプレビューで見る。すべてのレポートで 2 分ほど。
    - [tests/integration/test_analysis_reports.py](../tests/integration/test_analysis_reports.py): すべてのレポートで，手法ごとに結果が選べること（条件が満たせる）と，1 つのシナリオに複数の結果が当てはまらないことを普段のテストで確かめる。図・表を最後まで作るのは `slow`（`uv run pytest -m slow tests/integration/test_analysis_reports.py`，30 秒ほど）。
 
-3. **旧スクリプトの図と見比べる。** 段階 2 と同じく，実データで旧スクリプトと新しいレポートの両方を作り，値・軸・凡例を比べて，違いを「段階 3 の結果」に書く。`--data-dir ../simulator_drl/data` で本体の `data/` を使う。
-4. 終わったら，この文書の「状態」と進め方の表の段階 3 を「済」にし，`develop` にマージする。
+3. [ ] **旧スクリプトの図と見比べる。** 段階 2 と同じく，実データで旧スクリプトと新しいレポートの両方を作り，値・軸・凡例を比べて，違いを「段階 3 の結果」に書く。`--data-dir ../simulator_drl/data` で本体の `data/` を使う。
+4. [ ] 終わったら，この文書の「状態」と進め方の表の段階 3 を「済」にし，`develop` にマージする。
+   - `develop` へのマージは 3 の前に済ませた（4ca81940d）。残りは 3 の後に「状態」と進め方の表を「済」にすること。
 
 段階 3 とは別の内容で，このブランチに別のコミットとして入っているもの（develop に入れる前に扱いを決める）:
 
-- `config: 図の体裁を論文向けの大きさにする`（`config/figure_config.yaml`）: 16×9 インチ・文字 32 から 7.2×4.8 インチ・文字 9 などに変えた。旧スクリプトの図にも掛かるので，3 の見比べの前に `git revert` するか，見比べは図の大きさの違いを無視して行う。段階 3 から外して別のブランチに移すのがよい。
-- `docs: Vissim から追加で取るデータの計画を追加`（`docs/vissim-additional-data-plan.md`）: 分析の段階 3 とは独立した計画。別のブランチに移してもよい。
+- [x] `config: 図の体裁を論文向けの大きさにする`（`config/figure_config.yaml`）: 16×9 インチ・文字 32 から 7.2×4.8 インチ・文字 9 などに変えた。旧スクリプトの図にも掛かるので，3 の見比べの前に `git revert` するか，見比べは図の大きさの違いを無視して行う。段階 3 から外して別のブランチに移すのがよい。
+  - → 別のブランチに移さず，段階 3 と一緒に `develop` に入った（4ca81940d）。3 の見比べは図の大きさの違いを無視して行う。
+- [x] `docs: Vissim から追加で取るデータの計画を追加`（`docs/vissim-additional-data-plan.md`）: 分析の段階 3 とは独立した計画。別のブランチに移してもよい。
+  - → 段階 3 と一緒に `develop` に入った（4ca81940d）。
 
 別の PC で続けるとき:
 
@@ -452,14 +459,16 @@ uv run pytest
 
 書き方をそろえたときに見つけたもの。挙動は変えずにコードに `TODO` を残した。直すときは，先にテストを書いてから別のコミットで直す。3 の見比べで旧スクリプトと違いが出たら，まずここを疑う。
 
-| 場所 | 内容 |
-| --- | --- |
-| `e_phase_share` と `e_phase_outflow` の `phaseType` | フェーズの種類の境目が違う。`e_phase_share` は 1〜2 が Type 1，`e_phase_outflow` は 1 だけが Type 1（2〜4 が Type 2）。`config/meta/` のフェーズの定義と旧スクリプトで確かめる |
-| `c_time_series` | 時系列に無い指標が `metrics` の途中にあると，列と指標の名前が 1 つずれて対応する（`zip` で先頭から組むため）。`lane` で `metrics: [speed_avg, queue_avg]` のときも，待ち行列長に `speed_avg` の名前が付く |
-| `c_trajectory` | option の `window`（移動平均）を使っていない。`scale: intersection` では交差点を分けずに手法ごとに 1 本の線で結ぶ |
-| `e_phase_share` | option の `max_phase` を使っていない |
-| `e_phase_outflow` | `rows` に同じ `value` が 2 つ以上あると，`group` の違う値が同じ棒グラフで平均される（`draw` は `value` の種類ごとに 1 つの図しか作らない） |
-| `ranking`（表） | `scale: intersection` でも出力に `intersection` の列がない |
+すべて未修正（⬜，2026-12-19 時点）。
+
+| 直した | 場所 | 内容 |
+| --- | --- | --- |
+| ⬜ | `e_phase_share` と `e_phase_outflow` の `phaseType` | フェーズの種類の境目が違う。`e_phase_share` は 1〜2 が Type 1，`e_phase_outflow` は 1 だけが Type 1（2〜4 が Type 2）。`config/meta/` のフェーズの定義と旧スクリプトで確かめる |
+| ⬜ | `c_time_series` | 時系列に無い指標が `metrics` の途中にあると，列と指標の名前が 1 つずれて対応する（`zip` で先頭から組むため）。`lane` で `metrics: [speed_avg, queue_avg]` のときも，待ち行列長に `speed_avg` の名前が付く |
+| ⬜ | `c_trajectory` | option の `window`（移動平均）を使っていない。`scale: intersection` では交差点を分けずに手法ごとに 1 本の線で結ぶ |
+| ⬜ | `e_phase_share` | option の `max_phase` を使っていない |
+| ⬜ | `e_phase_outflow` | `rows` に同じ `value` が 2 つ以上あると，`group` の違う値が同じ棒グラフで平均される（`draw` は `value` の種類ごとに 1 つの図しか作らない） |
+| ⬜ | `ranking`（表） | `scale: intersection` でも出力に `intersection` の列がない |
 
 ### 段階 2 の結果（2026-12-12）
 
@@ -473,11 +482,11 @@ uv run pytest
 
 ## 決めること
 
-1. ~~**置き場所**~~ → 決定（2026-12-12）: トップレベルの `analysis/`。
-2. ~~**コード規約**~~ → 決定（2026-12-12）: `Common` / `Container` を継承せず，関数と小さなクラス（dataclass）で書く。関数名は camelCase。
-3. ~~**出力先**~~ → 決定（2026-12-12）: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする。
-4. ~~**手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。~~ → 決定（2026-12-12）: 状態（マクロのみ／ミクロも含む）とフェーズ数で区別する。「手法の定義」の表を参照。
-5. **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
-6. **古い結果**: `scoot` を作り直す前の結果の扱いは [scoot-rerun-plan.md](scoot-rerun-plan.md) に分けて起票した。新旧は保存された `config.yaml` のキー（新しい `scoot` には `stages` がある）で区別できる。
-7. ~~**計算時間の保存**~~ → 決定（2026-12-12）: 変えてよい。段階 5 で G の図を作るときに，別のブランチで [objects/network.py](../objects/network.py) を変える。
-8. **棒グラフの SCOOT**: 今の `performance_metric_bar_plots` の図は前の実装の古い版の SCOOT を使っている（「段階 2 の結果」）。新しいレポートは最終版にそろえたが，古い版の図を残す必要があるか。
+1. [x] **置き場所** → 決定（2026-12-12）: トップレベルの `analysis/`。
+2. [x] **コード規約** → 決定（2026-12-12）: `Common` / `Container` を継承せず，関数と小さなクラス（dataclass）で書く。関数名は camelCase。
+3. [x] **出力先** → 決定（2026-12-12）: `data/analysis/reports/<報告名>/`（git 管理外）に出し，論文に使う図だけを `results/plots/` にコピーしてコミットする。
+4. [x] **手法の名前**: DRL の `macro` / `4-phase` / `proposed` は何の設定で区別しているか。 → 決定（2026-12-12）: 状態（マクロのみ／ミクロも含む）とフェーズ数で区別する。「手法の定義」の表を参照。
+5. [ ] **作り直す図**: `green_rate_comparison`，`training_record`，`weight_comparison` の中身（何を比べた図か）を覚えていれば教えてほしい。
+6. [x] **古い結果**: `scoot` を作り直す前の結果の扱いは [scoot-rerun-plan.md](scoot-rerun-plan.md) に分けて起票した。新旧は保存された `config.yaml` のキー（新しい `scoot` には `stages` がある）で区別できる。（この文書では決めることがない）
+7. [x] **計算時間の保存** → 決定（2026-12-12）: 変えてよい。段階 5 で G の図を作るときに，別のブランチで [objects/network.py](../objects/network.py) を変える。
+8. [ ] **棒グラフの SCOOT**: 今の `performance_metric_bar_plots` の図は前の実装の古い版の SCOOT を使っている（「段階 2 の結果」）。新しいレポートは最終版にそろえたが，古い版の図を残す必要があるか。
