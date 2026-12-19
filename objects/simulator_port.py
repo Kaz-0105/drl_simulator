@@ -50,6 +50,8 @@ class VissimComAdapter:
     def load(self, network_path: str, layout_path: str) -> None:
         coded_call(ErrorCode.VISSIM_LOAD_NETWORK, f'Vissim network file load failed: {network_path}', self._vissim.LoadNet, network_path)
         coded_call(ErrorCode.VISSIM_LOAD_LAYOUT, f'Vissim layout file load failed: {layout_path}', self._vissim.LoadLayout, layout_path)
+        # The Simulation object taken before LoadNet cannot read or set attributes afterwards.
+        self._simulation = coded_call(ErrorCode.VISSIM_LOOKUP, 'Vissim simulation object lookup failed', lambda: self._vissim.Simulation)
 
     def enable_quick_mode(self) -> None:
         coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim quick mode setup failed', self._vissim.Graphics.SetAttValue, 'QuickMode', True)
