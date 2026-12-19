@@ -56,3 +56,33 @@ def test_simulation_run_failure_has_its_own_code():
         adapter.run_until(10)
 
     assert isinstance(exc_info.value.__cause__, RuntimeError)
+
+
+class ReloadingVissim:
+    """LoadNet で Simulation が作り直される Vissim（本物では，読み込み前の Simulation は使えなくなる）。"""
+
+    def __init__(self):
+        self.Simulation = StaleSimulation()
+
+    def LoadNet(self, path):
+        self.Simulation = LoadedSimulation()
+
+    def LoadLayout(self, path):
+        pass
+
+
+class StaleSimulation:
+    def AttValue(self, name):
+        raise RuntimeError(f'Could not find attribute with ID {name.upper()}.')
+
+
+class LoadedSimulation:
+    def AttValue(self, name):
+        return 0.0
+
+
+def test_simulation_is_looked_up_after_network_load():
+    adapter = VissimComAdapter(ReloadingVissim())
+    adapter.load('network.inpx', 'network.layx')
+
+    assert adapter.get_simulation_time() == 0.0

@@ -41,7 +41,11 @@ class VissimComAdapter:
 
     def __init__(self, vissim_com):
         self._vissim = vissim_com
-        self._simulation = vissim_com.Simulation
+
+    @property
+    def _simulation(self):
+        # LoadNet の前に取った Simulation は使えなくなるので，使うたびに取り直す
+        return self._vissim.Simulation
 
     def load(self, network_path: str, layout_path: str) -> None:
         coded_call(ErrorCode.VISSIM_LOAD_NETWORK, f'Vissim network file load failed: {network_path}', self._vissim.LoadNet, network_path)
