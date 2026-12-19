@@ -1,11 +1,11 @@
 # 学習計画: 評価に使っている config_4（drl_proposed / drl_4phase）の 1〜120 エピソードを学習し直す。
-# もとの条件は docs/drl-training-record.md。書き方は config/training/README.md。
+# もとの条件は docs/todo/drl-training-record.md。書き方は config/training/README.md。
 name: config_1
 description: |
   元の config_4（車両ごとの状態量を含む）の 7 交差点での学習（エピソード 1〜120）を学習し直す。
   top_k の候補数は当時の値が不明なので 4 に固定した。
 
-reference: docs/drl-training/config_4_session.csv
+reference: docs/todo/drl-training/config_4_session.csv
 retries: 10         # ブロックが 1 エピソードも進まなかったとき，実行し直す回数（途中まで進んだときは回数に数えず続きから実行し直す）
 stall_hours: 2      # status でこの時間エピソードが増えていなければ知らせる
 

@@ -1,7 +1,7 @@
 """図の体裁（config/figure_config.yaml を matplotlib の rcParams にする）。
 
 libs/figure_config.py を移したもの。レポートの style で値を上書きできる（論文用・スライド用など）。
-libs/figure_config.py は misc/analysis/ の移行が終わるまで残す（docs/analysis-plan.md の段階 4）。
+libs/figure_config.py は misc/analysis/ の移行が終わるまで残す（docs/todo/analysis-plan.md の段階 4）。
 """
 import copy
 from pathlib import Path

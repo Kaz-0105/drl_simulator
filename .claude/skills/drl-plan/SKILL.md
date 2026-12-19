@@ -17,8 +17,8 @@ description: DRL の学習計画（config/training/*.yaml）を会話しなが�
 
 何を学習するのか。次のどれかに当たることが多い:
 
-- **既存のモデルを学習し直す**（例: config_4）: [docs/drl-training-record.md](../../../docs/drl-training-record.md) と
-  `docs/drl-training/<モデル>_config.yaml`，`<モデル>_session.csv` から，設定とエピソードの並びを読み取って案を作る。
+- **既存のモデルを学習し直す**（例: config_4）: [docs/todo/drl-training-record.md](../../../docs/todo/drl-training-record.md) と
+  `docs/todo/drl-training/<モデル>_config.yaml`，`<モデル>_session.csv` から，設定とエピソードの並びを読み取って案を作る。
   わかっていない値（記録の「わかっていないこと」）は，記録に書かれた扱いを案に入れ，その旨を description に書く。
 - **新しい設定で学習する**: いまの `config/config.yaml` を出発点に，変えたい値を聞く。
 - **既存の計画を直す・続きを足す**: その計画を読み，変えるところを聞く。学習中・学習済みの計画の
@@ -40,7 +40,7 @@ description: DRL の学習計画（config/training/*.yaml）を会話しなが�
 - 流入: そのレイアウトの `link_input_tags/*.csv` の名前から選ぶ。
 - 1 ブロックのエピソード数，回す順（レイアウトが外側か流入が外側か），シミュレーション時間。
 - 途中のモデルを残したい切れ目があるか（`snapshot_after`）。
-- 比べたい学習曲線があるか（`reference`）。学習し直しなら `docs/drl-training/<モデル>_session.csv`。
+- 比べたい学習曲線があるか（`reference`）。学習し直しなら `docs/todo/drl-training/<モデル>_session.csv`。
 
 不規則な並び（途中から時間を変えるなど）は `blocks:` で書く。
 

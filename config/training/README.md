@@ -13,7 +13,7 @@ DRL を「どのレイアウト・流入で何エピソードずつ，どの順�
 name: config_1          # 計画の名前。記録は data/drl/_training/<name>/ に置く
 description: |                  # 何のための学習か（記録にも残る）
   ...
-reference: docs/drl-training/config_4_session.csv   # 比べる学習曲線（任意）
+reference: docs/todo/drl-training/config_4_session.csv   # 比べる学習曲線（任意）
 retries: 2                      # ブロックが進まなかったとき実行し直す回数（既定 2）
 stall_hours: 2                  # status でこの時間エピソードが増えなければ知らせる（既定 2）
 

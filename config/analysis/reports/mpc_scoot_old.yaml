@@ -12,7 +12,7 @@ name: mpc_scoot_old
 method_definitions:
   mpc_4: {label: 4-Phase MPC}
   mpc_8: {label: 8-Phase MPC}
-  # 前の SCOOT の古い版。今は scoot/ にあり，docs/scoot-rerun-plan.md で scoot_legacy/ に移す。移した後もこの条件で読める
+  # 前の SCOOT の古い版。今は scoot/ にあり，docs/todo/scoot-rerun-plan.md で scoot_legacy/ に移す。移した後もこの条件で読める
   scoot_old:
     label: SCOOT
     color: '#d62728'

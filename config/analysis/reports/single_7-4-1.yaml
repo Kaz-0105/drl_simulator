@@ -9,7 +9,7 @@
 name: single_7-4-1
 
 method_definitions:
-  # 前の SCOOT（scoot_legacy）の最終版の結果。今は scoot/ にあり，docs/scoot-rerun-plan.md で scoot_legacy/ に移す。
+  # 前の SCOOT（scoot_legacy）の最終版の結果。今は scoot/ にあり，docs/todo/scoot-rerun-plan.md で scoot_legacy/ に移す。
   # 移した後もこの条件で読める
   scoot_legacy:
     label: SCOOT
@@ -22,7 +22,7 @@ method_definitions:
   drl_4phase: {label: 4-Phase DRL}
   drl_proposed: {label: Proposed DRL}
   mpc_17: {label: 17-Phase MPC}
-  # 順位の表（ranking）だけで使う，移動ボーナス 0.3 で学習した DRL（docs/drl-training-record.md の config_3 系）。
+  # 順位の表（ranking）だけで使う，移動ボーナス 0.3 で学習した DRL（docs/todo/drl-training-record.md の config_3 系）。
   # 旧スクリプトの drl_micro / drl_macro に当たる
   drl_micro_m03:
     label: Micro-State DRL (movement 0.3)

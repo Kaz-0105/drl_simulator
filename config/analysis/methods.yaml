@@ -1,4 +1,4 @@
-# 分析で使う手法の定義（docs/analysis-plan.md の「手法の定義」）
+# 分析で使う手法の定義（docs/todo/analysis-plan.md の「手法の定義」）
 #
 # where: 一覧表（analysis/catalog.py）の絞り込み条件。指定したキーだけを比べる。
 #   control_method, layout, inflow, simulator_id, config_id, intersection: ディレクトリから
@@ -14,7 +14,7 @@ methods:
     color: '#000000'
     where:
       control_method: scoot
-      cfg.stages: {exists: true}     # 新しい SCOOT だけ（docs/scoot-rerun-plan.md）
+      cfg.stages: {exists: true}     # 新しい SCOOT だけ（docs/todo/scoot-rerun-plan.md）
   scoot_legacy:
     label: SCOOT (legacy)
     color: '#999999'

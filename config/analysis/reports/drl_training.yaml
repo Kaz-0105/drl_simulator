@@ -4,7 +4,7 @@
 #   f_reward_comparison   reward_transition2（状態を減らした版と提案手法の報酬の推移と差）
 #   reward_stats          reward_stats（状態を減らした版の報酬の平均・標準偏差）
 #
-# 学習に使ったモデルは config_4（提案手法）と config_5（状態を減らした版）の 2 つ（docs/drl-training-record.md）。
+# 学習に使ったモデルは config_4（提案手法）と config_5（状態を減らした版）の 2 つ（docs/todo/drl-training-record.md）。
 # 4 フェーズの DRL は config_4 を test のときに 4 フェーズで動かしたもので，学習の記録は提案手法と同じ。
 # 学習のときの config.yaml には num_phases がない（shape で決まる）ので，drl_proposed を状態だけで定義し直す。
 name: drl_training

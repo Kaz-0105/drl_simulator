@@ -197,6 +197,6 @@ uv run misc/analysis/performance_metric_box_plots/single/plot.py
 | `misc/analysis/` | 結果の集計・可視化スクリプト |
 | `data/` | 実験結果・学習データ |
 | `results/plots/` | 出力図 |
-| `docs/` | 開発メモ |
+| `docs/` | 開発メモ（`todo/`: 計画・作業メモ，`operations/`: 運用の手順） |
 
 開発の進め方（ブランチ運用・コミット規約など）は [CLAUDE.md](CLAUDE.md) を参照してください。

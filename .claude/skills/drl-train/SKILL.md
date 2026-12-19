@@ -70,7 +70,7 @@ Claude の役目は，**始める前の確認・起動・様子を見ての判�
    `/loop` の中で呼ばれたときは，これだけで終える。
 3. **気になる点があるとき**は原因を調べる:
    - `data/drl/_training/<計画>/runner.log` の末尾と，最新の `logs/block_XX_tryN.log` の末尾（Traceback，`ErrorCode`。
-     エラーコードの意味は [docs/error-codes.md](../../../docs/error-codes.md)）。
+     エラーコードの意味は [docs/todo/error-codes.md](../../../docs/todo/error-codes.md)）。
    - `run.err` の末尾。
    - 「プロセスがない」: PC の再起動・強制終了など。同じ `start` の手順 5 で起動し直せば続きから始まる。
      **ユーザーに確認してから**起動し直す（start のときに「止まったら自動で再開してよい」と言われていれば確認せず再開し，そう報告する）。
@@ -93,9 +93,9 @@ Claude の役目は，**始める前の確認・起動・様子を見ての判�
 
 1. `py -m training status <計画> --all` と `py -m training plot <計画>` を実行し，図を見て学習曲線を元と比べる。
 2. **記録を docs に残す**（WT のブランチ `train-<ラベル>` で）:
-   - `docs/drl-training/<計画名>/` に `session.csv`（`data/drl/<保存先>/session/session.csv`），
+   - `docs/todo/drl-training/<計画名>/` に `session.csv`（`data/drl/<保存先>/session/session.csv`），
      `config.yaml`（`data/drl/<保存先>/config.yaml`），`curve.png`，計画ファイルのコピーを置く。
-   - [docs/drl-training-record.md](../../../docs/drl-training-record.md) に「学習し直した結果」の節を足す:
+   - [docs/todo/drl-training-record.md](../../../docs/todo/drl-training-record.md) に「学習し直した結果」の節を足す:
      日付，計画名，保存先，元との違い（計画の description に書いたことなど），学習曲線の比べた結果。
    - `exp: <計画名>で<N>エピソード学習した記録を保存` でコミットし，CLAUDE.md の手順で develop にマージして push する。
 3. **データをメインに移す**: WT の `data/drl/simulator_*/`（`config.yaml` と使った `config_*`）と `_training/<計画名>/`，

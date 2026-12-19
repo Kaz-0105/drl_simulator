@@ -54,7 +54,7 @@ uv remove <package-name>
 ## Running the simulator
 
 Operation-specific error codes and their locations are listed in
-[docs/error-codes.md](docs/error-codes.md). Runtime errors are also written to
+[docs/todo/error-codes.md](docs/todo/error-codes.md). Runtime errors are also written to
 `logs/simulator.log` with the source file and line number.
 
 1. Set the control method, layout, inflow pattern, and other options in [config/config.yaml](config/config.yaml).
@@ -203,6 +203,6 @@ uv run misc/analysis/performance_metric_box_plots/single/plot.py
 | `misc/analysis/` | Result aggregation and visualization scripts |
 | `data/` | Simulation results and training data |
 | `results/plots/` | Generated plots |
-| `docs/` | Development notes |
+| `docs/` | Development notes (`todo/`: plans and work notes, `operations/`: operating procedures) |
 
 For development workflow, including branching and commit conventions, see [CLAUDE.md](CLAUDE.md).

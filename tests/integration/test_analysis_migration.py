@@ -1,6 +1,6 @@
 """移行の確認: 今の misc/analysis/performance_metric_stats と新しい analysis/ の集計が同じ値になるか。
 
-実データ（data/performance_metrics）を使うので slow にしている。移行（docs/analysis-plan.md の段階 4）が
+実データ（data/performance_metrics）を使うので slow にしている。移行（docs/todo/analysis-plan.md の段階 4）が
 終わったら消す。data/ の場所は環境変数 ANALYSIS_DATA_DIR で変えられる（worktree から本体の data/ を使うとき）。
 
     ANALYSIS_DATA_DIR=../simulator_drl/data uv run pytest -m slow tests/integration/test_analysis_migration.py

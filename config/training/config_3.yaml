@@ -8,7 +8,7 @@ description: |
   状態量（前のフェーズの one-hot）は 17 次元のまま。データ拡張の回転は 1〜4 の中で閉じている。
   top_k の候補数 4 は出力の数と同じなので，ランダムな行動は 4 フェーズから一様に選ぶことになる。
 
-reference: docs/drl-training/config_4_session.csv   # 17 出力のモデル（drl_proposed / drl_4phase）の学習曲線
+reference: docs/todo/drl-training/config_4_session.csv   # 17 出力のモデル（drl_proposed / drl_4phase）の学習曲線
 retries: 10         # ブロックが 1 エピソードも進まなかったとき，実行し直す回数（途中まで進んだときは回数に数えず続きから実行し直す）
 stall_hours: 2      # status でこの時間エピソードが増えていなければ知らせる
 

@@ -4,7 +4,7 @@
 表の種類は analysis/tables/ に書き，@registerTable('<名前>') で登録する。
 
 図の種類（クラス）に書くもの:
-    category   分類（A〜G。docs/analysis-plan.md の「図の分類」）
+    category   分類（A〜G。docs/todo/analysis-plan.md の「図の分類」）
     requires   読み込むデータ（REQUIRES のどれか）
     also_requires  requires が時系列などのとき，要約値（Inputs.values）も読むなら 'summary'
     scales    使える scale（最初のものが既定）。None なら scale を使わない図
