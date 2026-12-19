@@ -3,7 +3,7 @@
 `misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
 
 - 作成日: 2026-12-12
-- 状態: 段階 2 まで実装済み（2026-12-12）。未決事項は末尾の「決めること」
+- 状態: 段階 3 の実装済み（unit test 144 件成功，2026-12-12）。実データでの描画結果の目視比較は未実施。未決事項は末尾の「決めること」
 - 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
 - 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
 
@@ -373,6 +373,15 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 | 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
 | 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
 | 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
+
+### 段階 3 の結果（2026-12-12）
+
+- C: 道路網・交差点・道路・車線の時系列を `c_time_series` にまとめ，2 指標の時間軌跡を `c_trajectory` に移した。
+- E: フェーズ割合と，任意の 2 手法のフェーズ別流出・報酬比較を追加した。
+- F: DRL の学習記録をカタログに加え，報酬推移と報酬統計表を追加した。
+- G: 保存済みの `calc_time.csv` を読む計算時間分布を追加した。
+- `all.yaml` の全図・表展開、実データの dry-run と C/E/F/G の描画を確認した。目視で軸・凡例を調整済み。旧スクリプトの図との直接比較は未実施。
+- 確認: `pytest tests/unit/analysis -q` → 144 passed。
 
 段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
 
