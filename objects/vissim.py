@@ -61,10 +61,7 @@ class Vissim(Common):
         self.simulation_id = 1
         return
 
-    def _activate(self):
-        if self.config.get('update_flg'):
-            coded_call(ErrorCode.CONFIG_PARSE, 'Runtime configuration update failed', self.config.update)
-
+    def _open(self):
         for attempt in range(1, self.MAX_COM_RETRIES + 1):
             try:
                 self.com = coded_call(
@@ -85,13 +82,19 @@ class Vissim(Common):
             self.layout_file_path_map['inpx'], self.layout_file_path_map['layx'],
         )
         self.simulator_port.enable_quick_mode()
+
+    def _activate(self):
+        config_updated = self.config.get('update_flg')
+        if config_updated:
+            coded_call(ErrorCode.CONFIG_PARSE, 'Runtime configuration update failed', self.config.update)
+
         coded_call(ErrorCode.SIMULATION_SETUP, 'Simulation parameter initialization failed', self.simulation.activate, self.simulation_id)
-        coded_call(ErrorCode.VISSIM_ACTIVATE, 'Network initialization failed', self.network.activate)
+        coded_call(
+            ErrorCode.VISSIM_ACTIVATE, 'Network initialization failed', self.network.activate,
+            reuse_topology=self.simulation_id > 1 and not config_updated,
+        )
         return
-    def _deactivate(self):
-        self.simulator_port.shutdown()
-        return
-    
+
     def _showInfo(self, type, value=None):
         if type == 'com':
             print(f'status: fail to connect to vissim com interface. retrying... (attempt {value})')
@@ -101,10 +104,14 @@ class Vissim(Common):
     
     def run(self):
         try:
+            coded_call(ErrorCode.VISSIM_ACTIVATE, 'Vissim startup failed', self._open)
             while True:
-                self._runEpisode()
+                coded_call(ErrorCode.SIMULATION_SETUP, 'Vissim/network activation failed', self._activate)
+                self.simulation.run()
                 if self.simulation.get('finish_flg'):
                     break
+                # run() は結果と学習状態の保存まで行う。終了判定の後でだけ次の回を準備する。
+                self.simulator_port.stop()
                 self.simulation_id += 1
         except BaseException as error:
             self._cleanup(error)
@@ -113,31 +120,10 @@ class Vissim(Common):
             self._cleanup()
         return
 
-    def _runEpisode(self):
-        try:
-            coded_call(ErrorCode.SIMULATION_SETUP, 'Vissim/network activation failed', self._activate)
-        except BaseException as error:
-            self._deactivate_after_error(error)
-            raise
-
-        try:
-            self.simulation.run()
-        except BaseException as error:
-            self._deactivate_after_error(error)
-            raise
-        else:
-            coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim shutdown failed', self._deactivate)
-
-    def _deactivate_after_error(self, original_error):
-        if not hasattr(self, 'simulator_port'):
-            return
-        try:
-            coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim shutdown also failed', self._deactivate)
-        except Exception as cleanup_error:
-            original_error.add_note(str(cleanup_error))
-
     def _cleanup(self, original_error=None):
         cleanup_steps = []
+        if hasattr(self, 'simulator_port'):
+            cleanup_steps.append((ErrorCode.VISSIM_CONFIGURE, 'Vissim shutdown failed', self.simulator_port.shutdown))
         if self.config_change_flg:
             cleanup_steps.append((ErrorCode.WATCHER_STOP, 'Config watcher shutdown failed', self.config_change_handler.stop))
         cleanup_steps.extend([

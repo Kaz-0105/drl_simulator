@@ -129,7 +129,14 @@ class Road(Object):
         # initialize route_signal_group_map
         self.route_signal_group_map = {}
 
-        # initialize records
+        self.resetEpisode()
+
+    def resetEpisode(self):
+        # 初回の summarizeData で作られる属性は，作成前の状態に戻す。
+        if self.has('vehicles_df'):
+            del self.vehicles_df
+        if self.has('route_num_vehs_map'):
+            del self.route_num_vehs_map
         self.speed_record_list = []
         self.speed_record_df = None
         self.num_vehs_record_list = []

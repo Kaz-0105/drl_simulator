@@ -33,6 +33,8 @@ class SimulatorPort(Protocol):
 
     def run_until(self, simulation_time: float) -> None: ...
 
+    def stop(self) -> None: ...
+
     def shutdown(self) -> None: ...
 
 
@@ -41,6 +43,7 @@ class VissimComAdapter:
 
     def __init__(self, vissim_com):
         self._vissim = vissim_com
+        self._previous_runs = set()
 
     @property
     def _simulation(self):
@@ -55,6 +58,7 @@ class VissimComAdapter:
         coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim quick mode setup failed', self._vissim.Graphics.SetAttValue, 'QuickMode', True)
 
     def configure_run(self, seed: int, simulation_period: float) -> None:
+        self._previous_runs = self._run_numbers()
         coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'RandSeed', seed)
         coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'SimPeriod', simulation_period)
         coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim run parameters setup failed', self.configure, 'UseAllCores', True)
@@ -88,6 +92,19 @@ class VissimComAdapter:
 
     def set_signal_state(self, signal_group_com, state: int) -> None:
         self.set_attribute(signal_group_com, 'SigState', state)
+
+    def _run_numbers(self):
+        runs = self.get_child(self.get_network(), 'SimulationRuns')
+        return {number for (number,) in self.read_attributes(runs, ('No',))}
+
+    def stop(self) -> None:
+        coded_call(ErrorCode.VISSIM_RUN, 'Vissim simulation stop failed', self._simulation.Stop)
+        # KEEPALL でも保存済みの中間回だけを破棄する。開始前の履歴には触れない。
+        added = self._run_numbers() - self._previous_runs
+        if len(added) == 1:
+            runs = self.get_child(self.get_network(), 'SimulationRuns')
+            run = coded_call(ErrorCode.VISSIM_LOOKUP, 'Simulation run lookup failed', runs.ItemByKey, added.pop())
+            coded_call(ErrorCode.VISSIM_CONFIGURE, 'Simulation result cleanup failed', runs.RemoveSimulationRun, run)
 
     def shutdown(self) -> None:
         coded_call(ErrorCode.VISSIM_CONFIGURE, 'Vissim shutdown failed', self._vissim.Exit)
@@ -175,6 +192,9 @@ class FakeAdapter:
 
     def run_until(self, simulation_time: float) -> None:
         self.simulation_time = simulation_time
+
+    def stop(self) -> None:
+        self.simulation_time = 0.0
 
     def shutdown(self) -> None:
         self.closed = True

@@ -78,10 +78,13 @@ class DelayMeasurement(Object):
 
     def _initProps(self, attributes):
         self.id = attributes['No']
-        self.record_list = []
-        self.record_df = None
         self.type_link_map = {}
         self.time_step = self.network.simulation.get('time_step')
+        self.resetEpisode()
+
+    def resetEpisode(self):
+        self.record_list = []
+        self.record_df = None
         return
 
     def _initRelations(self):
