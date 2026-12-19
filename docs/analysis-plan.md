@@ -73,11 +73,11 @@
 
 | 分類 | 今ある図 | 足りない図（★: 優先して作りたいもの） |
 | --- | --- | --- |
-| A. 総合性能 | 箱ひげ図，棒グラフ，1 位の回数 | ⬜ ★基準手法（SCOOT など）に対する改善率の図（計算はしているが描いていない），⬜ 手法どうしの散布図（同じシナリオの 2 手法を x・y にとる） |
-| B. 条件への依存 | なし（`weight_comparison` は作り方が残っていない） | ⬜ ★流入量を横軸にした指標の折れ線（手法別），⬜ ★パラメータを変えたときの比較（`weight_comparison` の一般化），⬜ レイアウトの比較 |
+| A. 総合性能 | 箱ひげ図，棒グラフ，1 位の回数 | ✅ ★基準手法に対する改善率（`a_improvement`），✅ 同じシナリオの手法どうしの散布図（`a_scatter`） |
+| B. 条件への依存 | なし（`weight_comparison` は作り方が残っていない） | ✅ ★流入量を横軸にした指標の折れ線（手法別，`b_sweep`），⬜ ★パラメータを変えたときの比較（`weight_comparison` の一般化），⬜ レイアウトの比較 |
 | C. 時間変化 | 道路網・交差点・道路・車線の時系列，2 指標の軌跡 | ✅ 単位（道路網・交差点・道路・車線）を引数で選べる 1 つの時系列図にまとめる（`c_time_series`），⬜ 手法の差の時系列 |
 | D. 空間の違い | なし（交差点ごとの値は箱ひげ図の点として出るだけ） | ✅ ★交差点 × 手法のヒートマップ（`d_heatmap`。値そのもの，または基準手法に対する変化率。`scale: network` ではシナリオ × 手法），⬜ 道路網の上に交差点の値を色で示す図（`intersections.csv` の `name` を格子の位置として使えるか要確認） |
-| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率（`phase_outflow` は提案手法と `drl_4phase` の比較だけ） | ✅ ★`phase_outflow` を任意の 2 手法の比較にし，状態を減らした `drl_macro` とも比べられるようにする（`e_phase_outflow`），⬜ ★フェーズの推移の帯グラフ（時刻ごとにどのフェーズだったか），⬜ フェーズの切り替え回数・継続時間の分布，⬜ 青時間の割合（`green_rate_comparison` を作り直す） |
+| E. 制御の振る舞い | フェーズの割合，フェーズごとの流出率（`phase_outflow` は提案手法と `drl_4phase` の比較だけ） | ✅ ★`phase_outflow` を任意の 2 手法の比較にし，状態を減らした `drl_macro` とも比べられるようにする（`e_phase_outflow`），✅ ★フェーズの推移の帯グラフ（`e_phase_timeline`），✅ フェーズの切り替え回数・継続時間の分布（`e_phase_distribution`），⬜ 青時間の割合（`green_rate_comparison` を作り直す） |
 | F. 学習過程 | 報酬の推移 | ⬜ ★学習の記録（`session.csv` の待ち行列長・更新間隔・エポック数，`epsilon_record.csv`。`training_record` を作り直す），⬜ `active_phases.csv` の推移 |
 | G. 計算コスト | MPC の計算時間の分布 | ⬜ 手法ごとの計算時間の比較（DRL の推論時間は `calc_time.csv` に保存済み。SCOOT・Max-Pressure は保存していない） |
 | 表 | 統計量，順位，外れ値，報酬の統計量 | ✅ 論文用の表（平均 ± 標準偏差，改善率）を LaTeX でも出せるようにする（`stats` の `tex`） |
@@ -105,6 +105,7 @@ analysis/
 │   ├── a_bar.py
 │   ├── a_num_best.py
 │   ├── a_improvement.py
+│   ├── a_scatter.py
 │   ├── b_sweep.py
 │   ├── c_time_series.py
 │   ├── c_trajectory.py
@@ -112,6 +113,8 @@ analysis/
 │   ├── e_phase_share.py
 │   ├── e_phase_outflow.py
 │   ├── e_phase_timeline.py
+│   ├── e_phase_distribution.py
+│   ├── phase_runs.py       # E の帯グラフと分布で共通の区間抽出
 │   ├── f_reward.py
 │   ├── f_training_record.py
 │   └── g_calc_time.py
@@ -373,7 +376,7 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 | ✅ | 2 | レポートとコマンドを作り，A（箱ひげ図・棒・1 位の回数）を移す | `analysis run` で今と同じ図が出る（済: 2026-12-12。下の「段階 2 の結果」） |
 | 🔶 | 3 | C・E・F・G の今ある図を移す。時系列を 1 つにまとめる | 今のスクリプトの図をすべて新しい仕組みで作れる（図は作れる。旧スクリプトとの見比べが残り） |
 | ⬜ | 4 | `misc/analysis/` の描画スクリプトを消す。入力の作成の道具を `misc/tools/` に移す | — |
-| ⬜ | 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
+| 🔶 | 5 | 足りない図（★）を作る。B・D を優先 | `all.yaml` で全分類の図が出る |
 | ⬜ | 6 | skill を作り，`experiment-runner` を書き換える | Claude が skill を使って図を作れる |
 
 ✅: 済，🔶: 途中，⬜: 未着手（2026-12-19 時点）
@@ -456,6 +459,19 @@ uv run pytest
 段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
 
 - 2026-12-19: D の `d_heatmap` を作った。`single_7-4-1`（交差点 × 手法，レイアウト × 流入 × 指標ごと）と `multiple_9-4-1`（シナリオ × 手法，指標ごと）に，SCOOT に対する変化率で足した。`value: change` では，指標の良い向きによらず良くなったほうを青にする。9-4-1 系は 84 シナリオで縦に長い図になる（行が多いと図を縦に伸ばす）。
+
+#### 段階 5 で追加した A・B・E の図（2026-12-19）
+
+`single_7-4-1` と `multiple_9-4-1` に追加した。次のコマンドで新しい図だけを別の出力先に作れる。
+
+```bash
+uv run python -m analysis run single_7-4-1 --only a_improvement,a_scatter,b_sweep,e_phase_timeline,e_phase_distribution --output-dir data/analysis/reports/bae/single_7-4-1
+uv run python -m analysis run multiple_9-4-1 --only a_improvement,a_scatter,b_sweep,e_phase_timeline,e_phase_distribution --output-dir data/analysis/reports/bae/multiple_9-4-1
+```
+
+- **A**　`baseline` は両レポートで `scoot_legacy`（省略時はデータのある先頭の手法）。手法・指標ごとに同じレイアウト・流入・交差点で両方に値がある組を使う。複数の設定が当てはまるときは先に平均し，`network` では共通の交差点を平均する。散布図の横軸が基準，破線が同値。改善率は平均値の差を基準平均の絶対値で割った百分率で，小さいほうが良い指標は符号を反転する。改善は常に正。基準平均が 0 の組は除く。`data.csv` に比較に使った件数と両方の平均を残す。
+- **B**　`x: inflow` は `balanced_数字` だけを流入量の数値順に並べる。`layout_groups` は表示名とレイアウトのパターンの対応で，両レポートでは分岐長 50 m・30 m 別に平均を描く。省略すると全レイアウトをまとめる。
+- **E**　`phase_series` は交差点の CSV の時刻とフェーズだけを読む。1 行を時刻から `sim.time_step` 秒間とし，同じ実験・交差点で連続する同一フェーズを 1 区間とする。欠測をまたいだ切り替えは数えない。帯グラフは交差点 5 を例に選び，色はフェーズ番号，黒は全赤（0）。分布は全交差点を対象に，実験・交差点ごとの切り替え回数（全赤への出入りを含む）と区間ごとの継続秒数（全赤を除く）を累積分布で示す。
 
 #### 段階 3 で見つけた怪しい挙動（2026-12-19）
 
