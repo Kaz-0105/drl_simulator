@@ -3,7 +3,7 @@
 `misc/analysis/` の集計・描画スクリプトを整理し，足りない図を補い，まとめて作り直せるようにするための設計案。
 
 - 作成日: 2026-12-12
-- 状態: 段階 3 の実装済み（unit test 144 件成功，2026-12-12）。実データでの描画結果の目視比較は未実施。未決事項は末尾の「決めること」
+- 状態: 段階 3 の途中（図・表のコードは作成済み。残りは「段階 3 の引き継ぎ」）。未決事項は末尾の「決めること」
 - 対象: `develop`（6c9540718）時点の `misc/analysis/`，`libs/figure_config.py`，`config/figure_config.yaml`
 - 関連: [testing-plan.md](testing-plan.md)，[refactoring-plan.md](refactoring-plan.md)
 
@@ -382,6 +382,47 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 - G: 保存済みの `calc_time.csv` を読む計算時間分布を追加した。
 - `all.yaml` の全図・表展開、実データの dry-run と C/E/F/G の描画を確認した。目視で軸・凡例を調整済み。旧スクリプトの図との直接比較は未実施。
 - 確認: `pytest tests/unit/analysis -q` → 144 passed。
+
+### 段階 3 の引き継ぎ（2026-12-19）
+
+ブランチ `analysis-stage3`（origin に push 済み）。2026-12-19 に `origin/develop`（26bc85f22）の上に載せ直し，`uv run pytest` は 508 passed。
+
+段階 3 の終わりの条件（今のスクリプトの図をすべて新しい仕組みで作れる）はまだ満たしていない。残りは次の順に進める。
+
+1. **段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。** `analysis/plots/{c_time_series,c_trajectory,e_phase_outflow,e_phase_share,f_reward,g_calc_time}.py` と `analysis/tables/{ranking,reward_stats}.py` は，1 行に複数の文を `;` でつないで詰め込んでいて，docstring・コメント・`options` の説明もほとんどない。`a_box.py` と同じ形（1 文 1 行，`options` に説明のコメント，`plots/common.py` の関数を使う）に直す。テストは `tests/unit/analysis/test_plots_series.py`。
+2. **C・E・F・G の図を作るレポートを書く。** 今は `all.yaml`（既定の設定で全部作る確認用）しかない。旧スクリプトの `config.yaml` と同じ手法・レイアウト・流入・軸名を指定したレポートを `config/analysis/reports/` に足す。対応は次のとおり。
+
+   | 旧スクリプト | 新しい図・表 |
+   | --- | --- |
+   | `performance_metric_time_series_plots/*` | `c_time_series`（`scale` で道路網・交差点・道路・車線を選ぶ） |
+   | `performance_trajectory_plots/multiple_intersection` | `c_trajectory` |
+   | `phase_distribution` | `e_phase_share` |
+   | `phase_outflow` | `e_phase_outflow` |
+   | `reward_transition`，`reward_transition2`（macro と proposed の比較） | `f_reward` |
+   | `calc_time_cdf_plots` | `g_calc_time` |
+   | `performance_metric_ranking` | `ranking`（表） |
+   | `reward_stats` | `reward_stats`（表） |
+
+3. **旧スクリプトの図と見比べる。** 段階 2 と同じく，実データで旧スクリプトと新しいレポートの両方を作り，値・軸・凡例を比べて，違いを「段階 3 の結果」に書く。`--data-dir ../simulator_drl/data` で本体の `data/` を使う。
+4. 終わったら，この文書の「状態」と進め方の表の段階 3 を「済」にし，`develop` にマージする。
+
+段階 3 とは別の内容で，このブランチに別のコミットとして入っているもの（develop に入れる前に扱いを決める）:
+
+- `config: 図の体裁を論文向けの大きさにする`（`config/figure_config.yaml`）: 16×9 インチ・文字 32 から 7.2×4.8 インチ・文字 9 などに変えた。旧スクリプトの図にも掛かるので，3 の見比べの前に `git revert` するか，見比べは図の大きさの違いを無視して行う。段階 3 から外して別のブランチに移すのがよい。
+- `docs: Vissim から追加で取るデータの計画を追加`（`docs/vissim-additional-data-plan.md`）: 分析の段階 3 とは独立した計画。別のブランチに移してもよい。
+
+別の PC で続けるとき:
+
+```bash
+# メインの作業ディレクトリで
+git fetch origin
+git worktree add ../simulator_drl-worktrees/analysis-stage3 analysis-stage3
+cd ../simulator_drl-worktrees/analysis-stage3
+uv sync
+uv run pytest
+```
+
+- 3 の見比べには，git 管理外の `data/performance_metrics` と `data/drl` が要る。別の PC になければコピーする。一覧表のキャッシュ（`data/analysis/.cache/catalog.pkl`）は自動で作り直されるので，コピーしなくてよい。
 
 段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
 
