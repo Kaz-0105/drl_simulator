@@ -418,7 +418,12 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
    - `ranking` の旧設定は移動ボーナス 0.3 の DRL（`drl_micro`・`drl_macro`）を指しているので，`single_7-4-1` に `drl_micro_m03`・`drl_macro_m03` を定義した（`drl_macro_m03` は 1 シナリオ分しかない）。旧スクリプトは保存された設定にある `num_phases` が分析用の設定になく，DRL を 1 件も読めていないはず。
    - 学習のときの `config.yaml` には `num_phases` がない（`shape` で決まる）ので，`drl_training` では `drl_proposed` を状態だけで定義し直した。`drl_4phase` は `config_4` を 4 フェーズで動かしたもので，学習の記録は `drl_proposed` と同じ。
    - `phase_distribution` の旧設定にある 17 フェーズの MPC は 7-4-1 系に結果がないので，`e_phase_share` に出ない。
-   - 図を見て気づいた，レポートでは直せない体裁の違い（3 の見比べで直す）: 凡例の題が列名のまま（`series`，`phase_type`，`inflow`），`f_reward` の `hue: inflow` で `labels.inflows` が効かない，`c_time_series` の `road`・`lane` で横軸が `time`・2 枚目以降の縦軸が `value`，`e_phase_outflow` の縦軸が `value` で `phase_type` の並び順が図ごとに違う。
+   - 図を見て気づいた，レポートでは直せない体裁の違い（3 の見比べで直す）: 凡例の題が列名のまま（`series`，`phase_type`，`inflow`，`method_label`），`f_reward` の `hue: inflow` で `labels.inflows` が効かない，`c_time_series` の `road`・`lane` で横軸が `time`・2 枚目以降の縦軸が `value`，`e_phase_outflow` の縦軸が `value` で `phase_type` の並び順が図ごとに違う。
+
+   **偽のデータでレポートを確かめる仕組み（2026-12-19）。** 実データ（特に `data/drl`）がない PC でも図を見られるように，[analysis/mock.py](../analysis/mock.py) を足した。
+   - 偽のデータの作り方: レポートの図・表ごとに，使う手法 × レイアウト × 流入の結果を作る。`config.yaml` は手法の `where`（共通の `where`・`where_for` を重ねたもの）から逆に作るので，レポートを書き換えても偽のデータは直さなくてよい。値は乱数で，手法ごとに差を付けてある。
+   - `uv run python -m analysis mock [レポート ...]`: レポートごとに偽のデータを `data/analysis/mock/data/<レポート>/` に作り，図・表を `data/analysis/mock/reports/<レポート>/` に出す。すべての図を並べた `data/analysis/mock/reports/index.md` を VS Code のプレビューで見る。すべてのレポートで 2 分ほど。
+   - [tests/integration/test_analysis_reports.py](../tests/integration/test_analysis_reports.py): すべてのレポートで，手法ごとに結果が選べること（条件が満たせる）と，1 つのシナリオに複数の結果が当てはまらないことを普段のテストで確かめる。図・表を最後まで作るのは `slow`（`uv run pytest -m slow tests/integration/test_analysis_reports.py`，30 秒ほど）。
 
 3. **旧スクリプトの図と見比べる。** 段階 2 と同じく，実データで旧スクリプトと新しいレポートの両方を作り，値・軸・凡例を比べて，違いを「段階 3 の結果」に書く。`--data-dir ../simulator_drl/data` で本体の `data/` を使う。
 4. 終わったら，この文書の「状態」と進め方の表の段階 3 を「済」にし，`develop` にマージする。
