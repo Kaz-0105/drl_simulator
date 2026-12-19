@@ -88,3 +88,39 @@ def test_loadCatalog_refresh_ignores_cache(data_dir, tmp_path):
     pd.to_pickle(cached, cache_path)
 
     assert len(loadCatalog(data_dir, cache_path, refresh=True)) == len(full)
+
+
+def test_scanCatalog_adds_drl_sessions(full_catalog):
+    sessions = full_catalog[full_catalog['source'] == 'drl_session']
+
+    assert len(full_catalog) == 2 * 2 * 4 * 2 + 2
+    assert list(sessions['config_id']) == [1, 2]
+    assert (sessions['control_method'] == 'drl').all()
+    assert sessions['layout'].isna().all() and sessions['intersection'].isna().all()
+    assert all(path.endswith(os.path.join('drl', 'simulator_1', f"config_{c}")) for path, c in zip(sessions['path'], [1, 2]))
+    assert set(sessions['cfg.state.vehicle.position']) == {True, False}
+    assert (sessions['sim.time_step'] == 2).all()
+
+
+def test_scanCatalog_keeps_ids_as_integers_with_sessions(full_catalog):
+    metrics = full_catalog[full_catalog['source'] == 'metrics']
+
+    assert metrics['intersection'].tolist() == [int(i) for i in metrics['intersection']]
+    assert str(full_catalog['intersection'].dtype) == 'Int64'
+
+
+def test_scanCatalog_skips_drl_configs_without_session(data_dir):
+    from tests.helpers.analysis_data import writeYaml
+    writeYaml(data_dir / 'drl' / 'simulator_1' / 'config_9' / 'config.yaml', drlConfig(True, 17))
+
+    assert (scanCatalog(data_dir)['source'] == 'metrics').all()
+
+
+def test_loadCatalog_notices_new_sessions(data_dir, tmp_path):
+    from tests.helpers.analysis_data import buildFakeSessions
+    cache_path = tmp_path / 'catalog.pkl'
+    first = loadCatalog(data_dir, cache_path)
+
+    buildFakeSessions(data_dir)
+
+    assert len(loadCatalog(data_dir, cache_path)) == len(first) + 2
