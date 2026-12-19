@@ -45,6 +45,22 @@ def presentMethods(df: pd.DataFrame, spec) -> list:
     return [m.name for m in spec.methods if m.name in present]
 
 
+def pairedValues(values: pd.DataFrame, spec) -> pd.DataFrame:
+    """同じ交差点で基準と比較手法の両方に値がある組だけを残す。重複設定は先に平均する。"""
+    methods = presentMethods(values, spec)
+    baseline = spec.options['baseline'] or methods[0]
+    if baseline not in methods:
+        raise ValueError(f"baseline にデータのある手法を指定してください: {baseline}")
+    keys = ['layout', 'inflow', 'intersection', 'metric']
+    long = longValues(values, spec.metrics, 'intersection')
+    means = long.groupby(['method'] + keys, observed=True, as_index=False)['value'].mean()
+    reference = means[means['method'] == baseline][keys + ['value']].rename(columns={'value': 'reference'})
+    pairs = means[means['method'] != baseline].merge(reference, on=keys, how='inner')
+    if spec.scale == 'network':
+        pairs = pairs.groupby(ID_COLUMNS['network'] + ['metric'], observed=True, as_index=False)[['reference', 'value']].mean()
+    return pairs.assign(baseline=baseline)
+
+
 def valueLimits(values: pd.Series, top_margin: float) -> tuple:
     """値がすべて 0 以上なら下端を 0 にし，上端に余白をとる。負の値があれば matplotlib に任せる。"""
     low, high = values.min(), values.max()

@@ -1,7 +1,7 @@
 """一覧表の行から，結果のファイルを読み込む。
 
     loadScenarioValues  交差点ごとの要約値（requires: summary）
-    loadSeries          時系列などをそのまま縦に積んだもの（requires: time_series / road_series / calc_time / session）
+    loadSeries          時系列などをそのまま縦に積んだもの（requires: time_series / phase_series / road_series / calc_time / session）
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -72,6 +72,9 @@ def _readIntersection(row, requires: str) -> list:
                 road_df = pd.read_csv(csv).drop(columns=['time'], errors='ignore').add_suffix(f'_road{road}')
                 base = pd.concat([base.reset_index(drop=True), road_df.reset_index(drop=True)], axis=1)
         frames = [base]
+    elif requires == 'phase_series':
+        phases = pd.read_csv(path / 'performance_metrics.csv', usecols=lambda c: c in ('time', 'phase'))
+        frames = [phases] if 'phase' in phases else []
     elif requires == 'road_series':
         frames = []
         for road_dir in sorted(path.glob('road_*'), key=lambda p: int(p.name.split('_')[1])):
@@ -107,6 +110,7 @@ def loadSeries(selected: pd.DataFrame, requires: str, layouts: list = None, infl
 
     requires:
         time_series   intersection_*/performance_metrics.csv（交差点ごとの時系列）
+        phase_series  同じ CSV の time と phase だけ（phase のない結果は飛ばす）
         road_series   intersection_*/road_*/performance_metrics.csv（道路ごと。road 列を足す）
         calc_time     intersection_*/calc_time.csv（value 列を calc_time にする。ファイルがなければ飛ばす）
         session       drl/simulator_*/config_*/session/session.csv（学習の記録。layouts・inflows で絞る）
