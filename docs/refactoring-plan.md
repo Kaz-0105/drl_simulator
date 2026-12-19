@@ -5,7 +5,7 @@
 
 - 作成日: 2026-12-12
 - 対象: `develop`（f0e996815）時点のコード
-- 進捗: 「進め方」の 1（安全網），2（A-3, B-6），3（B-1 / B-2）は実施済み。C（COM 呼び出しのポート化と A-2 の初期化時の一括取得）も実施済み（2026-12-19，スモークテストで develop と照合）。次は A-1。
+- 進捗: 「進め方」の 1（安全網），2（A-3, B-6），3（B-1 / B-2）は実施済み。C（COM 呼び出しのポート化と A-2 の初期化時の一括取得）も実施済み（2026-12-19，スモークテストで develop と照合）。A-1 も実施済み（2026-12-19）。
 
 ## 方針
 
@@ -16,23 +16,23 @@
 
 ## A. 高速化
 
-### A-1. エピソードごとに Vissim を起動し直している（初期化で最も重い）
+### A-1. エピソード間で Vissim と道路網を再利用する
 
-- [ ] 未実施（次に着手する）
+- [x] 実施済み（2026-12-19）
 
-[objects/vissim.py](../objects/vissim.py) の `_activate` / `_deactivate` は，エピソードのたびに次の処理をしている。
+[objects/vissim.py](../objects/vissim.py) で `Vissim.run()` ごとに一度だけ COM に接続し，ネットワークとレイアウトを読み込む。連続回数の上限は設けず，既存の学習終了条件に従う。通常終了時も例外時も最後に `Exit()` を呼ぶ。
 
-- `win32com.client.Dispatch` で Vissim を起動 → `LoadNet` / `LoadLayout` → 終了時に `Exit`
-- [objects/network.py](../objects/network.py) の `activate` で，全オブジェクト（Link / Lane / Road / 計測器 など）を作り直す
+- 次のエピソードがあるときだけ，保存後に [VissimComAdapter](../objects/simulator_port.py) で `Simulation.Stop()` を実行する。`KEEPALL` で評価 DB が増え続けないよう，実行前後の `SimulationRuns` の差分が 1 件のとき，その回だけを `RemoveSimulationRun` で取り除く。既存の履歴と最終回は削除しない。
+- [Simulation](../objects/simulation.py) は次の開始時に時刻が 0 に戻ったことを確認し，シード・実行時間・評価条件を設定する。
+- [Network](../objects/network.py) は道路網と COM 参照を保持し，記録・車両データ・信号予定・制御器への参照をリセットする。設定再読込時は道路網を再構築する。毎回，流入量と右左折率を適用し，制御器を作り直す。DRL のモデルやバッファは従来どおり `SharedResources` で引き継ぐ。交差点に前回の `master_agent` が残ると，次の回で学習器が作られず，学習と終了判定が動かなくなるので注意。
 
-道路網の形（どのリンクがどの道路・交差点に属するか）はエピソード間で変わらない。
+#### 確認結果（Vissim 2021.00-13）
 
-| 案 | 内容 | 備考 |
-| --- | --- | --- |
-| 案1 | 形の情報（ID の対応関係）だけを1回目に作ってキャッシュし，2回目以降は COM オブジェクトの取り直しと記録のリセットだけにする | 小さく始められる |
-| 案2 | Vissim を終了せず，`Simulation.Stop()` と `RandSeed` の再設定だけで次のエピソードに入る | 効果は大きい |
-
-> **要確認**: 毎回起動し直しているのが Vissim のメモリリークや不安定さを避けるためであれば，案2は採用せず案1のみとする。
+- 変更前の `26775208b` と比較。7-4-1，balanced_800，DRL 新規学習（CPU，60 秒 × 3 回，乱数固定，1 worker）で，信号・待ち行列・遅延・通過台数の各ステップ，学習セッション，モデル・ターゲットモデル・optimizer の保存値が一致した。2・3 回目の準備時間は 53.68 / 43.72 秒から 7.48 / 7.58 秒になった（前回終了処理を含む，単発計測）。評価 DB は 3 個から 1 個になった。
+- 7 worker の試行では 2 回目にランダム探索の行動が分かれた。並列実行時の乱数の割り当て順は固定していない。既存の DRL test 用モデル `simulator_1/config_3` はこの環境になく，学習済みモデルでの比較は未実施。
+- [連続実行テスト](../tests/vissim/test_repeated_episodes.py) は `uv run pytest -m vissim tests/vissim/test_repeated_episodes.py` で実行する。1-4-1 の SCOOT で seed を 1 → 2 → 1 と変え，同じ seed の CSV が一致することを確認する。
+- 7-4-1，balanced_800，100 秒の MPC と SCOOT で，各 35 ファイルの `performance_metrics.csv` が変更前と一致した。
+- 1-4-1 で seed 1 と 2 を交互に使う SCOOT を 30 回連続で実行し，seed ごとに CSV が一致した。30 秒ずつの試行は他の検証が重なり後半が遅くなったため，A-1 の実機検証を直列にして 12 秒ずつ再計測した。再計測の 2〜11 回目と 21〜30 回目の中央値は，準備 1.35 → 1.40 秒，実行 3.70 → 3.45 秒，Vissim のワーキングセット 882.7 → 891.0 MiB，Python 608.5 → 608.8 MiB。各回の実行中に `SimulationRuns` が 1 件であることを確認した。長時間のメモリ使用量の推移は未確認。
 
 ### A-2. 初期化中の COM 呼び出しが細かい
 
@@ -153,4 +153,4 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 - [x] 安全網: 変更前後の結果は，Vissim のスモークテスト（`uv run pytest -m vissim tests/vissim --smoke-save=<dir>` / `--smoke-baseline=<dir>`）で比べる。以前は [misc/baseline/run_baseline.sh](../misc/baseline/run_baseline.sh) と [misc/baseline/compare.py](../misc/baseline/compare.py) を使っていた。各ステップの状態量は，Vissim を使わない特性テスト（`tests/unit/`）で固定している。
 
 1. [x] **C**: `SimulatorPort` を入れ，COM 呼び出しをアダプタに集める（A-2 もここで対応）。実施済み（2026-12-19）
-2. [ ] **A-1**: エピソード間でのオブジェクトの使い回し。
+2. [x] **A-1**: エピソード間でのオブジェクトの使い回し。
