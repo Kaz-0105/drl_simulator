@@ -5,7 +5,7 @@
 - 作成日: YYYY-MM-DD
 - 状態: 計画中 ／ 実装中（方針 N の途中。次は〇〇）／ 完了（YYYY-MM-DD）
 - ブランチ: `<Issue番号>-<説明>`（作成元 `develop` の <コミット>）
-- 関連: Issue #<番号>，[関連する計画](xxx-plan.md)
+- 関連: Issue #<番号>，[関連する設計](xxx.md)，[関連するメモ](../todo/xxx.md)
 
 ## 目的
 
@@ -52,7 +52,7 @@
 - [ ] （挙動が変わりうる場合）smoke を before と比べる（`uv run pytest -m vissim tests/vissim --smoke-baseline=<dir>`）
 - [ ] ドキュメント（CLAUDE.md，README，`layout/README.md` など）を直す
 - [ ] `develop` にマージして push し，worktree とブランチを削除する
-- [ ] 「状態」を完了にする
+- [ ] 「状態」と `docs/design/README.md` の進捗を完了にする
 
 ## 決めること
 
