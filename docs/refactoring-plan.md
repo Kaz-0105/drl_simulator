@@ -18,6 +18,8 @@
 
 ### A-1. エピソードごとに Vissim を起動し直している（初期化で最も重い）
 
+- [ ] 未実施（次に着手する）
+
 [objects/vissim.py](../objects/vissim.py) の `_activate` / `_deactivate` は，エピソードのたびに次の処理をしている。
 
 - `win32com.client.Dispatch` で Vissim を起動 → `LoadNet` / `LoadLayout` → 終了時に `Exit`
@@ -34,6 +36,8 @@
 
 ### A-2. 初期化中の COM 呼び出しが細かい
 
+- [x] 実施済み（2026-12-19。C の「進捗」を参照）
+
 - 要素ごとに `AttValue('No')` を呼んでいる。`com.Lane.Link.AttValue('No')` のような `.` の連鎖は，`.` ごとに COM の往復が発生する。
   - 例: [objects/signal_heads.py](../objects/signal_heads.py)（`SignalHead._connectObjects`），[objects/data_collections.py](../objects/data_collections.py)（`DataCollectionPoint._connectObjects`），[objects/queue_counters.py](../objects/queue_counters.py)
 - [objects/links.py](../objects/links.py) の `Links._initElements` は，同じリンクの `AttValue('No')` を最大3回呼んでいる。
@@ -42,7 +46,7 @@
 
 ### A-3. 毎ステップの処理の残り
 
-- `Link._getVehicleDataFromVissim` で，`Net.Vehicles` から全車両を一括で取ってリンクごとに振り分ける案（未実施）。`sort_values` が安定ソートでないため，取得順が変わると同じ位置の車両の並びが変わるおそれがある。取得順が同じかを実機で確かめてから行う。
+- [ ] `Link._getVehicleDataFromVissim` で，`Net.Vehicles` から全車両を一括で取ってリンクごとに振り分ける案（未実施）。`sort_values` が安定ソートでないため，取得順が変わると同じ位置の車両の並びが変わるおそれがある。取得順が同じかを実機で確かめてから行う。
 
 ---
 
@@ -50,17 +54,20 @@
 
 ### B-1. 制御器側の `upper_object.__class__.__name__ == '...'` による分岐
 
-道路網の Container の分岐は `NetworkBuilder`（[objects/network_builder.py](../objects/network_builder.py)）でなくした。制御器側（`LocalAgents`，`MpcControllers`，`ProtoQNet`）の分岐が残っている。制御器の作成を整理するときにあわせて行う。
+- [x] 道路網の Container の分岐は `NetworkBuilder`（[objects/network_builder.py](../objects/network_builder.py)）でなくした。
+- [ ] 制御器側（`LocalAgents`，`MpcControllers`，`ProtoQNet`）の分岐が残っている。制御器の作成を整理するときにあわせて行う。
 
 気づいた点（未修正）:
 
-- `Road.inflow_volume` は，道路のリンクを順に見て `input_volume` で上書きしているため，右折リンクの `None` が最後に残る。どこからも読まれていないので，スナップショットでは今の値のまま固定している。
-- `layout/legacy/` の 9-3-1，9-5-1，4-4-2 などは古い形式（`link_input_tags.csv`）のままで，今の `Config` では読めない。三差路・五差路の道路網のテストは，これらを今の形式に直してから行う。
+- [ ] `Road.inflow_volume` は，道路のリンクを順に見て `input_volume` で上書きしているため，右折リンクの `None` が最後に残る。どこからも読まれていないので，スナップショットでは今の値のまま固定している。
+- [ ] `layout/legacy/` の 9-3-1，9-5-1，4-4-2 などは古い形式（`link_input_tags.csv`）のままで，今の `Config` では読めない。三差路・五差路の道路網のテストは，これらを今の形式に直してから行う。
 
 ### B-3. 全オブジェクトが `config` / `executor` / `network` / `com` を持っている
 
 どこからでも何にでも手が届く「サービスロケーター」の状態になっている。
 依存が見えにくく，Vissim なしでのテストもできない。各オブジェクトには必要なものだけを渡す。
+
+- [ ] 未実施（COM 呼び出しは C でアダプタに集めたが，`config` / `executor` / `network` などはまだ全オブジェクトが持っている）
 
 ### B-4. `control_method` による分岐が各所に重複している
 
@@ -69,18 +76,20 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 
 **改善案**: 制御手法ごとの設定を1か所にまとめる（`maxlen` を返す関数を1つだけにする，制御手法名 → クラスの対応表を作る，など）。
 
+- [ ] 未実施
+
 ### B-5. 安全性の問題
 
-- [libs/container.py](../libs/container.py) の `__getitem__` と `delete` が `KeyError` を握りつぶして `None` を返す（`print` するだけ）。そのため，エラーが離れた場所で `AttributeError` として出る。
+- [ ] [libs/container.py](../libs/container.py) の `__getitem__` と `delete` が `KeyError` を握りつぶして `None` を返す（`print` するだけ）。そのため，エラーが離れた場所で `AttributeError` として出る。
 - [libs/executor.py](../libs/executor.py)
-  - `futures` リストを全体で共有していて，スレッドセーフではない。
-  - `wait()` は他の呼び出し元が積んだ future まで待つ。worker の中から呼ぶとデッドロックする（現状は呼ばれていない）。
-  - GIL があるので，小さい pandas 処理をスレッドに分けると逆に遅くなる可能性がある。計測してから判断する。
+  - [ ] `futures` リストを全体で共有していて，スレッドセーフではない。
+  - [ ] `wait()` は他の呼び出し元が積んだ future まで待つ。worker の中から呼ぶとデッドロックする（現状は呼ばれていない）。
+  - [ ] GIL があるので，小さい pandas 処理をスレッドに分けると逆に遅くなる可能性がある。計測してから判断する。
 
 ### B-6. 残り
 
-- 設定ファイルの監視: `Config`（`config/` を監視）と `ConfigChangeHandler`（`layout/` を監視）の 2 つの watchdog を 1 つにまとめる（未実施）。
-- `control_method: bc`（MPC のデータから DNN を学習する行動クローン）: **復旧も削除もせず，コードを残す**（2026-12-12 決定）。Config で受け付けるようには直さないが，各所の分岐と `bc_agent.py` / `bc_buffers.py` は消さない。B-4 などで分岐をまとめるときも `bc` の分岐は移して残す。
+- [ ] 設定ファイルの監視: `Config`（`config/` を監視）と `ConfigChangeHandler`（`layout/` を監視）の 2 つの watchdog を 1 つにまとめる（未実施）。
+- [x] `control_method: bc`（MPC のデータから DNN を学習する行動クローン）: **復旧も削除もせず，コードを残す**（2026-12-12 決定）。Config で受け付けるようには直さないが，各所の分岐と `bc_agent.py` / `bc_buffers.py` は消さない。B-4 などで分岐をまとめるときも `bc` の分岐は移して残す。
 
 ---
 
@@ -101,8 +110,8 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 
 ### 取り入れる部分
 
-- **SimulatorPort / VissimComAdapter**: Vissim の COM 呼び出しをアダプタ1つに集める。一括取得（A-2, A-3）もここで実装するので，高速化と依存の低減を同時に進められる。
-- **FakeAdapter**: Vissim がなくても，初期化と紐づけの単体テストを書けるようにする。リファクタで壊していないかを確かめる安全網になる。
+- [x] **SimulatorPort / VissimComAdapter**: Vissim の COM 呼び出しをアダプタ1つに集める。一括取得（A-2, A-3）もここで実装するので，高速化と依存の低減を同時に進められる。
+- [x] **FakeAdapter**: Vissim がなくても，初期化と紐づけの単体テストを書けるようにする。リファクタで壊していないかを確かめる安全網になる。
 
 ### 進捗
 
@@ -122,12 +131,12 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 - スモークテスト（`tests/vissim/test_smoke.py`，7-4-1・balanced_800・100 秒）で，develop（eacf23c90）とこのブランチ（develop を取り込んだ d00ebf700）を比べ，scoot・mpc の `performance_metrics.csv` が 35/35 ファイルずつ一致した。A-2 で出力は変わっていない。
 - mpc は，別に b76a60aee までの結果が基準（c9a52401f）と一致することも確かめている（200 秒，35/35 ファイル）。
 - 確かめていないこと:
-  - drl: 学習済みモデル（`data/drl/simulator_1/config_3`）がこのマシンになく，回していない。
-  - scoot の 0d5e3d692（基準と一致を確かめた最後のコミット）から develop までの変更（bbf525217 の NetworkBuilder，d4b9a04ef の layout の構成変更，4d2f6631a の config の構造変更，4736dcf03 の SimulatorPort）。スモークテストは 0d5e3d692 では動かない。必要になったら，0d5e3d692 の `run_baseline.sh` を 100 秒にして基準を取り直して比べる。
+  - [ ] drl: 学習済みモデル（`data/drl/simulator_1/config_3`）がこのマシンになく，回していない。
+  - [ ] scoot の 0d5e3d692（基準と一致を確かめた最後のコミット）から develop までの変更（bbf525217 の NetworkBuilder，d4b9a04ef の layout の構成変更，4d2f6631a の config の構造変更，4736dcf03 の SimulatorPort）。スモークテストは 0d5e3d692 では動かない。必要になったら，0d5e3d692 の `run_baseline.sh` を 100 秒にして基準を取り直して比べる。
 
 #### 残っている課題
 
-- **MPC の最適化がおかしいという報告の調査**: 原因は未特定。
+- [ ] **MPC の最適化がおかしいという報告の調査**: 原因は未特定。
   - わかっていること: 7-4-1・balanced_800・seed 1・200 秒では，このブランチの MPC の出力は基準（c9a52401f）と一致する（最適化 348 回すべて成功）。config.yaml の構造変更（4d2f6631a）の前後で mpc の設定値は同じ。
   - 次にやること: 症状（最適化の失敗・目的関数の値・遅れなど）と，回した条件（レイアウト・流入・時間・コミット）をユーザーに確かめ，その条件で再現させる。上の条件では差が出ないので，別のレイアウト（-nb など）や長い時間で起きている可能性がある。
 
@@ -141,7 +150,7 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 
 制御器を壊さない順に進める。
 
-- 安全網: 変更前後の結果は，Vissim のスモークテスト（`uv run pytest -m vissim tests/vissim --smoke-save=<dir>` / `--smoke-baseline=<dir>`）で比べる。以前は [misc/baseline/run_baseline.sh](../misc/baseline/run_baseline.sh) と [misc/baseline/compare.py](../misc/baseline/compare.py) を使っていた。各ステップの状態量は，Vissim を使わない特性テスト（`tests/unit/`）で固定している。
+- [x] 安全網: 変更前後の結果は，Vissim のスモークテスト（`uv run pytest -m vissim tests/vissim --smoke-save=<dir>` / `--smoke-baseline=<dir>`）で比べる。以前は [misc/baseline/run_baseline.sh](../misc/baseline/run_baseline.sh) と [misc/baseline/compare.py](../misc/baseline/compare.py) を使っていた。各ステップの状態量は，Vissim を使わない特性テスト（`tests/unit/`）で固定している。
 
-1. ~~**C**: `SimulatorPort` を入れ，COM 呼び出しをアダプタに集める（A-2 もここで対応）。~~ 実施済み（2026-12-19）
-2. **A-1**: エピソード間でのオブジェクトの使い回し。
+1. [x] **C**: `SimulatorPort` を入れ，COM 呼び出しをアダプタに集める（A-2 もここで対応）。実施済み（2026-12-19）
+2. [ ] **A-1**: エピソード間でのオブジェクトの使い回し。
