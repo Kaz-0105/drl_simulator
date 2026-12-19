@@ -5,7 +5,7 @@
 
 - 作成日: 2026-12-12
 - 対象: `develop`（f0e996815）時点のコード
-- 進捗: 「進め方」の 1（安全網），2（A-3, B-6），3（B-1 / B-2）は実施済み。C は COM 呼び出しをポート経由にする実装を進めた。テスト・基準結果との照合は未実施で，A-2 の初期化時一括取得も残っている。
+- 進捗: 「進め方」の 1（安全網），2（A-3, B-6），3（B-1 / B-2）は実施済み。C は COM 呼び出しのポート化と A-2（初期化時の一括取得）まで実装し，テストは通った。基準結果との照合が残っている（C の「進捗」の「未完了」を参照）。
 
 ## 方針
 
@@ -38,7 +38,7 @@
   - 例: [objects/signal_heads.py](../objects/signal_heads.py)（`SignalHead._connectObjects`），[objects/data_collections.py](../objects/data_collections.py)（`DataCollectionPoint._connectObjects`），[objects/queue_counters.py](../objects/queue_counters.py)
 - [objects/links.py](../objects/links.py) の `Links._initElements` は，同じリンクの `AttValue('No')` を最大3回呼んでいる。
 - **改善案**: コレクション単位の `GetMultiAttValues` / `GetMultipleAttributes` でまとめて取得し，辞書で引く。
-  - `'Lane\\Link\\No'` のような関係パス指定が Vissim 2021 で使えるかは，実機での確認が必要。
+  - `'Lane\\Link\\No'` のような関係パス指定が Vissim 2021 で使えるかは，実機での確認が必要。→ 2026-12-19 に使えることを確かめた（C の「進捗」を参照）。
 
 ### A-3. 毎ステップの処理の残り
 
@@ -108,7 +108,25 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 
 - `SimulatorPort` / `VissimComAdapter` に，ネットワーク読込，QuickMode，シミュレーション・評価設定，信号状態設定，実行，終了を追加した。`FakeAdapter` もこれらの操作をメモリ上で受け付ける。
 - ネットワーク構築時の列挙・関連付け，初期属性取得，毎ステップの一括取得，設定値の書き込みは `SimulatorPort` 経由になった。待ち行列と遅延値は複数属性を 1 回で取得する。`FakeAdapter` と記録 COM を使うトポロジー・単体テスト側もポートを通すようにした。
-- 各ドメインオブジェクトは COM 呼び出しを直接行わなくなったが，構築時の COM オブジェクト参照を保持し，アダプタへ渡している。初期化時の属性・関係をコレクション単位で一括取得する最適化，固定シードの baseline 比較，テスト実行は未完了。C の実装確認後に A-1 へ進む。
+- 各ドメインオブジェクトは COM 呼び出しを直接行わなくなったが，構築時の COM オブジェクト参照を保持し，アダプタへ渡している。
+- A-2（2026-12-19，ブランチ `refactoring-stage4`）: 初期化時の属性と関係（`Lane\Link\No` などの関係のパス）を，`NetworkBuilder` がコレクションごとに `GetMultipleAttributes` で一括取得するようにした。各要素のコンストラクタは取得済みの値を受け取る。7-4-1 で，要素ごとの読み込み約 12.4 秒が一括取得で約 2 ミリ秒になった。
+  - 複数の値を持つ関係（`VehTravTmMeas`，`DataCollectionPoints`）は `'1,2'` のようなカンマ区切りの文字列で返るので，`parseNumbers` で分ける。
+  - `SGs` からは `SigHeads` を一括取得できないので，`SignalHeads` の `SG\SC\No` と `SG\No` から信号群ごとの信号灯器を集める（`SG.SigHeads.GetAll()` と同じ順になることを 7-4-1・1-4-1 で確かめた）。
+  - `tests/fixtures/vissim_net/` の記録を新しい形式で取り直した。道路網のスナップショットは変わっていない。
+  - `SimulatorPort` から使われなくなった `get_attribute` / `get_count` を消した。
+- 不具合の修正（2026-12-19）: 4736dcf03 で `VissimComAdapter` を LoadNet の前に作るようになり，LoadNet 前に取った `Simulation` を使い続けていた。そのため develop（26bc85f22）では，起動直後にシミュレーション時刻の読み込みで `[VIS-007] ... SIMSEC` が出て，どの制御手法も動かなかった。`Simulation` を使うたびに取り直すように直した（b76a60aee。develop にはまだ入れていない）。
+- 基準結果を取るスクリプトが，4d2f6631a の config.yaml の新しいキー名に合っておらず，指定した手法でなく元の設定（drl）のまま回っていたので直した。
+
+#### 未完了（2026-12-19 時点）
+
+- **基準結果との照合**: 修正したスクリプトで mpc / scoot / drl を回し，`../_baseline/base-c9a52401f` と `compare.py` で比べる。
+  - 0d5e3d692（A-3 の後）までは mpc / scoot / drl とも基準と一致している。
+  - それより後の bbf525217（NetworkBuilder），d4b9a04ef（layout の構成変更），4736dcf03（SimulatorPort），今回の A-2 で出力が変わっていないかは未確認。
+- **MPC の最適化がおかしいという報告の調査**: 原因は未特定。
+  - わかっていること: 0d5e3d692 までは MPC の出力が基準と一致する（7-4-1・balanced_800・seed 1・200 秒。最適化 348 回すべて成功）。config.yaml の構造変更（4d2f6631a）の前後で mpc の設定値は同じ。今の develop は上の不具合で MPC まで進まない。
+  - 次にやること: 今のコードで mpc を回して基準と比べる。違えば，上の候補のコミットを二分探索する。症状（最適化の失敗・目的関数の値・遅れなど）と，回した条件（レイアウト・流入・コミット）をユーザーに確かめる。
+- **develop へのマージ**: 照合が済んだら `refactoring-stage4` を develop にマージし，worktree とブランチを消す。
+- **計画書の更新**: 照合が済んだら，C と A-2 を実施済みにして「進め方」を A-1 に進める。
 
 ### 取り入れない部分
 
