@@ -11,3 +11,6 @@ data/performance_metrics
 
 data/analysis/.cache/
 data/analysis/reports/
+
+# training/runner.py が学習中に退避するもとの config.yaml
+config/config.yaml.training-backup
