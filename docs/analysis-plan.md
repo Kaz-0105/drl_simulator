@@ -389,7 +389,7 @@ uv run python -m analysis --data-dir ../simulator_drl/data run paper_2026   # wo
 
 段階 3 の終わりの条件（今のスクリプトの図をすべて新しい仕組みで作れる）はまだ満たしていない。残りは次の順に進める。
 
-1. **段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。** `analysis/plots/{c_time_series,c_trajectory,e_phase_outflow,e_phase_share,f_reward,g_calc_time}.py` と `analysis/tables/{ranking,reward_stats}.py` は，1 行に複数の文を `;` でつないで詰め込んでいて，docstring・コメント・`options` の説明もほとんどない。`a_box.py` と同じ形（1 文 1 行，`options` に説明のコメント，`plots/common.py` の関数を使う）に直す。テストは `tests/unit/analysis/test_plots_series.py`。
+1. ~~**段階 3 で足したコードの書き方を段階 2 にそろえる（挙動は変えない）。**~~ → 済（2026-12-19）。偽のデータで 81 通りの設定の `prepare`・`panels`・`draw` の出力が変更前と同じことを確かめた。書き直しで見つけた，今の挙動の怪しいところはコードに `TODO` として残した（下の「段階 3 で見つけた怪しい挙動」）。
 2. **C・E・F・G の図を作るレポートを書く。** 今は `all.yaml`（既定の設定で全部作る確認用）しかない。旧スクリプトの `config.yaml` と同じ手法・レイアウト・流入・軸名を指定したレポートを `config/analysis/reports/` に足す。対応は次のとおり。
 
    | 旧スクリプト | 新しい図・表 |
@@ -425,6 +425,19 @@ uv run pytest
 - 3 の見比べには，git 管理外の `data/performance_metrics` と `data/drl` が要る。別の PC になければコピーする。一覧表のキャッシュ（`data/analysis/.cache/catalog.pkl`）は自動で作り直されるので，コピーしなくてよい。
 
 段階 5 の一部（B・D）は段階 2 の後なら先に作ってもよい。
+
+#### 段階 3 で見つけた怪しい挙動（2026-12-19）
+
+書き方をそろえたときに見つけたもの。挙動は変えずにコードに `TODO` を残した。直すときは，先にテストを書いてから別のコミットで直す。3 の見比べで旧スクリプトと違いが出たら，まずここを疑う。
+
+| 場所 | 内容 |
+| --- | --- |
+| `e_phase_share` と `e_phase_outflow` の `phaseType` | フェーズの種類の境目が違う。`e_phase_share` は 1〜2 が Type 1，`e_phase_outflow` は 1 だけが Type 1（2〜4 が Type 2）。`config/meta/` のフェーズの定義と旧スクリプトで確かめる |
+| `c_time_series` | 時系列に無い指標が `metrics` の途中にあると，列と指標の名前が 1 つずれて対応する（`zip` で先頭から組むため）。`lane` で `metrics: [speed_avg, queue_avg]` のときも，待ち行列長に `speed_avg` の名前が付く |
+| `c_trajectory` | option の `window`（移動平均）を使っていない。`scale: intersection` では交差点を分けずに手法ごとに 1 本の線で結ぶ |
+| `e_phase_share` | option の `max_phase` を使っていない |
+| `e_phase_outflow` | `rows` に同じ `value` が 2 つ以上あると，`group` の違う値が同じ棒グラフで平均される（`draw` は `value` の種類ごとに 1 つの図しか作らない） |
+| `ranking`（表） | `scale: intersection` でも出力に `intersection` の列がない |
 
 ### 段階 2 の結果（2026-12-12）
 
