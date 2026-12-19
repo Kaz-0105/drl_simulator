@@ -84,6 +84,13 @@ figures:
     xlabel: Turning Rate Patterns (Left-Straight-Right)
   - plot: a_num_best
     metrics: [queue_avg, delay_avg, speed_avg]
+  # D. 交差点 × 手法の，SCOOT に対する変化率（レイアウト × 流入 × 指標ごとに 1 枚）
+  - plot: d_heatmap
+    metrics: [queue_avg, delay_avg, speed_avg]
+    value: change
+    baseline: scoot_legacy
+    rowlabels: [1-1-1, 3-1-1, 1-3-1, 1-1-3, 1-3-3, 3-1-3, 3-3-1]
+    ylabel: Turning Rate Pattern (L-S-R)
   # C. 1 交差点の道路ごとの最大待ち行列長（road_level）
   - plot: c_time_series
     name: c_time_series_road

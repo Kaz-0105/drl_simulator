@@ -59,6 +59,11 @@ figures:
       colors: ['#4878D0', '#D65F5F']
   - plot: a_num_best
     metrics: [queue_avg, delay_avg, speed_avg]
+  # D. シナリオ（レイアウト × 流入）× 手法の，SCOOT に対する変化率（指標ごとに 1 枚）
+  - plot: d_heatmap
+    metrics: [queue_avg, delay_avg, speed_avg]
+    value: change
+    baseline: scoot_legacy
 
 tables:
   - table: stats

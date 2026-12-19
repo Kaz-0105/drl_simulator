@@ -8,6 +8,7 @@ from analysis.plots import (  # noqa: F401
     a_num_best,
     c_time_series,
     c_trajectory,
+    d_heatmap,
     e_phase_share,
     e_phase_outflow,
     f_reward,
