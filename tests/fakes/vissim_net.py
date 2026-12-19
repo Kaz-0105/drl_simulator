@@ -20,7 +20,7 @@ VISSIM_NET_DIR_PATH = ROOT_DIR_PATH / 'tests' / 'fixtures' / 'vissim_net'
 
 
 class FakeComList:
-    """`GetAll()` と `Count` を持つ COM のコレクション。"""
+    """`GetAll()` / `GetMultipleAttributes()` / `Count` を持つ COM のコレクション。"""
 
     def __init__(self, elements):
         self.elements = list(elements)
@@ -28,44 +28,30 @@ class FakeComList:
     def GetAll(self):
         return tuple(self.elements)
 
+    def GetMultipleAttributes(self, attributes):
+        return tuple(tuple(element.attributes[attribute] for attribute in attributes) for element in self.elements)
+
     @property
     def Count(self):
         return len(self.elements)
 
 
 def _com(info):
-    """{属性名: 値, 子の名前: dict か list} から FakeCom を作る。"""
+    """{属性名: 値, 子の名前: list} から FakeCom を作る。"""
     attributes = {}
     children = {}
     for name, value in info.items():
-        if isinstance(value, (FakeCom, FakeComList)):
-            children[name] = value
-        elif isinstance(value, dict):
-            children[name] = _com(value)
-        elif isinstance(value, list):
+        if isinstance(value, list):
             children[name] = FakeComList(_com(element) for element in value)
         else:
             attributes[name] = value
     return FakeCom(attributes, **children)
 
 
-def _numbers_com(numbers):
-    return FakeComList(FakeCom({'No': number}) for number in numbers)
-
-
 def load_fake_net(layout_name):
     """記録した JSON から，`vissim.com.Net` の代わりになる FakeCom を作る。"""
     with open(VISSIM_NET_DIR_PATH / f"{layout_name}.json", 'r', encoding='utf-8') as f:
         net_info = json.load(f)
-
-    # 番号の一覧として記録した子は，`No` だけを持つ要素のコレクションにする
-    for delay_measurement in net_info['DelayMeasurements']:
-        delay_measurement['VehTravTmMeas'] = _numbers_com(delay_measurement['VehTravTmMeas'])
-    for signal_controller in net_info['SignalControllers']:
-        for signal_group in signal_controller['SGs']:
-            signal_group['SigHeads'] = _numbers_com(signal_group['SigHeads'])
-    for data_collection_measurement in net_info['DataCollectionMeasurements']:
-        data_collection_measurement['DataCollectionPoints'] = _numbers_com(data_collection_measurement['DataCollectionPoints'])
 
     return FakeCom(**{
         name: FakeComList(_com(element) for element in elements)

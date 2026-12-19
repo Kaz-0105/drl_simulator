@@ -25,7 +25,7 @@ def make_measurement(start_time=1.0):
         simulation=StubObject(current_time=start_time, time_step=TIME_STEP),
         vissim=StubObject(simulator_port=FakeAdapter()),
     )
-    measurement._initProps()
+    measurement._initProps({'No': 8})
     measurement.type = 'single'
     return measurement
 

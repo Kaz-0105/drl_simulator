@@ -7,94 +7,49 @@ Vissim なしで道路網のオブジェクトの作成と紐づけをテスト�
 出力先: tests/fixtures/vissim_net/<レイアウト名>.json
 
 値は COM が返したまま（型も変えずに）保存する。
+NetworkBuilder と同じく，コレクションごとに TOPOLOGY_ATTRIBUTES の属性を GetMultipleAttributes で読む。
 """
 import json
 import sys
 from pathlib import Path
 
 from libs.layout import findLayoutDirPath, getVissimFilePathMap
+from objects.network_builder import TOPOLOGY_ATTRIBUTES
 
 ROOT_DIR_PATH = Path(__file__).resolve().parents[2]
 OUTPUT_DIR_PATH = ROOT_DIR_PATH / 'tests' / 'fixtures' / 'vissim_net'
 
+# Net の下のコレクション -> 要素ごとに持つ子のコレクション
+NET_COLLECTION_CHILD_MAP = {
+    'Links': 'Lanes',
+    'VehicleInputs': None,
+    'VehicleRoutingDecisionsStatic': 'VehRoutSta',
+    'SignalHeads': None,
+    'SignalControllers': 'SGs',
+    'QueueCounters': None,
+    'VehicleTravelTimeMeasurements': None,
+    'DelayMeasurements': None,
+    'DataCollectionPoints': None,
+    'DataCollectionMeasurements': None,
+}
 
-def _attributes(com, names):
-    return {name: com.AttValue(name) for name in names}
 
-
-def _numbers(collection_com):
-    return [element_com.AttValue('No') for element_com in collection_com.GetAll()]
+def _rows(collection_com, collection_name):
+    attribute_names = TOPOLOGY_ATTRIBUTES[collection_name]
+    return [dict(zip(attribute_names, row)) for row in collection_com.GetMultipleAttributes(attribute_names)]
 
 
 def record_net(net):
     """Vissim の Net から，初期化で読む値を dict にまとめる。"""
-    links = []
-    for link_com in net.Links.GetAll():
-        link = _attributes(link_com, ['No', 'ToLink', 'FromLink', 'Length2D'])
-        link['Lanes'] = [_attributes(lane_com, ['Index']) for lane_com in link_com.Lanes.GetAll()]
-        if link['ToLink'] is not None:
-            link.update(_attributes(link_com, ['ToPos', 'FromPos']))
-            link['ToLane'] = _attributes(link_com.ToLane, ['Index'])
-            link['FromLane'] = _attributes(link_com.FromLane, ['Index'])
-        links.append(link)
-
-    def lane_ref(com):
-        # 'Lane\Link\No' と 'Lane\Index'
-        return {'Link': _attributes(com.Lane.Link, ['No']), 'Index': com.Lane.AttValue('Index')}
-
-    return {
-        'Links': links,
-        'QueueCounters': [
-            {**_attributes(com, ['No']), 'Link': _attributes(com.Link, ['No'])}
-            for com in net.QueueCounters.GetAll()
-        ],
-        'VehicleTravelTimeMeasurements': [
-            {
-                **_attributes(com, ['No']),
-                'StartLink': _attributes(com.StartLink, ['No']),
-                'EndLink': _attributes(com.EndLink, ['No']),
-            }
-            for com in net.VehicleTravelTimeMeasurements.GetAll()
-        ],
-        'DelayMeasurements': [
-            {**_attributes(com, ['No']), 'VehTravTmMeas': _numbers(com.VehTravTmMeas)}
-            for com in net.DelayMeasurements.GetAll()
-        ],
-        'SignalHeads': [
-            {**_attributes(com, ['No']), 'Lane': lane_ref(com)}
-            for com in net.SignalHeads.GetAll()
-        ],
-        'SignalControllers': [
-            {
-                **_attributes(com, ['No']),
-                'SGs': [
-                    {**_attributes(sg_com, ['No']), 'SigHeads': _numbers(sg_com.SigHeads)}
-                    for sg_com in com.SGs.GetAll()
-                ],
-            }
-            for com in net.SignalControllers.GetAll()
-        ],
-        'DataCollectionPoints': [
-            {**_attributes(com, ['No', 'Pos']), 'Lane': lane_ref(com)}
-            for com in net.DataCollectionPoints.GetAll()
-        ],
-        'DataCollectionMeasurements': [
-            {**_attributes(com, ['No']), 'DataCollectionPoints': _numbers(com.DataCollectionPoints)}
-            for com in net.DataCollectionMeasurements.GetAll()
-        ],
-        'VehicleRoutingDecisionsStatic': [
-            {
-                **_attributes(com, ['No']),
-                'Link': _attributes(com.Link, ['No']),
-                'VehRoutSta': [
-                    {**_attributes(route_com, ['No']), 'DestLink': _attributes(route_com.DestLink, ['No'])}
-                    for route_com in com.VehRoutSta.GetAll()
-                ],
-            }
-            for com in net.VehicleRoutingDecisionsStatic.GetAll()
-        ],
-        'VehicleInputs': [_attributes(com, ['No', 'Link']) for com in net.VehicleInputs.GetAll()],
-    }
+    net_info = {}
+    for collection_name, child_name in NET_COLLECTION_CHILD_MAP.items():
+        collection_com = getattr(net, collection_name)
+        rows = _rows(collection_com, collection_name)
+        if child_name is not None:
+            for row, element_com in zip(rows, collection_com.GetAll()):
+                row[child_name] = _rows(getattr(element_com, child_name), child_name)
+        net_info[collection_name] = rows
+    return net_info
 
 
 def main(layout_names):

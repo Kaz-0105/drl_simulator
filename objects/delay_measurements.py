@@ -39,7 +39,7 @@ class DelayMeasurements(Container):
         return
 
 class DelayMeasurement(Object):
-    def __init__(self, com, delay_measurements):
+    def __init__(self, com, delay_measurements, attributes):
         super().__init__()
 
         # set objects
@@ -52,7 +52,7 @@ class DelayMeasurement(Object):
         self.com = com
         
         # initialize properties
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
@@ -76,8 +76,8 @@ class DelayMeasurement(Object):
     def route_id(self):
         return self.travel_time_measurement.get('route_id')
 
-    def _initProps(self):
-        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
+    def _initProps(self, attributes):
+        self.id = attributes['No']
         self.record_list = []
         self.record_df = None
         self.type_link_map = {}

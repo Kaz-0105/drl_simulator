@@ -18,7 +18,7 @@ class DataCollectionPoints(Container):
         return
 
 class DataCollectionPoint(Object):
-    def __init__(self, com, data_collection_points):
+    def __init__(self, com, data_collection_points, attributes):
         super().__init__()
 
         self.config = data_collection_points.config
@@ -28,7 +28,7 @@ class DataCollectionPoint(Object):
 
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
@@ -53,12 +53,11 @@ class DataCollectionPoint(Object):
         
         return self.data_collection_measurement.get('num_vehs_record')
     
-    def _initProps(self):
-        port = self.network.vissim.simulator_port
-        self.id = port.get_attribute(self.com, 'No')
+    def _initProps(self, attributes):
+        self.id = attributes['No']
 
         # set position on the link [m]
-        self.position = float(port.get_attribute(self.com, 'Pos'))
+        self.position = float(attributes['Pos'])
 
         # set type (NetworkBuilder._connectDataCollectionPoints())
         self.type = None 
@@ -111,7 +110,7 @@ class DataCollectionMeasurements(Container):
     
 class DataCollectionMeasurement(Object):
     DURATION = 60 # seconds
-    def __init__(self, com, data_collection_measurements):
+    def __init__(self, com, data_collection_measurements, attributes):
         super().__init__()
 
         self.config = data_collection_measurements.config
@@ -121,7 +120,7 @@ class DataCollectionMeasurement(Object):
 
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
         
@@ -167,8 +166,8 @@ class DataCollectionMeasurement(Object):
             return num_vehs_sum / (len(self.num_vehs_record) * self.time_step) # [veh/second]
         
 
-    def _initProps(self):
-        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
+    def _initProps(self, attributes):
+        self.id = attributes['No']
         self.duration_step = int(DataCollectionMeasurement.DURATION / self.time_step)
         self.type = None 
 

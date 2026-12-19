@@ -31,7 +31,7 @@ class Links(Container):
         return
         
 class Link(Object):
-    def __init__(self, com, links, link_info):
+    def __init__(self, com, links, link_info, attributes):
         super().__init__()
 
         self.config = links.config
@@ -41,7 +41,7 @@ class Link(Object):
 
         self.com = com
 
-        self._initProps(link_info)
+        self._initProps(link_info, attributes)
         self._initRelations()
         return
     
@@ -70,26 +70,25 @@ class Link(Object):
         
         return self.queue_counter.get('current_queue_length')
 
-    def _initProps(self, link_info):
+    def _initProps(self, link_info, attributes):
         # set id and input_volume
-        port = self.network.vissim.simulator_port
-        self.id = int(port.get_attribute(self.com, 'No'))
+        self.id = int(attributes['No'])
         self.input_volume = link_info['input_volume'] if 'input_volume' in link_info else None
 
         # set type (main, left, right, link, or connector)
         if 'type' in link_info:
             self.type = link_info['type']
-        elif port.get_attribute(self.com, 'ToLink') is None:
+        elif attributes['ToLink\\No'] is None:
             self.type = 'link'
         else:
             self.type = 'connector'
 
         # set length_info
         self.length_info = {}
-        self.length_info['length'] = float(port.get_attribute(self.com, 'Length2D'))
+        self.length_info['length'] = float(attributes['Length2D'])
         if self.type == 'connector':
-            self.length_info['to_pos'] = float(port.get_attribute(self.com, 'ToPos'))
-            self.length_info['from_pos'] = float(port.get_attribute(self.com, 'FromPos'))
+            self.length_info['to_pos'] = float(attributes['ToPos'])
+            self.length_info['from_pos'] = float(attributes['FromPos'])
 
         return
     
@@ -265,7 +264,7 @@ class Lanes(Container):
         return
 
 class Lane(Object):
-    def __init__(self, com, lanes):
+    def __init__(self, com, lanes, attributes):
         super().__init__()
 
         # set objects
@@ -278,7 +277,7 @@ class Lane(Object):
         # set com objects
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
@@ -294,8 +293,8 @@ class Lane(Object):
     def num_vehs_in_queue(self):
         return self.vehicles_df[self.vehicles_df['in_queue']].shape[0]
     
-    def _initProps(self):
-        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'Index'))
+    def _initProps(self, attributes):
+        self.id = int(attributes['Index'])
         return
     
     def _initRelations(self):

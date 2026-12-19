@@ -18,7 +18,7 @@ class VehicleRoutingDecision(Object):
         (2, 3): 2, # 2: 分岐前2車線，分岐後3車線
         (1, 1): 3, # 3: 分岐前1車線，分岐後1車線
     }
-    def __init__(self, com, vehicle_routing_decisions):
+    def __init__(self, com, vehicle_routing_decisions, attributes):
         super().__init__()
 
         self.config = vehicle_routing_decisions.config
@@ -28,13 +28,13 @@ class VehicleRoutingDecision(Object):
 
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
-    def _initProps(self):
+    def _initProps(self, attributes):
         # set id
-        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
+        self.id = int(attributes['No'])
 
         # set turn_ratios (NetworkBuilder._connectVehicleRoutingDecisions())
         self.turn_ratios = None
@@ -68,7 +68,7 @@ class VehicleRoutes(Container):
         return
 
 class VehicleRoute(Object):
-    def __init__(self, com, vehicle_routes):
+    def __init__(self, com, vehicle_routes, attributes):
         super().__init__()
 
         self.config = vehicle_routes.config
@@ -79,13 +79,13 @@ class VehicleRoute(Object):
 
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
-    def _initProps(self):
+    def _initProps(self, attributes):
         # set id
-        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
+        self.id = int(attributes['No'])
 
         # set route_id (NetworkBuilder._connectVehicleRoutingDecisions())
         self.route_id = None 

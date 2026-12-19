@@ -19,13 +19,9 @@ class SimulatorPort(Protocol):
 
     def read_vehicle_attributes(self, link, attributes: tuple): ...
 
-    def get_attribute(self, target, attribute: str): ...
-
     def get_child(self, target, child_name: str): ...
 
     def get_all(self, collection): ...
-
-    def get_count(self, collection) -> int: ...
 
     def get_network(self): ...
 
@@ -74,17 +70,11 @@ class VissimComAdapter:
     def read_vehicle_attributes(self, link, attributes: tuple):
         return coded_call(ErrorCode.VISSIM_READ, f'Vissim vehicle read failed: {attributes}', link.Vehs.GetMultipleAttributes, attributes)
 
-    def get_attribute(self, target, attribute: str):
-        return coded_call(ErrorCode.VISSIM_READ, f'Vissim attribute read failed: {attribute}', target.AttValue, attribute)
-
     def get_child(self, target, child_name: str):
         return coded_call(ErrorCode.VISSIM_LOOKUP, f'Vissim object lookup failed: {child_name}', getattr, target, child_name)
 
     def get_all(self, collection):
         return coded_call(ErrorCode.VISSIM_READ, 'Vissim collection enumeration failed', collection.GetAll)
-
-    def get_count(self, collection) -> int:
-        return coded_call(ErrorCode.VISSIM_READ, 'Vissim collection count read failed', lambda: collection.Count)
 
     def get_network(self):
         return coded_call(ErrorCode.VISSIM_LOOKUP, 'Vissim network object lookup failed', lambda: self._vissim.Net)
@@ -157,10 +147,6 @@ class FakeAdapter:
         self.calls.append(('read_vehicle_attributes', tuple(attributes)))
         return self.read_attributes(link.Vehs, attributes)
 
-    def get_attribute(self, target, attribute: str):
-        self.calls.append(('get_attribute', attribute))
-        return target.AttValue(attribute)
-
     def get_child(self, target, child_name: str):
         self.calls.append(('get_child', child_name))
         return getattr(target, child_name)
@@ -168,10 +154,6 @@ class FakeAdapter:
     def get_all(self, collection):
         self.calls.append(('get_all',))
         return collection.GetAll()
-
-    def get_count(self, collection) -> int:
-        self.calls.append(('get_count',))
-        return collection.Count
 
     def get_network(self):
         return self.network

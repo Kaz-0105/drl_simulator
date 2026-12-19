@@ -38,7 +38,7 @@ class QueueCounters(Container):
         return max(queue_length_list)
 
 class QueueCounter(Object):
-    def __init__(self, com, queue_counters):
+    def __init__(self, com, queue_counters, attributes):
         super().__init__()
 
         # set objects
@@ -51,13 +51,13 @@ class QueueCounter(Object):
         self.com = com
 
         # set properties
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
 
-    def _initProps(self):
+    def _initProps(self, attributes):
         # set id
-        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
+        self.id = attributes['No']
 
         # initialize queue_length_list
         self.record_list = []

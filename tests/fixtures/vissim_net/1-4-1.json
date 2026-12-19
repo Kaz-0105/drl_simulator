@@ -2,9 +2,13 @@
  "Links": [
   {
    "No": 1,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.4588044263128,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -13,9 +17,13 @@
   },
   {
    "No": 2,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.45880442631284,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -24,9 +32,13 @@
   },
   {
    "No": 3,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.4588044263128,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -35,9 +47,13 @@
   },
   {
    "No": 4,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.45880442631284,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -46,9 +62,13 @@
   },
   {
    "No": 5,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.0986111573703,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -57,9 +77,13 @@
   },
   {
    "No": 6,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.05889148244586,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -68,9 +92,13 @@
   },
   {
    "No": 7,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 200.01917807015846,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -79,9 +107,13 @@
   },
   {
    "No": 8,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 199.99533902903406,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -90,9 +122,13 @@
   },
   {
    "No": 9,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 50.287475417286274,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -101,9 +137,13 @@
   },
   {
    "No": 10,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 50.287475417286245,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -112,9 +152,13 @@
   },
   {
    "No": 11,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 50.0604763752148,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -123,9 +167,13 @@
   },
   {
    "No": 12,
-   "ToLink": null,
-   "FromLink": null,
+   "ToLink\\No": null,
+   "FromLink\\No": null,
+   "ToLane\\Index": null,
+   "FromLane\\Index": null,
    "Length2D": 50.02075225800249,
+   "ToPos": null,
+   "FromPos": null,
    "Lanes": [
     {
      "Index": 1
@@ -134,1182 +182,241 @@
   },
   {
    "No": 10000,
-   "ToLink": "9",
-   "FromLink": "1",
+   "ToLink\\No": 9,
+   "FromLink\\No": 1,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 8.387938509022222,
+   "ToPos": 0.014642721567431558,
+   "FromPos": 142.75823580168407,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.014642721567431558,
-   "FromPos": 142.75823580168407,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10001,
-   "ToLink": "10",
-   "FromLink": "4",
+   "ToLink\\No": 10,
+   "FromLink\\No": 4,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 7.368797635007022,
+   "ToPos": 0.04490738278659945,
+   "FromPos": 143.97551990763577,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.04490738278659945,
-   "FromPos": 143.97551990763577,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10002,
-   "ToLink": "11",
-   "FromLink": "5",
+   "ToLink\\No": 11,
+   "FromLink\\No": 5,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 6.989491618607745,
+   "ToPos": 0.24414795415995325,
+   "FromPos": 144.48336524053983,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.24414795415995325,
-   "FromPos": 144.48336524053983,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10003,
-   "ToLink": "12",
-   "FromLink": "8",
+   "ToLink\\No": 12,
+   "FromLink\\No": 8,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 6.719533938802769,
+   "ToPos": 0.0542098818803122,
+   "FromPos": 144.50893835870582,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.0542098818803122,
-   "FromPos": 144.50893835870582,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10004,
-   "ToLink": "6",
-   "FromLink": "5",
+   "ToLink\\No": 6,
+   "FromLink\\No": 5,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 28.6650240174004,
+   "ToPos": 0.11686464140158694,
+   "FromPos": 199.99238664732442,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.11686464140158694,
-   "FromPos": 199.99238664732442,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10005,
-   "ToLink": "2",
-   "FromLink": "5",
+   "ToLink\\No": 2,
+   "FromLink\\No": 5,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 16.464076064349285,
+   "ToPos": 0.05783645125618569,
+   "FromPos": 199.8358942181986,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.05783645125618569,
-   "FromPos": 199.8358942181986,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10006,
-   "ToLink": "3",
-   "FromLink": "11",
+   "ToLink\\No": 3,
+   "FromLink\\No": 11,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 23.734276568245292,
+   "ToPos": 0.06225438950736629,
+   "FromPos": 49.96810738850748,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.06225438950736629,
-   "FromPos": 49.96810738850748,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10007,
-   "ToLink": "3",
-   "FromLink": "4",
+   "ToLink\\No": 3,
+   "FromLink\\No": 4,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 27.98209591731446,
+   "ToPos": 0.0003598231428426616,
+   "FromPos": 200.32460633566967,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.0003598231428426616,
-   "FromPos": 200.32460633566967,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10008,
-   "ToLink": "6",
-   "FromLink": "4",
+   "ToLink\\No": 6,
+   "FromLink\\No": 4,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 17.41137638783163,
+   "ToPos": 0.1290794470487077,
+   "FromPos": 200.2002312188804,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.1290794470487077,
-   "FromPos": 200.2002312188804,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10009,
-   "ToLink": "7",
-   "FromLink": "10",
+   "ToLink\\No": 7,
+   "FromLink\\No": 10,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 24.667095530200136,
+   "ToPos": 0.04905504958659894,
+   "FromPos": 50.244418691252,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.04905504958659894,
-   "FromPos": 50.244418691252,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10010,
-   "ToLink": "7",
-   "FromLink": "8",
+   "ToLink\\No": 7,
+   "FromLink\\No": 8,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 28.602565215237234,
+   "ToPos": 0.048824710288581326,
+   "FromPos": 199.90630924906353,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.048824710288581326,
-   "FromPos": 199.90630924906353,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10011,
-   "ToLink": "3",
-   "FromLink": "8",
+   "ToLink\\No": 3,
+   "FromLink\\No": 8,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 16.307134327681794,
+   "ToPos": 0.0613754134169876,
+   "FromPos": 199.8442680142877,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.0613754134169876,
-   "FromPos": 199.8442680142877,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10012,
-   "ToLink": "2",
-   "FromLink": "12",
+   "ToLink\\No": 2,
+   "FromLink\\No": 12,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 25.60667423183531,
+   "ToPos": 0.11603345820044147,
+   "FromPos": 49.86778178630961,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.11603345820044147,
-   "FromPos": 49.86778178630961,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10013,
-   "ToLink": "2",
-   "FromLink": "1",
+   "ToLink\\No": 2,
+   "FromLink\\No": 1,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 27.976702056124196,
+   "ToPos": 0.1155939701552663,
+   "FromPos": 200.42788375803212,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.1155939701552663,
-   "FromPos": 200.42788375803212,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10014,
-   "ToLink": "7",
-   "FromLink": "1",
+   "ToLink\\No": 7,
+   "FromLink\\No": 1,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 15.27134470132849,
+   "ToPos": 0.04861996424590079,
+   "FromPos": 200.45364819715377,
    "Lanes": [
     {
      "Index": 1
     }
-   ],
-   "ToPos": 0.04861996424590079,
-   "FromPos": 200.45364819715377,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
+   ]
   },
   {
    "No": 10015,
-   "ToLink": "6",
-   "FromLink": "9",
+   "ToLink\\No": 6,
+   "FromLink\\No": 9,
+   "ToLane\\Index": 1,
+   "FromLane\\Index": 1,
    "Length2D": 24.35017773773537,
+   "ToPos": 0.06722070966548005,
+   "FromPos": 50.234311906262235,
    "Lanes": [
     {
      "Index": 1
-    }
-   ],
-   "ToPos": 0.06722070966548005,
-   "FromPos": 50.234311906262235,
-   "ToLane": {
-    "Index": 1
-   },
-   "FromLane": {
-    "Index": 1
-   }
-  }
- ],
- "QueueCounters": [
-  {
-   "No": 1,
-   "Link": {
-    "No": 1
-   }
-  },
-  {
-   "No": 2,
-   "Link": {
-    "No": 2
-   }
-  },
-  {
-   "No": 3,
-   "Link": {
-    "No": 3
-   }
-  },
-  {
-   "No": 4,
-   "Link": {
-    "No": 4
-   }
-  },
-  {
-   "No": 5,
-   "Link": {
-    "No": 5
-   }
-  },
-  {
-   "No": 6,
-   "Link": {
-    "No": 6
-   }
-  },
-  {
-   "No": 7,
-   "Link": {
-    "No": 7
-   }
-  },
-  {
-   "No": 8,
-   "Link": {
-    "No": 8
-   }
-  },
-  {
-   "No": 9,
-   "Link": {
-    "No": 9
-   }
-  },
-  {
-   "No": 10,
-   "Link": {
-    "No": 10
-   }
-  },
-  {
-   "No": 11,
-   "Link": {
-    "No": 11
-   }
-  },
-  {
-   "No": 12,
-   "Link": {
-    "No": 12
-   }
-  }
- ],
- "VehicleTravelTimeMeasurements": [
-  {
-   "No": 1,
-   "StartLink": {
-    "No": 5
-   },
-   "EndLink": {
-    "No": 10005
-   }
-  },
-  {
-   "No": 2,
-   "StartLink": {
-    "No": 5
-   },
-   "EndLink": {
-    "No": 10004
-   }
-  },
-  {
-   "No": 3,
-   "StartLink": {
-    "No": 5
-   },
-   "EndLink": {
-    "No": 10006
-   }
-  },
-  {
-   "No": 4,
-   "StartLink": {
-    "No": 4
-   },
-   "EndLink": {
-    "No": 10008
-   }
-  },
-  {
-   "No": 5,
-   "StartLink": {
-    "No": 4
-   },
-   "EndLink": {
-    "No": 10007
-   }
-  },
-  {
-   "No": 6,
-   "StartLink": {
-    "No": 4
-   },
-   "EndLink": {
-    "No": 10009
-   }
-  },
-  {
-   "No": 7,
-   "StartLink": {
-    "No": 8
-   },
-   "EndLink": {
-    "No": 10011
-   }
-  },
-  {
-   "No": 8,
-   "StartLink": {
-    "No": 8
-   },
-   "EndLink": {
-    "No": 10010
-   }
-  },
-  {
-   "No": 9,
-   "StartLink": {
-    "No": 8
-   },
-   "EndLink": {
-    "No": 10012
-   }
-  },
-  {
-   "No": 10,
-   "StartLink": {
-    "No": 1
-   },
-   "EndLink": {
-    "No": 10014
-   }
-  },
-  {
-   "No": 11,
-   "StartLink": {
-    "No": 1
-   },
-   "EndLink": {
-    "No": 10013
-   }
-  },
-  {
-   "No": 12,
-   "StartLink": {
-    "No": 1
-   },
-   "EndLink": {
-    "No": 10015
-   }
-  }
- ],
- "DelayMeasurements": [
-  {
-   "No": 1,
-   "VehTravTmMeas": [
-    1
-   ]
-  },
-  {
-   "No": 2,
-   "VehTravTmMeas": [
-    2
-   ]
-  },
-  {
-   "No": 3,
-   "VehTravTmMeas": [
-    3
-   ]
-  },
-  {
-   "No": 4,
-   "VehTravTmMeas": [
-    4
-   ]
-  },
-  {
-   "No": 5,
-   "VehTravTmMeas": [
-    5
-   ]
-  },
-  {
-   "No": 6,
-   "VehTravTmMeas": [
-    6
-   ]
-  },
-  {
-   "No": 7,
-   "VehTravTmMeas": [
-    7
-   ]
-  },
-  {
-   "No": 8,
-   "VehTravTmMeas": [
-    8
-   ]
-  },
-  {
-   "No": 9,
-   "VehTravTmMeas": [
-    9
-   ]
-  },
-  {
-   "No": 10,
-   "VehTravTmMeas": [
-    10
-   ]
-  },
-  {
-   "No": 11,
-   "VehTravTmMeas": [
-    11
-   ]
-  },
-  {
-   "No": 12,
-   "VehTravTmMeas": [
-    12
-   ]
-  }
- ],
- "SignalHeads": [
-  {
-   "No": 1,
-   "Lane": {
-    "Link": {
-     "No": 10005
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 2,
-   "Lane": {
-    "Link": {
-     "No": 10004
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 3,
-   "Lane": {
-    "Link": {
-     "No": 10006
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 4,
-   "Lane": {
-    "Link": {
-     "No": 10008
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 5,
-   "Lane": {
-    "Link": {
-     "No": 10007
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 6,
-   "Lane": {
-    "Link": {
-     "No": 10009
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 7,
-   "Lane": {
-    "Link": {
-     "No": 10011
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 8,
-   "Lane": {
-    "Link": {
-     "No": 10010
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 9,
-   "Lane": {
-    "Link": {
-     "No": 10012
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 10,
-   "Lane": {
-    "Link": {
-     "No": 10014
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 11,
-   "Lane": {
-    "Link": {
-     "No": 10013
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 12,
-   "Lane": {
-    "Link": {
-     "No": 10015
-    },
-    "Index": 1
-   }
-  }
- ],
- "SignalControllers": [
-  {
-   "No": 1,
-   "SGs": [
-    {
-     "No": 1,
-     "SigHeads": [
-      1
-     ]
-    },
-    {
-     "No": 2,
-     "SigHeads": [
-      2
-     ]
-    },
-    {
-     "No": 3,
-     "SigHeads": [
-      3
-     ]
-    },
-    {
-     "No": 4,
-     "SigHeads": [
-      4
-     ]
-    },
-    {
-     "No": 5,
-     "SigHeads": [
-      5
-     ]
-    },
-    {
-     "No": 6,
-     "SigHeads": [
-      6
-     ]
-    },
-    {
-     "No": 7,
-     "SigHeads": [
-      7
-     ]
-    },
-    {
-     "No": 8,
-     "SigHeads": [
-      8
-     ]
-    },
-    {
-     "No": 9,
-     "SigHeads": [
-      9
-     ]
-    },
-    {
-     "No": 10,
-     "SigHeads": [
-      10
-     ]
-    },
-    {
-     "No": 11,
-     "SigHeads": [
-      11
-     ]
-    },
-    {
-     "No": 12,
-     "SigHeads": [
-      12
-     ]
-    }
-   ]
-  }
- ],
- "DataCollectionPoints": [
-  {
-   "No": 1,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 1
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 2,
-   "Pos": 199.9,
-   "Lane": {
-    "Link": {
-     "No": 2
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 3,
-   "Pos": 199.9,
-   "Lane": {
-    "Link": {
-     "No": 3
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 4,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 4
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 5,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 5
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 6,
-   "Pos": 199.9,
-   "Lane": {
-    "Link": {
-     "No": 6
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 7,
-   "Pos": 199.9,
-   "Lane": {
-    "Link": {
-     "No": 7
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 8,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 8
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 9,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10005
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 10,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10004
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 11,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10006
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 12,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10008
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 13,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10007
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 14,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10009
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 15,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10011
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 16,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10010
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 17,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10012
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 18,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10014
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 19,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10013
-    },
-    "Index": 1
-   }
-  },
-  {
-   "No": 20,
-   "Pos": 0.1,
-   "Lane": {
-    "Link": {
-     "No": 10015
-    },
-    "Index": 1
-   }
-  }
- ],
- "DataCollectionMeasurements": [
-  {
-   "No": 1,
-   "DataCollectionPoints": [
-    1
-   ]
-  },
-  {
-   "No": 2,
-   "DataCollectionPoints": [
-    2
-   ]
-  },
-  {
-   "No": 3,
-   "DataCollectionPoints": [
-    3
-   ]
-  },
-  {
-   "No": 4,
-   "DataCollectionPoints": [
-    4
-   ]
-  },
-  {
-   "No": 5,
-   "DataCollectionPoints": [
-    5
-   ]
-  },
-  {
-   "No": 6,
-   "DataCollectionPoints": [
-    6
-   ]
-  },
-  {
-   "No": 7,
-   "DataCollectionPoints": [
-    7
-   ]
-  },
-  {
-   "No": 8,
-   "DataCollectionPoints": [
-    8
-   ]
-  },
-  {
-   "No": 9,
-   "DataCollectionPoints": [
-    9
-   ]
-  },
-  {
-   "No": 10,
-   "DataCollectionPoints": [
-    10
-   ]
-  },
-  {
-   "No": 11,
-   "DataCollectionPoints": [
-    11
-   ]
-  },
-  {
-   "No": 12,
-   "DataCollectionPoints": [
-    12
-   ]
-  },
-  {
-   "No": 13,
-   "DataCollectionPoints": [
-    13
-   ]
-  },
-  {
-   "No": 14,
-   "DataCollectionPoints": [
-    14
-   ]
-  },
-  {
-   "No": 15,
-   "DataCollectionPoints": [
-    15
-   ]
-  },
-  {
-   "No": 16,
-   "DataCollectionPoints": [
-    16
-   ]
-  },
-  {
-   "No": 17,
-   "DataCollectionPoints": [
-    17
-   ]
-  },
-  {
-   "No": 18,
-   "DataCollectionPoints": [
-    18
-   ]
-  },
-  {
-   "No": 19,
-   "DataCollectionPoints": [
-    19
-   ]
-  },
-  {
-   "No": 20,
-   "DataCollectionPoints": [
-    20
-   ]
-  }
- ],
- "VehicleRoutingDecisionsStatic": [
-  {
-   "No": 1,
-   "Link": {
-    "No": 5
-   },
-   "VehRoutSta": [
-    {
-     "No": 1,
-     "DestLink": {
-      "No": 10005
-     }
-    },
-    {
-     "No": 2,
-     "DestLink": {
-      "No": 10004
-     }
-    },
-    {
-     "No": 3,
-     "DestLink": {
-      "No": 10006
-     }
-    }
-   ]
-  },
-  {
-   "No": 2,
-   "Link": {
-    "No": 4
-   },
-   "VehRoutSta": [
-    {
-     "No": 1,
-     "DestLink": {
-      "No": 10008
-     }
-    },
-    {
-     "No": 2,
-     "DestLink": {
-      "No": 10007
-     }
-    },
-    {
-     "No": 3,
-     "DestLink": {
-      "No": 10009
-     }
-    }
-   ]
-  },
-  {
-   "No": 3,
-   "Link": {
-    "No": 8
-   },
-   "VehRoutSta": [
-    {
-     "No": 1,
-     "DestLink": {
-      "No": 10011
-     }
-    },
-    {
-     "No": 2,
-     "DestLink": {
-      "No": 10010
-     }
-    },
-    {
-     "No": 3,
-     "DestLink": {
-      "No": 10012
-     }
-    }
-   ]
-  },
-  {
-   "No": 4,
-   "Link": {
-    "No": 1
-   },
-   "VehRoutSta": [
-    {
-     "No": 1,
-     "DestLink": {
-      "No": 10014
-     }
-    },
-    {
-     "No": 2,
-     "DestLink": {
-      "No": 10013
-     }
-    },
-    {
-     "No": 3,
-     "DestLink": {
-      "No": 10015
-     }
     }
    ]
   }
@@ -1317,19 +424,588 @@
  "VehicleInputs": [
   {
    "No": 1,
-   "Link": "5"
+   "Link\\No": 5
   },
   {
    "No": 2,
-   "Link": "4"
+   "Link\\No": 4
   },
   {
    "No": 3,
-   "Link": "8"
+   "Link\\No": 8
   },
   {
    "No": 4,
-   "Link": "1"
+   "Link\\No": 1
+  }
+ ],
+ "VehicleRoutingDecisionsStatic": [
+  {
+   "No": 1,
+   "Link\\No": 5,
+   "VehRoutSta": [
+    {
+     "No": 1,
+     "DestLink\\No": 10005
+    },
+    {
+     "No": 2,
+     "DestLink\\No": 10004
+    },
+    {
+     "No": 3,
+     "DestLink\\No": 10006
+    }
+   ]
+  },
+  {
+   "No": 2,
+   "Link\\No": 4,
+   "VehRoutSta": [
+    {
+     "No": 1,
+     "DestLink\\No": 10008
+    },
+    {
+     "No": 2,
+     "DestLink\\No": 10007
+    },
+    {
+     "No": 3,
+     "DestLink\\No": 10009
+    }
+   ]
+  },
+  {
+   "No": 3,
+   "Link\\No": 8,
+   "VehRoutSta": [
+    {
+     "No": 1,
+     "DestLink\\No": 10011
+    },
+    {
+     "No": 2,
+     "DestLink\\No": 10010
+    },
+    {
+     "No": 3,
+     "DestLink\\No": 10012
+    }
+   ]
+  },
+  {
+   "No": 4,
+   "Link\\No": 1,
+   "VehRoutSta": [
+    {
+     "No": 1,
+     "DestLink\\No": 10014
+    },
+    {
+     "No": 2,
+     "DestLink\\No": 10013
+    },
+    {
+     "No": 3,
+     "DestLink\\No": 10015
+    }
+   ]
+  }
+ ],
+ "SignalHeads": [
+  {
+   "No": 1,
+   "Lane\\Link\\No": 10005,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 1
+  },
+  {
+   "No": 2,
+   "Lane\\Link\\No": 10004,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 2
+  },
+  {
+   "No": 3,
+   "Lane\\Link\\No": 10006,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 3
+  },
+  {
+   "No": 4,
+   "Lane\\Link\\No": 10008,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 4
+  },
+  {
+   "No": 5,
+   "Lane\\Link\\No": 10007,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 5
+  },
+  {
+   "No": 6,
+   "Lane\\Link\\No": 10009,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 6
+  },
+  {
+   "No": 7,
+   "Lane\\Link\\No": 10011,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 7
+  },
+  {
+   "No": 8,
+   "Lane\\Link\\No": 10010,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 8
+  },
+  {
+   "No": 9,
+   "Lane\\Link\\No": 10012,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 9
+  },
+  {
+   "No": 10,
+   "Lane\\Link\\No": 10014,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 10
+  },
+  {
+   "No": 11,
+   "Lane\\Link\\No": 10013,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 11
+  },
+  {
+   "No": 12,
+   "Lane\\Link\\No": 10015,
+   "Lane\\Index": 1,
+   "SG\\SC\\No": 1,
+   "SG\\No": 12
+  }
+ ],
+ "SignalControllers": [
+  {
+   "No": 1,
+   "SGs": [
+    {
+     "No": 1
+    },
+    {
+     "No": 2
+    },
+    {
+     "No": 3
+    },
+    {
+     "No": 4
+    },
+    {
+     "No": 5
+    },
+    {
+     "No": 6
+    },
+    {
+     "No": 7
+    },
+    {
+     "No": 8
+    },
+    {
+     "No": 9
+    },
+    {
+     "No": 10
+    },
+    {
+     "No": 11
+    },
+    {
+     "No": 12
+    }
+   ]
+  }
+ ],
+ "QueueCounters": [
+  {
+   "No": 1,
+   "Link\\No": 1
+  },
+  {
+   "No": 2,
+   "Link\\No": 2
+  },
+  {
+   "No": 3,
+   "Link\\No": 3
+  },
+  {
+   "No": 4,
+   "Link\\No": 4
+  },
+  {
+   "No": 5,
+   "Link\\No": 5
+  },
+  {
+   "No": 6,
+   "Link\\No": 6
+  },
+  {
+   "No": 7,
+   "Link\\No": 7
+  },
+  {
+   "No": 8,
+   "Link\\No": 8
+  },
+  {
+   "No": 9,
+   "Link\\No": 9
+  },
+  {
+   "No": 10,
+   "Link\\No": 10
+  },
+  {
+   "No": 11,
+   "Link\\No": 11
+  },
+  {
+   "No": 12,
+   "Link\\No": 12
+  }
+ ],
+ "VehicleTravelTimeMeasurements": [
+  {
+   "No": 1,
+   "StartLink\\No": 5,
+   "EndLink\\No": 10005
+  },
+  {
+   "No": 2,
+   "StartLink\\No": 5,
+   "EndLink\\No": 10004
+  },
+  {
+   "No": 3,
+   "StartLink\\No": 5,
+   "EndLink\\No": 10006
+  },
+  {
+   "No": 4,
+   "StartLink\\No": 4,
+   "EndLink\\No": 10008
+  },
+  {
+   "No": 5,
+   "StartLink\\No": 4,
+   "EndLink\\No": 10007
+  },
+  {
+   "No": 6,
+   "StartLink\\No": 4,
+   "EndLink\\No": 10009
+  },
+  {
+   "No": 7,
+   "StartLink\\No": 8,
+   "EndLink\\No": 10011
+  },
+  {
+   "No": 8,
+   "StartLink\\No": 8,
+   "EndLink\\No": 10010
+  },
+  {
+   "No": 9,
+   "StartLink\\No": 8,
+   "EndLink\\No": 10012
+  },
+  {
+   "No": 10,
+   "StartLink\\No": 1,
+   "EndLink\\No": 10014
+  },
+  {
+   "No": 11,
+   "StartLink\\No": 1,
+   "EndLink\\No": 10013
+  },
+  {
+   "No": 12,
+   "StartLink\\No": 1,
+   "EndLink\\No": 10015
+  }
+ ],
+ "DelayMeasurements": [
+  {
+   "No": 1,
+   "VehTravTmMeas": "1"
+  },
+  {
+   "No": 2,
+   "VehTravTmMeas": "2"
+  },
+  {
+   "No": 3,
+   "VehTravTmMeas": "3"
+  },
+  {
+   "No": 4,
+   "VehTravTmMeas": "4"
+  },
+  {
+   "No": 5,
+   "VehTravTmMeas": "5"
+  },
+  {
+   "No": 6,
+   "VehTravTmMeas": "6"
+  },
+  {
+   "No": 7,
+   "VehTravTmMeas": "7"
+  },
+  {
+   "No": 8,
+   "VehTravTmMeas": "8"
+  },
+  {
+   "No": 9,
+   "VehTravTmMeas": "9"
+  },
+  {
+   "No": 10,
+   "VehTravTmMeas": "10"
+  },
+  {
+   "No": 11,
+   "VehTravTmMeas": "11"
+  },
+  {
+   "No": 12,
+   "VehTravTmMeas": "12"
+  }
+ ],
+ "DataCollectionPoints": [
+  {
+   "No": 1,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 1,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 2,
+   "Pos": 199.9,
+   "Lane\\Link\\No": 2,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 3,
+   "Pos": 199.9,
+   "Lane\\Link\\No": 3,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 4,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 4,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 5,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 5,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 6,
+   "Pos": 199.9,
+   "Lane\\Link\\No": 6,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 7,
+   "Pos": 199.9,
+   "Lane\\Link\\No": 7,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 8,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 8,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 9,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10005,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 10,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10004,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 11,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10006,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 12,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10008,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 13,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10007,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 14,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10009,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 15,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10011,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 16,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10010,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 17,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10012,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 18,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10014,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 19,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10013,
+   "Lane\\Index": 1
+  },
+  {
+   "No": 20,
+   "Pos": 0.1,
+   "Lane\\Link\\No": 10015,
+   "Lane\\Index": 1
+  }
+ ],
+ "DataCollectionMeasurements": [
+  {
+   "No": 1,
+   "DataCollectionPoints": "1"
+  },
+  {
+   "No": 2,
+   "DataCollectionPoints": "2"
+  },
+  {
+   "No": 3,
+   "DataCollectionPoints": "3"
+  },
+  {
+   "No": 4,
+   "DataCollectionPoints": "4"
+  },
+  {
+   "No": 5,
+   "DataCollectionPoints": "5"
+  },
+  {
+   "No": 6,
+   "DataCollectionPoints": "6"
+  },
+  {
+   "No": 7,
+   "DataCollectionPoints": "7"
+  },
+  {
+   "No": 8,
+   "DataCollectionPoints": "8"
+  },
+  {
+   "No": 9,
+   "DataCollectionPoints": "9"
+  },
+  {
+   "No": 10,
+   "DataCollectionPoints": "10"
+  },
+  {
+   "No": 11,
+   "DataCollectionPoints": "11"
+  },
+  {
+   "No": 12,
+   "DataCollectionPoints": "12"
+  },
+  {
+   "No": 13,
+   "DataCollectionPoints": "13"
+  },
+  {
+   "No": 14,
+   "DataCollectionPoints": "14"
+  },
+  {
+   "No": 15,
+   "DataCollectionPoints": "15"
+  },
+  {
+   "No": 16,
+   "DataCollectionPoints": "16"
+  },
+  {
+   "No": 17,
+   "DataCollectionPoints": "17"
+  },
+  {
+   "No": 18,
+   "DataCollectionPoints": "18"
+  },
+  {
+   "No": 19,
+   "DataCollectionPoints": "19"
+  },
+  {
+   "No": 20,
+   "DataCollectionPoints": "20"
   }
  ]
 }

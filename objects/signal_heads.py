@@ -13,7 +13,7 @@ class SignalHeads(Container):
         return
 
 class SignalHead(Object):
-    def __init__(self, com, signal_heads):
+    def __init__(self, com, signal_heads, attributes):
         super().__init__()
 
         self.config = signal_heads.config
@@ -21,12 +21,12 @@ class SignalHead(Object):
         self.network = signal_heads.network
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
-    def _initProps(self):
-        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
+    def _initProps(self, attributes):
+        self.id = int(attributes['No'])
         self.route_id = None
         return
     

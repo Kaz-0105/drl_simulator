@@ -15,7 +15,7 @@ class TravelTimeMeasurements(Container):
         return
 
 class TravelTimeMeasurement(Object):
-    def __init__(self, com, travel_time_measurements):
+    def __init__(self, com, travel_time_measurements, attributes):
         super().__init__()
 
         self.config = travel_time_measurements.config
@@ -25,13 +25,13 @@ class TravelTimeMeasurement(Object):
 
         self.com = com
 
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
-    def _initProps(self):
+    def _initProps(self, attributes):
         # set id
-        self.id = self.network.vissim.simulator_port.get_attribute(self.com, 'No')
+        self.id = attributes['No']
 
         # set route_id (NetworkBuilder._connectTravelTimeMeasurements())
         self.route_id = None

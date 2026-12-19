@@ -31,7 +31,7 @@ class SignalControllers(Container):
         return
     
 class SignalController(Object):
-    def __init__(self, com, signal_controllers):
+    def __init__(self, com, signal_controllers, attributes):
         super().__init__()
 
         self.config = signal_controllers.config
@@ -42,13 +42,13 @@ class SignalController(Object):
         self.com = com
 
         # set properties
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
 
-    def _initProps(self):
+    def _initProps(self, attributes):
         # set id
-        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
+        self.id = int(attributes['No'])
 
         simulation_info = self.config.get('simulator_info')
 
@@ -243,7 +243,7 @@ class SignalGroup(Object):
     # signal color to value mapping
     RED = 1
     GREEN = 3
-    def __init__(self, com, signal_groups):
+    def __init__(self, com, signal_groups, attributes):
         super().__init__()
 
         self.config = signal_groups.config
@@ -254,7 +254,7 @@ class SignalGroup(Object):
 
         self.com = com
         
-        self._initProps()
+        self._initProps(attributes)
         self._initRelations()
         return
     
@@ -271,9 +271,9 @@ class SignalGroup(Object):
         else:
             return SignalGroup.RED
 
-    def _initProps(self):
+    def _initProps(self, attributes):
         # set id
-        self.id = int(self.network.vissim.simulator_port.get_attribute(self.com, 'No'))
+        self.id = int(attributes['No'])
 
         # set route_id (NetworkBuilder._connectSignalControllers())
         self.route_id = None
