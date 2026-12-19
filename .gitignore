@@ -11,3 +11,4 @@ data/performance_metrics
 
 data/analysis/.cache/
 data/analysis/reports/
+data/analysis/mock/
