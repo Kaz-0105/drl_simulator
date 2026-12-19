@@ -6,6 +6,7 @@
     uv run python -m analysis run <レポート> --only a_box,stats
     uv run python -m analysis run <レポート> --dry-run    # 使う結果と出力先だけを表示
     uv run python -m analysis run <レポート> --jobs 4     # 図をプロセスで並列に作る
+    uv run python -m analysis mock [レポート ...]         # 偽のデータで図・表を作る（data/analysis/mock/reports/index.md で見る）
 
 data/ の場所は --data-dir か環境変数 ANALYSIS_DATA_DIR で変えられる（worktree から本体の data/ を使うとき）。
 """
@@ -77,6 +78,31 @@ def commandRun(args):
               output_dir=Path(args.output_dir).resolve() if args.output_dir else None)
 
 
+def commandMock(args):
+    import shutil
+
+    from analysis.catalog import scanCatalog
+    from analysis.mock import MOCK_DIR, buildMockData, writeGallery
+    from analysis.report import REPORTS_DIR, loadReport
+    from analysis.runner import runReport
+
+    names = args.reports or sorted(path.stem for path in REPORTS_DIR.glob('*.yaml'))
+    reports = [loadReport(name) for name in names]
+    output_dir = Path(args.output_dir).resolve() if args.output_dir else MOCK_DIR
+    manifests = {}
+    for report in reports:
+        # レポートごとに別の偽のデータにする（他のレポートのために作った結果が当てはまらないように）
+        data_dir = output_dir / 'data' / report.name
+        report_dir = output_dir / 'reports' / report.name
+        for path in (data_dir, report_dir):
+            if path.exists():
+                shutil.rmtree(path)   # 前の結果（レポートが変わると要らないものが残る）
+        print(f"--- {report.name}（偽のデータ: {data_dir}）")
+        buildMockData([report], data_dir, limit=args.limit, episodes_per_scenario=args.episodes)
+        manifests[report.name] = runReport(report, scanCatalog(data_dir), jobs=args.jobs, output_dir=report_dir)
+    print(f"図の一覧: {writeGallery(manifests, output_dir / 'reports')}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='python -m analysis', description='実験結果の図・表を作る')
     parser.add_argument('--data-dir', help='data/ の場所（既定: 環境変数 ANALYSIS_DATA_DIR か，このリポジトリの data/）')
@@ -92,6 +118,14 @@ def main(argv=None):
     run.add_argument('--jobs', type=int, default=1, help='図を並列に作るプロセス数')
     run.add_argument('--output-dir', help='出力先（既定: レポートの output_dir）')
     run.set_defaults(func=commandRun)
+
+    mock = commands.add_parser('mock', help='偽のデータでレポートの図・表を作る（図の見た目を確かめる）')
+    mock.add_argument('reports', nargs='*', help='レポート名（省略するとすべて）')
+    mock.add_argument('--output-dir', help='出力先（既定: data/analysis/mock）')
+    mock.add_argument('--limit', type=int, help='レイアウト・流入をそれぞれ先頭の何個までにするか（速くするとき）')
+    mock.add_argument('--episodes', type=int, default=40, help='学習記録の 1 シナリオあたりのエピソード数')
+    mock.add_argument('--jobs', type=int, default=4, help='図を並列に作るプロセス数')
+    mock.set_defaults(func=commandMock)
 
     args = parser.parse_args(argv)
     args.func(args)
