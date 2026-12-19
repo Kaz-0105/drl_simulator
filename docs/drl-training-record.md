@@ -104,8 +104,8 @@
 
 ## 別の PC で学習し直す手順
 
-1〜120 エピソードを学習し直す計画を `config/training/retrain_config_4.yaml` / `retrain_config_5.yaml` に書いた。
-`uv run python -m training run retrain_config_4 retrain_config_5` で，下の 3〜5 を自動で行う（Claude Code では `/drl-train start`）。
+1〜120 エピソードを学習し直す計画を `config/training/config_1.yaml`（config_4 の学習し直し） / `config_2.yaml`（config_5）に書いた。
+`uv run python -m training run config_1 config_2` で，下の 3〜5 を自動で行う（Claude Code では `/drl-train start`）。
 保存先の番号は設定ごとの連番なので，新しい PC では `config_1`（config_4 の学習し直し），`config_2`（config_5）のようになり，元の番号とは一致しない。
 以下は手で行うときの手順。
 

@@ -10,7 +10,7 @@ DRL を「どのレイアウト・流入で何エピソードずつ，どの順�
 ## 書き方
 
 ```yaml
-name: retrain_config_4          # 計画の名前。記録は data/drl/_training/<name>/ に置く
+name: config_1          # 計画の名前。記録は data/drl/_training/<name>/ に置く
 description: |                  # 何のための学習か（記録にも残る）
   ...
 reference: docs/drl-training/config_4_session.csv   # 比べる学習曲線（任意）
@@ -45,11 +45,11 @@ sets:
 ## コマンド
 
 ```bash
-uv run python -m training show   retrain_config_4    # ブロックの表，config.yaml と違う値，誤り
-uv run python -m training trial  retrain_config_4    # 最初のブロックを 1 エピソード・200 秒だけ回す（作ったものは消す）
-uv run python -m training run    retrain_config_4 retrain_config_5   # 順に実行（数日かかる）
-uv run python -m training status retrain_config_4    # 進み具合，元の学習曲線との比較，気になる点
-uv run python -m training plot   retrain_config_4    # 学習曲線の図（data/drl/_training/<name>/curve.png）
+uv run python -m training show   config_1    # ブロックの表，config.yaml と違う値，誤り
+uv run python -m training trial  config_1    # 最初のブロックを 1 エピソード・200 秒だけ回す（作ったものは消す）
+uv run python -m training run    config_1 config_2   # 順に実行（数日かかる）
+uv run python -m training status config_1    # 進み具合，元の学習曲線との比較，気になる点
+uv run python -m training plot   config_1    # 学習曲線の図（data/drl/_training/<name>/curve.png）
 uv run python -m training stop                       # 実行中のブロックが終わったら止める
 ```
 

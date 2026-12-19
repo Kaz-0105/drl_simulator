@@ -6,7 +6,7 @@ description: DRL の学習計画（config/training/*.yaml）を会話しなが�
 # /drl-plan
 
 会話で学習計画を作り，`config/training/<名前>.yaml` に保存するスキル。
-書き方は [config/training/README.md](../../../config/training/README.md)。例は `config/training/retrain_config_4.yaml`。
+書き方は [config/training/README.md](../../../config/training/README.md)。例は `config/training/config_1.yaml`。
 
 ## 進め方
 
@@ -62,6 +62,6 @@ description: DRL の学習計画（config/training/*.yaml）を会話しなが�
 
 ## 決めごと
 
-- 計画名は英小文字・数字・`_` / `-`（例: `retrain_config_4`, `gamma09_7x`）。`data/drl/_training/<計画名>/` に記録が入るので，既存の計画と重ねない。
+- 計画名は英小文字・数字・`_` / `-`（例: `config_1`, `gamma09_7x`）。`data/drl/_training/<計画名>/` に記録が入るので，既存の計画と重ねない。
 - 学習し直しの計画では，元と違う点（不明な値をどう決めたか，時間を変えたなど）を必ず description に書く。
 - 計画ファイルの中のコメントは，読む人が元の記録を見なくてもわかる程度に短く。

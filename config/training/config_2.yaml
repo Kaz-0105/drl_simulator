@@ -1,6 +1,6 @@
 # 学習計画: 評価に使っている config_5（drl_macro）の 1〜120 エピソードを学習し直す。
 # もとの条件は docs/drl-training-record.md。書き方は config/training/README.md。
-name: retrain_config_5
+name: config_2
 description: |
   元の config_5（車両ごとの位置・速度・進路を除いたマクロな状態量だけ）の 7 交差点での学習（エピソード 1〜120）を学習し直す。
   top_k の候補数は当時の値が不明なので 4 に固定した。
