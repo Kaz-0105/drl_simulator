@@ -60,6 +60,14 @@ uv run pytest --update-snapshots          # 特性テストの期待値（tests/
 - 上位オブジェクト（`config`, `master_agent` など）が必要なクラスは，[tests/fakes/stubs.py](tests/fakes/stubs.py) のスタブに必要な属性だけを持たせて渡す。交差点 1 つ分の道路・リンク・車両データは [tests/fakes/intersection.py](tests/fakes/intersection.py)，コンストラクタを通さない `LocalAgent` は [tests/fakes/local_agent.py](tests/fakes/local_agent.py) で作る。
 - 特性テストの期待値は `snapshot` fixture（`snapshot.assert_match('名前', value)`）で `tests/fixtures/snapshots/` に保存して比べる。
 - テストは CPU で動かし，乱数は [tests/conftest.py](tests/conftest.py) で毎回固定する。ファイルを書き出すクラスは pytest の `tmp_path` に出す。`data/` の実験結果は使わない。
+- Vissim のスモークテスト（[tests/vissim/test_smoke.py](tests/vissim/test_smoke.py)）は，`7-4-1` で `drl`（test，学習済みモデル `data/drl/simulator_1/config_3`）/ `mpc` / `scoot` を 100 秒ずつ並列に回す（全体で 5 分程度）。設定・レイアウト・結果は `tmp_path` に作るので，`config.yaml` や `data/` は変わらない。
+- シミュレーションの挙動に影響しうる変更をするときは，作業を始める前に before の結果を作り，変更後に比べる。
+
+```bash
+uv run pytest -m vissim tests/vissim --smoke-save=<dir>       # 変更前: 結果を保存
+uv run pytest -m vissim tests/vissim --smoke-baseline=<dir>   # 変更後: 保存した結果と比べる
+```
+
 - Vissim が必要なテストには `@pytest.mark.vissim`，数分以上かかるテストには `@pytest.mark.slow` を付ける（普段は実行されない）。
 - 動作確認やテストのために Vissim でシミュレーションを回すときは，`simulator.simulation_time` を 200 秒程度に短くする（既定値は本番の実験用）。テスト用に変えた `config.yaml` の値はコミットしない。
 - 期待値（スナップショット）を作り直すコミットは，コードの変更と分け，理由を本文に書く。
