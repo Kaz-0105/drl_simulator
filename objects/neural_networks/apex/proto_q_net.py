@@ -37,6 +37,7 @@ class ProtoQNet(ExtendedModule):
         # set information from master_agent
         self.num_roads = self.master_agent.get('num_roads')
         self.num_max_phases = self.master_agent.get('num_max_phases')
+        self.num_action_phases = self.master_agent.get('num_action_phases')
         self.num_lanes_map = self.master_agent.get('num_lanes_map')
         
         # set network initialization information
@@ -128,7 +129,7 @@ class ProtoQNet(ExtendedModule):
         self.network_map['dueling'] = DuelingNet(
             config=self.config,
             num_intersection_outputs=self.network_map['intersection'].get('num_outputs'),
-            num_roads=self.num_roads,
+            num_actions=self.num_action_phases,
         )
         return
     
@@ -1382,16 +1383,16 @@ class IntersectionNet(ExtendedModule):
         return
     
 class DuelingNet(ExtendedModule):
-    def __init__(self, config, num_intersection_outputs, num_roads):
+    def __init__(self, config, num_intersection_outputs, num_actions):
         super().__init__()
 
         self.config = config
 
-        self._initProps(num_intersection_outputs, num_roads)
+        self._initProps(num_intersection_outputs, num_actions)
         self._makeNetwork()
         return
-    
-    def _initProps(self, num_intersection_outputs, num_roads):
+
+    def _initProps(self, num_intersection_outputs, num_actions):
         # set network parameters
         drl_info = self.config.get('drl_info')
 
@@ -1408,8 +1409,8 @@ class DuelingNet(ExtendedModule):
         self.num_inputs = num_intersection_outputs
         self.num_outputs_map = {
             'value': 1,
-            'advantage': self.config.get('num_features_map')['intersection'][num_roads]
-        } 
+            'advantage': num_actions,
+        }
 
         # set num_hidden_layer_features_map
         self.num_hidden_layer_features_map = {'value': {}, 'advantage': {}}

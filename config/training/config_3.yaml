@@ -1,0 +1,52 @@
+# 学習計画: 十字路の出力層をフェーズ 1〜4 に絞ったモデルを，config_1 と同じ条件で学習する。
+# いまの drl_4phase は 17 出力のモデル（config_4）を test のときに 1〜4 に絞っているだけ。これは学習から 4 出力にする。
+# 書き方は config/training/README.md。
+name: config_3
+description: |
+  十字路の出力層をフェーズ 1〜4（MPC・Max-Pressure の 4 フェーズと同じ）に絞ったモデルを学習する。
+  設定とエピソードの並びは config_1（config_4 の学習し直し）と同じで，違うのは action_phases の 4-road: 4 だけ。
+  状態量（前のフェーズの one-hot）は 17 次元のまま。データ拡張の回転は 1〜4 の中で閉じている。
+  top_k の候補数 4 は出力の数と同じなので，ランダムな行動は 4 フェーズから一様に選ぶことになる。
+
+reference: docs/drl-training/config_4_session.csv   # 17 出力のモデル（drl_proposed / drl_4phase）の学習曲線
+retries: 10         # ブロックが 1 エピソードも進まなかったとき，実行し直す回数（途中まで進んだときは回数に数えず続きから実行し直す）
+stall_hours: 2      # status でこの時間エピソードが増えていなければ知らせる
+
+overrides:
+  simulation.duration_seconds: 500
+  simulation.time_step_seconds: 2
+  simulation.red_steps: 1
+  simulation.max_workers: 7
+  controller.drl.action_phases.4-road: 4     # 出力層をフェーズ 1〜4 に絞る
+  controller.drl.learning.learning_rate: 1e-5
+  controller.drl.learning.threshold: 50
+  controller.drl.learning.batch.number: 20
+  controller.drl.learning.batch.size: 128
+  controller.drl.learning.epoch: 1
+  controller.drl.learning.weight_decay: 0.0
+  controller.drl.learning.norm_clip: 1.0
+  controller.drl.algorithm.apex.td_steps: 1
+  controller.drl.algorithm.apex.local_agent.update_interval: 10
+  controller.drl.algorithm.apex.target_network.update_interval: 1000
+  controller.drl.algorithm.apex.buffer.size: 200000
+  controller.drl.algorithm.apex.buffer.file_capacity: 10000
+  controller.drl.algorithm.apex.buffer.priority.initial_value: 500
+  controller.drl.algorithm.apex.buffer.priority.reset.type: target
+  controller.drl.decision_duration_steps: 5
+  controller.drl.observation.vehicle.number: 10
+  controller.drl.observation.vehicle.position: true
+  controller.drl.observation.vehicle.speed: true
+  controller.drl.observation.vehicle.route: true
+  controller.drl.exploration.random.type: top_k
+  controller.drl.exploration.random.top_k.num_actions: 4
+  controller.drl.reward.type: waiting_vehicles
+  controller.drl.reward.common.gamma: 0.8
+  controller.drl.reward.waiting_vehicles.weight.type: queue_exponential
+  controller.drl.augmentation.enabled: true
+
+sets:
+  - name: 7交差点
+    episodes_per_block: 10
+    order: layout_major       # レイアウトが外側（7-4-1 の 6 流入 → 7-4-1-sb の 6 流入）
+    layouts: [7-4-1, 7-4-1-sb]
+    inflows: [balanced_700, main-minor, unbalanced, balanced_800, balanced_600, balanced_500]

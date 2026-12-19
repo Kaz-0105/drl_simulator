@@ -49,7 +49,7 @@ DRL_INFO = {
 }
 
 
-def make_agent(device, drl_info=None, num_features_map=None):
+def make_agent(device, drl_info=None, num_features_map=None, num_action_phases=None):
     config = StubConfig(
         drl_info=drl_info or DRL_INFO,
         num_features_map=num_features_map or NUM_FEATURES_MAP,
@@ -60,6 +60,7 @@ def make_agent(device, drl_info=None, num_features_map=None):
         device=device,
         num_roads=NUM_ROADS,
         num_max_phases=NUM_FEATURES_MAP['intersection'][NUM_ROADS],
+        num_action_phases=num_action_phases or NUM_FEATURES_MAP['intersection'][NUM_ROADS],
         num_lanes_map=NUM_LANES_MAP,
     )
 
@@ -91,6 +92,16 @@ def test_output_shape_is_batch_by_num_actions(device, batch_size):
 
     assert q_values.shape == (batch_size, NUM_FEATURES_MAP['intersection'][NUM_ROADS])
     assert torch.isfinite(q_values).all()
+
+
+def test_output_size_follows_num_action_phases(device):
+    # 状態量（前のフェーズの one-hot）は全フェーズ分のまま，出力だけを 1〜N に絞る
+    num_features_map = copy.deepcopy(NUM_FEATURES_MAP)
+    num_features_map['intersection'] = {3: 4, 4: 17, 5: 10}
+    net = ProtoQNet(make_agent(device, num_features_map=num_features_map, num_action_phases=4))
+    q_values = net(make_states(3, num_features_map=num_features_map))
+
+    assert q_values.shape == (3, 4)
 
 
 def test_sub_networks_are_made_per_lane_count(device):
