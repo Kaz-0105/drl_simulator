@@ -79,4 +79,4 @@
 | 文書 | 状態 | 進み具合 | 次にやること |
 | --- | --- | --- | --- |
 | [vissim-additional-data-plan.md](vissim-additional-data-plan.md) | ⬜ | Vissim から追加で取れるデータの候補と優先度を整理した | 優先度「高」（信号状態の変更時刻，車両ごとの旅行時間）から取り込むかを決める |
-| [open-source-traffic-simulators.md](open-source-traffic-simulators.md) | 📄 | 研究室の外で実験するなら SUMO + TraCI を推奨。`1-4-1` を SUMO で動かせた | 取り込む場合は「試す順序と判定基準」1 から |
+| [open-source-traffic-simulators.md](open-source-traffic-simulators.md) | 📄 | 研究室の外で実験するなら SUMO + TraCI を推奨。`1-4-1` を SUMO で動かせた | 設計方針 [design/sumo-backend.md](../design/sumo-backend.md) の M0（決定事項 D1〜D10 の確認）。進捗はそのマイルストーンで管理する |

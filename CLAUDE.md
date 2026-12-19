@@ -87,7 +87,7 @@ uv run pytest -m vissim tests/vissim --smoke-baseline=<dir>   # 変更後: 保�
 | `analysis/` | 結果の集計・可視化の新しい仕組み（作成中。設計と移行の段階は [docs/todo/analysis-plan.md](docs/todo/analysis-plan.md)）。手法の定義は `config/analysis/methods.yaml`，図・表の組み合わせはレポート `config/analysis/reports/*.yaml`。`uv run python -m analysis run <レポート>` で作り，`data/analysis/reports/<レポート>/` に出す |
 | `misc/analysis/` | 結果の集計・可視化スクリプト（各ディレクトリに `config.yaml` とスクリプト。`analysis/` への移行が終わるまで残す） |
 | `results/plots/` | 出力図 |
-| `docs/` | 開発の文書。`todo/`（計画・作業メモ），`operations/`（運用の手順）。構成は [docs/README.md](docs/README.md) |
+| `docs/` | 開発の文書。`todo/`（計画・作業メモ），`design/`（実装前の設計方針とマイルストーン），`operations/`（運用の手順）。構成は [docs/README.md](docs/README.md) |
 | `tests/` | pytest のテスト（`unit/`, `integration/`, `vissim/`，スタブは `fakes/`，小さな入力データは `fixtures/`） |
 | `.claude/agents/` | Claude Code のサブエージェント定義（`experiment-runner`: 実験の実行と分析を裏で行う） |
 | `.claude/skills/` | Claude Code のスキル（`drl-plan`: 学習計画を会話で作る，`drl-train`: 学習計画で学習を回して見張る） |
