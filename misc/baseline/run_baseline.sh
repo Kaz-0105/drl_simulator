@@ -23,13 +23,18 @@ STASH="$OUT/metrics.stash"
 for m in $METHODS; do
   cp "$BAK" config/config.yaml
   sed -i -E \
-    -e "s/^(  control_method *: *)[a-z]+/\1$m/" \
-    -e "s/^(  layout_name: *)[^ ]+/\17-4-1/" \
-    -e "s/^(  inflow_name: *)[^ ]+/\1balanced_800/" \
+    -e "s/^(  type: *)[a-z_]+/\1$m/" \
+    -e "s/^(  layout: *)[^ ]+/\17-4-1/" \
+    -e "s/^(  inflow: *)[^ ]+/\1balanced_800/" \
     -e "s/^(  seed: *)[0-9]+/\11/" \
-    -e "s/^(  simulation_time: *)[0-9]+/\1200/" \
-    -e "s/^(  simulation_type: *)[a-z]+/\1test/" \
+    -e "s/^(  duration_seconds: *)[0-9]+/\1200/" \
+    -e "s/^(    mode: *)[a-z]+/\1test/" \
     config/config.yaml
+  # 書き換えが効いたか確かめる（設定の構造が変わると sed が黙って空振りする）
+  if ! grep -qE "^  type: *$m( |\$)" config/config.yaml || ! grep -qE "^  duration_seconds: *200( |\$)" config/config.yaml; then
+    echo "[$(date '+%F %T')] config rewrite failed for $m" | tee -a "$OUT/status.log"
+    break
+  fi
   rm -rf "$METRICS"   # 前の手法の出力（このスクリプトが作ったもの）だけを消す
   echo "[$(date '+%F %T')] start $m" | tee -a "$OUT/status.log"
   start=$(date +%s)
