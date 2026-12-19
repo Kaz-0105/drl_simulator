@@ -5,7 +5,7 @@
 
 - 作成日: 2026-12-12
 - 対象: `develop`（f0e996815）時点のコード
-- 進捗: 「進め方」の 1（安全網），2（A-3, B-6），3（B-1 / B-2）は実施済み。C（COM 呼び出しのポート化と A-2 の初期化時の一括取得）も実施済み（2026-12-19，スモークテストで develop と照合）。A-1 も実施済み（2026-12-19）。
+- 進捗: 「進め方」の 1（安全網），2（A-3, B-6），3（B-1 / B-2）は実施済み。C（COM 呼び出しのポート化と A-2 の初期化時の一括取得）も実施済み（2026-12-19，スモークテストで develop と照合）。A-1 も実施済み（2026-12-19）。B-4 は重複していた分岐を表にまとめた（2026-12-20）。
 
 ## 方針
 
@@ -76,7 +76,15 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 
 **改善案**: 制御手法ごとの設定を1か所にまとめる（`maxlen` を返す関数を1つだけにする，制御手法名 → クラスの対応表を作る，など）。
 
-- [ ] 未実施
+- [x] 重複していた分岐を [objects/control_methods.py](../objects/control_methods.py) の表（`CONTROL_METHODS`）にまとめた（2026-12-20）。
+  - 信号の予定（`future_phase_ids` / `future_signal_colors`）の長さ: `getFutureSteps`
+  - エピソードごとに外す制御器の属性（`Intersection.resetEpisode`，`SignalController._resetController`）: `resetControllerAttrs`
+  - 計算時間を記録するか（`Network` の `['scoot', 'scoot_legacy', 'max_pressure']` の 2 か所）: `records_calc_time`
+  - `Simulation` の終了判定とシードは，`drl` とそれ以外の 2 通りにした（知らない手法は `_initProps` の `getControlMethod` で止める）。`bc` は以前ここで `NotImplementedError` を出していたが，時間で終わり固定シードを使うようになった。`Config` が `bc` を受け付けないので実行には影響しない。
+  - 制御手法ごとのトポロジーのスナップショット（`maxlen` と制御器の属性を含む）が変わらないことを確かめた。Vissim のスモークテストは，このマシンで Vissim の COM に接続できず（REGDB_E_CLASSNOTREG）回していない。
+- [ ] 残り: 次の分岐は 1 か所ずつにしかないので残した。B-1 で制御器の作成を整理するときにあわせて表へ移す。
+  - `Network._initControllers`（制御器のクラスの生成），`Simulation.run` の実行関数の選択，`Network._makeCalcTimeRecordsMap` の取得元（`mpc_controller` / `local_agent`）
+  - `drl` だけの処理（`drl_info` を読む，報酬・モデルの保存，`ConfigChangeHandler` のフェーズ表の更新）
 
 ### B-5. 安全性の問題
 
@@ -133,12 +141,6 @@ Intersection / SignalController / SignalGroup / Simulation / Network / Config �
 - 確かめていないこと:
   - [ ] drl: 学習済みモデル（`data/drl/simulator_1/config_3`）がこのマシンになく，回していない。
   - [ ] scoot の 0d5e3d692（基準と一致を確かめた最後のコミット）から develop までの変更（bbf525217 の NetworkBuilder，d4b9a04ef の layout の構成変更，4d2f6631a の config の構造変更，4736dcf03 の SimulatorPort）。スモークテストは 0d5e3d692 では動かない。必要になったら，0d5e3d692 の `run_baseline.sh` を 100 秒にして基準を取り直して比べる。
-
-#### 残っている課題
-
-- [ ] **MPC の最適化がおかしいという報告の調査**: 原因は未特定。
-  - わかっていること: 7-4-1・balanced_800・seed 1・200 秒では，このブランチの MPC の出力は基準（c9a52401f）と一致する（最適化 348 回すべて成功）。config.yaml の構造変更（4d2f6631a）の前後で mpc の設定値は同じ。
-  - 次にやること: 症状（最適化の失敗・目的関数の値・遅れなど）と，回した条件（レイアウト・流入・時間・コミット）をユーザーに確かめ，その条件で再現させる。上の条件では差が出ないので，別のレイアウト（-nb など）や長い時間で起きている可能性がある。
 
 ### 取り入れない部分
 
